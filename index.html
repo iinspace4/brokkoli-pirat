@@ -272,7 +272,7 @@
   <button id="startBtn">Spiel starten</button>
   <button id="coopBtn">Koop · Mitspieler einladen</button>
   <div id="coopInfo"></div>
-  <div id="verTag">V. 0.45</div>
+  <div id="verTag">V. 0.46</div>
   <div id="menuHint">← → Charakter wechseln · Enter / Leertaste = Spiel starten</div>
 </div>
 <div id="mp">
@@ -1277,9 +1277,15 @@ const ESOL = (() => {                                                           
 })();
 const ewalk = (x, y) => { if (!inPoly(x, y, EPOLY_S)) return false; for (const q of ESOL) if (x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1) return false; return true; };
 const estand = (x, y) => ewalk(x, y) && ewalk(x - 9, y) && ewalk(x + 9, y);
-function goDeck(d, hi) {
+function goDeck(d, hi, smooth) {                                   // smooth: Treppe – Figur bleibt exakt dort, wo sie steht (keine Versetzung, kein Kamerasprung, Laufanimation läuft weiter)
   if (hi !== undefined) hatchIdx = hi;
-  deck = d; inRoom = false; hero.attacking = false; hero.queued = false; hero.anim = 'idle'; hero.t = 0; hero.frame = 0;
+  deck = d; inRoom = false; hero.attacking = false; hero.queued = false;
+  if (smooth) {
+    const hx = HATCHES[hatchIdx].x * AS, half = 23 * AS;             // innerhalb der Treppenwangen halten, damit man nicht in der Wange landet
+    hero.x = Math.max(hx - half, Math.min(hx + half, hero.x));
+    zWas = true; target = null; refreshHelmUI(); return;
+  }
+  hero.anim = 'idle'; hero.t = 0; hero.frame = 0;
   const a = d ? HATCHES[hatchIdx].arrive_down : HATCHES[hatchIdx].arrive_up;
   hero.x = a[0] * AS; hero.y = a[1] * AS; hero.dir = d ? 'down' : 'down';
   zWas = true; target = null; snapCam(); refreshHelmUI();
@@ -1301,7 +1307,7 @@ function checkHatch() {
   if (manning || hero.on || hero.jump) return;
   const ax = hero.x / AS, ay = hero.y / AS; let inZ = false, hi = 0;
   HATCHES.forEach((h, i) => { const r = deck ? h.low : h.up; if (ax > r[0] && ax < r[2] && ay > r[1] && ay < r[3]) { inZ = true; hi = i; } });
-  if (inZ && !zWas) { goDeck(deck ? 0 : 1, hi); return; }
+  if (inZ && !zWas) { goDeck(deck ? 0 : 1, hi, true); return; }
   zWas = inZ;
 }
 /* Kollision: beide Rümpfe (Deckskontur + Reling) sind Polygone; der Gegner wird aus dem Spielerschiff herausgeschoben */
