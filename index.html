@@ -286,7 +286,7 @@
   <button id="startBtn">Spiel starten</button>
   <button id="coopBtn">Koop · Mitspieler einladen</button>
   <div id="coopInfo"></div>
-  <div id="verTag">V. 0.53</div>
+  <div id="verTag">V. 0.59</div>
   <div id="menuHint">← → Charakter wechseln · Enter / Leertaste = Spiel starten</div>
 </div>
 <div id="mp">
@@ -936,9 +936,10 @@ const typing = e => e.target && /^(TEXTAREA|INPUT)$/.test(e.target.tagName);
 addEventListener('keydown', e => {
   if (typing(e)) return;
   if (inMenu) {
+    if (modeOv) { modeKey(e); return; }
     if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); menuStep(-1); }
     else if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); menuStep(1); }
-    else if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) startGame(); }
+    else if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) { if (net.ready || !ROSTER[menu.index].available) startGame(); else modeOpen(); } }
     return;
   }
   if (upg) { e.preventDefault(); upgKeydown(e); return; }
@@ -3613,7 +3614,480 @@ function openMenu(keep, quiet) {                                  // keep: im Ko
     fadeEl.classList.remove('on');
   }, 230);
 }
-startBtn.addEventListener('click', () => startGame());
+/* ---------- Spielmodus-Auswahl (Fenster von rechts) ---------- */
+let modeOv = null, modeSel = 1, modeHint = null, modeHintT = 0;
+function modeBuild(instant) {
+  const opt = { sel: modeSel };
+  if (modeOv) modeOv.remove();
+  const s = Math.max(1, Math.floor(innerHeight / 214 * 2) / 2), H = Math.floor(innerHeight / s), W = Math.max(176, Math.round(innerWidth * .43 / s));
+  const ov = document.createElement('div'); ov.id = 'modeOv'; modeOv = ov;
+  ov.style.cssText = 'position:fixed;inset:0;z-index:44;background:rgba(4,8,14,.38);' + (instant ? '' : 'opacity:0;transition:opacity .28s;');
+  const P = document.createElement('div'); P.style.cssText = `position:absolute;right:0;top:0;width:${W * s}px;height:${H * s}px;transform:translateX(${instant ? 0 : 100}%);transition:transform .3s cubic-bezier(.2,.8,.2,1);`;
+  ov.addEventListener('pointerdown', e => { if (e.target === ov) modeClose(); });
+  ov.appendChild(P); document.body.appendChild(ov);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = `position:absolute;left:0;top:0;width:${W * s}px;height:${H * s}px;image-rendering:pixelated;`;
+  P.appendChild(cv); const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  const hs = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const vn = (x, y, k) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, a = hs(xi, yi, k), b = hs(xi + 1, yi, k), c = hs(xi, yi + 1, k), d = hs(xi + 1, yi + 1, k), u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const px = (x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+  const rect = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const dith = (x, y, f) => { const M = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; return f * 16 > M[(y & 3) * 4 + (x & 3)]; };
+  const T = (txt, x, y, o) => { const e = document.createElement('div'); o = o || {};
+    e.textContent = txt; e.style.cssText = `position:absolute;left:${x * s}px;top:${y * s}px;font:400 ${(o.fs || 8) * s}px/1.05 Pirata, serif;color:${o.c || '#3d2814'};white-space:${o.wrap ? 'normal' : 'nowrap'};${o.w ? 'width:' + o.w * s + 'px;' : ''}${o.al ? 'text-align:' + o.al + ';' : ''}${o.sh ? 'text-shadow:' + o.sh + ';' : ''}`;
+    P.appendChild(e); return e; };
+  const OL = c => `${s}px 0 0 ${c},-${s}px 0 0 ${c},0 ${s}px 0 ${c},0 -${s}px 0 ${c},${s}px ${s}px 0 ${c}`;
+
+  /* ---------- Segeltuch in Nachtblau mit ausgefranster linker Kante ---------- */
+  const FR = 16;                                                    // Breite der Fransenzone
+  const edgeAt = y => Math.round(4 + vn(y * .07, 1, 71) * 7 + vn(y * .4, 5, 75) * 3 + (vn(y * .35, 2, 72) > .74 ? 4 : 0));
+  for (let y = 0; y < H; y++) {
+    const ex = edgeAt(y);
+    for (let x = ex; x < W; x++) {
+      const n = vn(x * .05, y * .05, 61) * .6 + vn(x * .2, y * .2, 62) * .4, t = y / H;
+      let c = n > .62 ? '#12304a' : n > .4 ? '#0f2740' : '#0c2034';
+      if (((x * 3 + y) % 7 === 0) && dith(x, y, .25)) c = '#143553';            // feine Gewebestruktur
+      if (t > .72 && dith(x, y, (t - .72) * 1.4)) c = '#091a2a';
+      if (x - ex < 2) c = x === ex ? '#081624' : '#1a4060';                       // gerissene Kante
+      px(x, y, c);
+    }
+    // lose Fäden
+    if (vn(y * .7, 3, 73) > .62) { const L = 2 + Math.floor(hs(y, 4, 74) * 9); for (let i = 1; i <= L; i++) { const x = ex - i, yy = y + Math.round(Math.sin(i * .9 + y) * .6); if (x >= 0 && (i < L - 1 || dith(x, yy, .5))) px(x, yy, i < 2 ? '#1a4060' : '#2a5578'); } }
+  }
+  // zarte Kompassrose als Wasserzeichen
+  { const cx = Math.round(W * .66), cy = Math.round(H * .58), R = Math.round(Math.min(W, H) * .42);
+    g.globalAlpha = .07;
+    for (let k = 0; k < 360; k += .5) { for (const rr of [R, R - 5]) px(cx + Math.round(Math.cos(k * Math.PI / 180) * rr), cy + Math.round(Math.sin(k * Math.PI / 180) * rr), '#e8bd55'); }
+    for (let i = 0; i < 8; i++) { const ang = i * Math.PI / 4, L = i % 2 ? R * .55 : R * .95; for (let r = 0; r < L; r++) { const w = Math.max(0, Math.round((1 - r / L) * (i % 2 ? 3 : 6))); for (let j = -w; j <= w; j++) px(cx + Math.round(Math.cos(ang) * r - Math.sin(ang) * j), cy + Math.round(Math.sin(ang) * r + Math.cos(ang) * j), '#e8bd55'); } }
+    g.globalAlpha = 1; }
+  /* ---------- Titel ---------- */
+  const L0 = FR + 2;
+  T('Spielmodus', L0, 9, { fs: 15, c: '#ffd24a', w: W - L0, al: 'center', sh: OL('#05090d') });
+  { const cy = 28, cx = Math.round(L0 + (W - L0) / 2), L = Math.round((W - L0) * .3);
+    for (let x = -L; x <= L; x++) { if (Math.abs(x) < 5) continue; if (dith(cx + x, cy, 1 - Math.abs(x) / L * .8)) px(cx + x, cy, '#b9822e'); }
+    for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (Math.abs(x) + Math.abs(y) <= 2) px(cx + x, cy + y, Math.abs(x) + Math.abs(y) === 2 ? '#7a5a14' : '#ffd24a'); }
+  /* ---------- Karten: ruhige Flächen mit großem Goldsymbol ---------- */
+  const GD = ['#fff0b0', '#ffd24a', '#e8bd55', '#b9822e', '#7a5a14', '#3a2a0e'];
+  const CX = L0 + 6, CW = W - CX - 10, top = 38, gap = 10, CH = Math.floor((H - top - 26 - gap) / 2);
+  const sel = opt.sel, ES = Math.min(50, CH - 14);
+  const ST = 'B2';
+  function card(y0, sel) {
+    const r = { x: CX, y: y0, w: CW, h: CH };
+    if (ST === 'box') {
+      g.fillStyle = sel ? 'rgba(255,210,74,.10)' : 'rgba(4,10,18,.42)'; g.fillRect(CX, y0, CW, CH);
+      const col = sel ? GD[1] : 'rgba(232,189,85,.35)';
+      for (let x = 0; x < CW; x++) { if (sel || dith(CX + x, y0, .7)) { px(CX + x, y0, col); px(CX + x, y0 + CH - 1, col); } }
+      for (let y = 0; y < CH; y++) { if (sel || dith(CX, y0 + y, .7)) { px(CX, y0 + y, col); px(CX + CW - 1, y0 + y, col); } }
+    }
+    if (ST === 'A') {                                                 // ohne Kasten: Schimmer hinter dem Symbol + Zeiger
+      if (sel) { const cx = CX + 12 + (ES >> 1), cy = y0 + (CH >> 1), R = ES * .95;
+        for (let y = -R; y <= R; y++) for (let x = -R * 1.6; x <= R * 4.2; x++) { const d = Math.hypot(x / (x < 0 ? 1.6 : 4.2), y) / R; if (d < 1 && dith(cx + Math.round(x), cy + Math.round(y), (1 - d) * .5)) px(cx + Math.round(x), cy + Math.round(y), 'rgba(255,210,74,.22)'); }
+        const ax = CX - 4, ay = y0 + (CH >> 1); for (let i = 0; i < 5; i++) for (let j = -i; j <= i; j++) px(ax + (4 - i), ay + j, i === 4 ? GD[3] : GD[1]); }
+    }
+    if (/^B/.test(ST)) {                                                 // aufgenähter Segel-Flicken mit Steppnaht
+      const eo = (t, k) => Math.round(vn(t * .3, k, 81) * 2.2);
+      for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
+        const dl = x - eo(y, 1), dr = CW - 1 - x - eo(y, 2), dt = y - eo(x, 3), db = CH - 1 - y - eo(x, 4), d = Math.min(dl, dr, dt, db);
+        if (d < 0) continue;
+        const L1 = ST === 'B1', SUB = ST === 'B2' || ST === 'B1s';
+        const pA = L1 ? (sel ? '#2b6a9a' : '#245b84') : (sel ? '#1d4a6e' : '#173c5a'), pB = L1 ? (sel ? '#27608d' : '#205179') : (sel ? '#1a4366' : '#143552'), pD = L1 ? (sel ? '#3478ab' : '#2b6890') : (sel ? '#22547a' : '#1a4262');
+        let c = d === 0 ? '#06121e' : (vn((CX + x) * .07, (y0 + y) * .07, 83) > .5 ? pA : pB);
+        if (d > 0 && ((x * 3 + y) % 7 === 0) && dith(CX + x, y0 + y, .3)) c = pD;
+        if (d === 3 && (SUB ? ((x + y) % 7 < 2) : ((x + y) % 4 < 2))) c = SUB ? (sel ? '#a58a45' : '#41607a') : (sel ? GD[1] : '#5d7f9a');
+        px(CX + x, y0 + y, c);
+      }
+    }
+    if (ST === 'C') {                                                 // Wimpel-Band mit Medaillon
+      const bx = CX + 10 + (ES >> 1), bh = 50, by = y0 + (CH >> 1) - (bh >> 1), bw = CW - (bx - CX), notch = 9;
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+        const dy = Math.abs(y - bh / 2), cut = bw - notch + Math.round(dy / (bh / 2) * notch); if (x > cut) continue;
+        const wav = Math.round(Math.sin(x / 13) * 1.2), yy = y + wav;
+        const e = y === 0 || y === bh - 1 || x === cut, e2 = y === 1 || y === bh - 2 || x === cut - 1;
+        px(bx + x, by + yy, e ? '#1a0606' : e2 ? (sel ? GD[1] : '#7a4a1a') : (sel ? (y < bh * .4 ? '#a8261c' : '#8a1e18') : (y < bh * .4 ? '#5a1814' : '#481210')));
+      }
+      const mx = CX + 12 + (ES >> 1), my = y0 + (CH >> 1), R = (ES >> 1) + 9;
+      for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) { const d = Math.hypot(x, y); if (d > R) continue; px(mx + x, my + y, d > R - 1 ? '#1a0e04' : d > R - 3 ? (x + y < 0 ? GD[0] : GD[3]) : d > R - 4 ? GD[4] : (vn((mx + x) * .2, (my + y) * .2, 85) > .5 ? '#0f2740' : '#0c2034')); }
+    }
+    return r;
+  }
+  // Symbol 1: Schriftrolle mit gepunktetem Weg zum X und Stern
+  function emblemStory(cx, cy, R) {
+    const w = Math.round(R * 1.7), h = Math.round(R * 1.15), x0 = cx - (w >> 1), y0 = cy - (h >> 1);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const wav = Math.round(Math.sin(x / w * Math.PI * 2) * 1.5); const yy = y + wav; if (yy < 0 || yy >= h) continue;
+      const e = y === 0 || y === h - 1 || x === 0 || x === w - 1; px(x0 + x, y0 + yy, e ? GD[4] : (dith(x0 + x, y0 + yy, .18) ? GD[3] : (y < h * .35 ? GD[1] : GD[2]))); }
+    for (const sx of [x0 - 3, x0 + w - 2]) for (let y = -2; y < h + 3; y++) for (let x = 0; x < 5; x++) { const e = x === 0 || x === 4 || y === -2 || y === h + 2; const yy = y0 + y + Math.round(Math.sin(((sx - x0) / w) * Math.PI * 2) * 1.5); px(sx + x, yy, e ? GD[5] : x === 1 ? GD[0] : x === 3 ? GD[3] : GD[2]); }
+    const pts = [[.12, .8], [.3, .3], [.52, .62], [.78, .32]]; let dash = 0;
+    for (let i = 0; i < pts.length - 1; i++) { const ax = x0 + pts[i][0] * w, ay = y0 + pts[i][1] * h, bx = x0 + pts[i + 1][0] * w, by = y0 + pts[i + 1][1] * h, L = Math.hypot(bx - ax, by - ay);
+      for (let t = 0; t < L; t += .6) { dash += .6; if (dash % 4 < 2) px(Math.round(ax + (bx - ax) * t / L), Math.round(ay + (by - ay) * t / L), GD[5]); } }
+    { const xx = Math.round(x0 + .82 * w), yy = Math.round(y0 + .3 * h); for (let i = -3; i <= 3; i++) for (const d of [0, 1]) { px(xx + i + d, yy + i, '#c42a1e'); px(xx + i + d, yy - i, '#c42a1e'); } }
+    { const sx = cx + Math.round(R * .95), sy = cy - Math.round(R * .85); for (let i = -4; i <= 4; i++) { px(sx + i, sy, Math.abs(i) < 2 ? GD[0] : GD[2]); px(sx, sy + i, Math.abs(i) < 2 ? GD[0] : GD[2]); } px(sx + 1, sy + 1, GD[1]); px(sx - 1, sy - 1, GD[1]); px(sx + 1, sy - 1, GD[1]); px(sx - 1, sy + 1, GD[1]); }
+  }
+  // Symbol 2: Steuerrad über stilisierten Wellen
+  function emblemClassic(cx, cy, R) {
+    const r = Math.round(R * .62);
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; for (let t = 3; t <= r + 5; t++) { const x = Math.round(cx + Math.cos(a) * t), y = Math.round(cy + Math.sin(a) * t); px(x, y, t > r + 2 ? GD[1] : GD[3]); if (t > r + 2) { px(x + 1, y, GD[2]); px(x, y + 1, GD[3]); } } }
+    for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) { const d = Math.hypot(x, y); if (d > r - 2.2 && d < r + .8) px(cx + x, cy + y, d > r - .3 ? GD[4] : (x + y < 0 ? GD[0] : GD[2])); if (d < 3.4) px(cx + x, cy + y, d > 2.4 ? GD[4] : GD[1]); }
+  }
+  
+  const a = card(top, sel === 0), b2 = card(top + CH + gap, sel === 1);
+  if (ST === 'A') { const cy = top + CH + (gap >> 1), cx = Math.round(CX + CW / 2), L = Math.round(CW * .42); for (let x = -L; x <= L; x++) { if (Math.abs(x) < 4) continue; if (dith(cx + x, cy, 1 - Math.abs(x) / L * .85)) px(cx + x, cy, '#8a6a2e'); } for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (Math.abs(x) + Math.abs(y) <= 2) px(cx + x, cy + y, Math.abs(x) + Math.abs(y) === 2 ? '#7a5a14' : GD[2]); }
+  for (const [r, f, title, sub, i] of [[a, emblemStory, 'Story-Modus', 'Die Reise des Brokkoli-Piraten', 0], [b2, emblemClassic, 'Klassisch', 'Endlos auf See – wie lange hältst du durch?', 1]]) {
+    const ex = r.x + 12 + (ES >> 1), ey = r.y + (r.h >> 1);
+    f(ex, ey, ES >> 1);
+    const tx = r.x + ES + (ST === 'C' ? 28 : 22);
+    T(title, tx, r.y + r.h / 2 - 15, { fs: 13, c: sel === i ? '#ffd24a' : '#f3ecd2', sh: OL('#05090d') });
+    T(sub, tx, r.y + r.h / 2 + 1, { fs: 7, c: ST === 'C' ? '#f0d8c8' : '#b9c8d4', w: r.x + r.w - tx - (ST === 'C' ? 16 : 6), wrap: true, sh: OL('#05090d') });
+  }
+  /* ---------- Zurück ---------- */
+  T('‹  Zurück', CX, H - 19, { fs: 9.5, c: '#d8e2ea', sh: OL('#05090d') });
+  for (let x = CX; x < CX + 44; x++) if (dith(x, H - 7, 1 - (x - CX) / 50)) px(x, H - 7, '#b9822e');
+  // Klickflächen
+  const hit = (r, fn) => { const e = document.createElement('div'); e.style.cssText = `position:absolute;left:${r.x * s}px;top:${r.y * s}px;width:${r.w * s}px;height:${r.h * s}px;cursor:pointer;-webkit-tap-highlight-color:transparent;`;
+    e.addEventListener('click', ev => { ev.stopPropagation(); fn(); }); P.appendChild(e); return e; };
+  hit(a, () => modePick(0)); hit(b2, () => modePick(1));
+  hit({ x: CX - 4, y: H - 24, w: 60, h: 20 }, () => modeClose());
+  modeHint = T('Story-Modus kommt bald …', CX + 62, H - 17, { fs: 8, c: '#ffd24a', sh: OL('#05090d') }); modeHint.style.opacity = 0; modeHint.style.transition = 'opacity .25s'; modeHint.style.pointerEvents = 'none';
+  if (!instant) requestAnimationFrame(() => requestAnimationFrame(() => { ov.style.opacity = 1; P.style.transform = 'translateX(0)'; }));
+}
+
+/* ---------- Story-Modus: Seekarte ---------- */
+function mapPaint(g, W, H, Hs, VMAX, done) {
+  const V = 'B', GREY = true;
+  const hs = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const vn = (x, y, k) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, a = hs(xi, yi, k), b = hs(xi + 1, yi, k), c = hs(xi, yi + 1, k), d = hs(xi + 1, yi + 1, k), u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const fbm = (x, y, k) => vn(x, y, k) * .55 + vn(x * 2.1, y * 2.1, k + 1) * .3 + vn(x * 4.3, y * 4.3, k + 2) * .15;
+  const M4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; const dith = (x, y, f) => f * 16 > M4[(y & 3) * 4 + (x & 3)];
+  const CC = {}; const K = h => CC[h] || (CC[h] = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]);
+  const B = new Uint8ClampedArray(W * H * 4);
+  const put = (x, y, h, a) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return; const c = K(h), i = (y * W + x) * 4;
+    if (a == null || a >= 1) { B[i] = c[0]; B[i + 1] = c[1]; B[i + 2] = c[2]; } else if (a > 0) { B[i] += (c[0] - B[i]) * a; B[i + 1] += (c[1] - B[i + 1]) * a; B[i + 2] += (c[2] - B[i + 2]) * a; } B[i + 3] = 255; };
+  const shade = (x, y, a) => put(x, y, '#020a16', a);
+  const ramp = (R, t, x, y) => { t = Math.max(0, Math.min(.999, t)) * (R.length - 1); const i = Math.floor(t); return (i + 1 < R.length && dith(x, y, t - i)) ? R[i + 1] : R[i]; };
+  const P = (u, v) => [Math.round(u * W), Math.round(H - v * Hs)];
+  // Ein Stich: Faden mit Glanz, Enden tauchen in den Stoff
+  const TH = { red: ['#6a1008', '#c8281a', '#f04a32', '#ff9a7a'], gold: ['#6a4a10', '#c8961e', '#ffd24a', '#fff2a8'], cream: ['#6a5a3a', '#b8a478', '#e8d8ac', '#fff6dc'], tq: ['#0e5a66', '#1fa0a8', '#4fd8d0', '#b0f6ec'],
+    wave: ['#163e66', '#3a7cb4', '#66acdc', '#a8d8f6'], brown: ['#2a1608', '#5a3418', '#8a5a2e', '#b88a52'], green: ['#0e3a18', '#1f6a2a', '#3c9a38', '#7ccc52'], grey: ['#2a3440', '#5a6672', '#8a96a2', '#b8c2cc'] };
+  function stitch(x1, y1, x2, y2, T, wide) {
+    const L = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1))), nx = -(y2 - y1) / L, ny = (x2 - x1) / L;
+    for (let i = 0; i <= L; i++) { const t = i / L, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; shade(x + 1, y + 1, .35); }
+    for (let i = 0; i <= L; i++) { const t = i / L, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t, end = i === 0 || i === L;
+      put(x, y, end ? T[1] : (i === 1 || i === L - 1) ? T[2] : T[3]);
+      if (wide) put(x + (ny > 0 ? 0 : 0) , y + 1, end ? T[0] : T[1]); }
+    shade(x1 - (x2 - x1) / L, y1 - (y2 - y1) / L, .5); shade(x2 + (x2 - x1) / L, y2 + (y2 - y1) / L, .5);
+  }
+  function runStitch(pts, T, on, off, wide, skip) { let acc = 0, segStart = null;
+    for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i]; const d = Math.hypot(bx - ax, by - ay); acc += d; const ph = acc % (on + off);
+      if (ph < on) { if (!segStart) segStart = [ax, ay]; } else if (segStart) { if (!skip || !skip(segStart[0], segStart[1])) stitch(Math.round(segStart[0]), Math.round(segStart[1]), Math.round(ax), Math.round(ay), T, wide); segStart = null; } } }
+
+  /* ---------- Segeltuch wie im Spielmodus-Fenster, nur größer ---------- */
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const n = vn(x * .022, y * .022, 61) * .6 + vn(x * .085, y * .085, 62) * .4;
+    let c = n > .62 ? '#12304a' : n > .4 ? '#0f2740' : '#0c2034';
+    if (n > .7 && dith(x, y, (n - .7) * 4)) c = '#153857';
+    if (((x * 3 + y) % 7 === 0) && dith(x, y, .25)) c = '#143553';
+    put(x, y, c);
+  }
+  const seams = [];
+  /* ---------- Inseln als aufgenähte Flicken ---------- */
+  const SKX = x => .12 + (x - 110) / 550 * .76, SKV = y => .235 + (2470 - y) / 2400 * (VMAX - .62);
+  const SKS = [[405, 2478], [168, 2240], [515, 2172], [618, 1990], [278, 1870], [492, 1590], [610, 1275], [428, 1030], [320, 800], [493, 525], [420, 110]];
+  const VIA = [[[405, 2400], [396, 2368], [330, 2348], [215, 2345]], [], [[600, 2135]], [[470, 1925]], [[150, 1790], [175, 1665], [330, 1605]], [[612, 1440]], [[565, 1150]], [[330, 925]], [[410, 645]], [[500, 330]]];
+  const DIR = [0, -58, -28, -95, -175, -15, -100, -118, -78, -95, -95];
+  const SV = SKS.map(([x, y]) => [SKX(x), SKV(y)]);
+  const SR = [0, .088, .082, .08, .085, .08, .085, .08, .085, .082, .15];
+  const ST = SV.map(([u, v]) => P(u, v));
+  const ISL = [[SKX(430), -.12, .32, 'harbor'], ...SV.slice(1).map(([u, v], i) => [u, v - .03, SR[i + 1], 'jungle'])]
+    .map(([u, v, r, t]) => { const [x, y] = P(u, v); return { x, y, r: r * Hs, t }; });
+  const Hf = new Float32Array(W * H), If = new Int8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = -9, bi = 0;
+    for (let i = 0; i < ISL.length; i++) { const I = ISL[i], wr = I.r * (I.t === 'harbor' ? .12 : .24), wx = x + (vn(x * .035, y * .035, 11 + i) - .5) * wr * 2, wy = y + (vn(x * .035, y * .035, 31 + i) - .5) * wr * 2;
+      const v = 1 - Math.hypot(wx - I.x, (wy - I.y) * 1.2) / I.r; if (v > m) { m = v; bi = i; } }
+    Hf[y * W + x] = m + (fbm(x * .08, y * .08, 7) - .5) * .18; If[y * W + x] = bi; }
+  const Hh = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? -1 : Hf[y * W + x];
+  /* ---------- Inseln: gemalt im selben Farbraum wie das Tuch ---------- */
+  // Uferlinien wie auf alten Karten (Echo-Linien im Wasser)
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const h = Hh(x, y); if (h > 0) continue;
+    const ECHO = V === 'A' ? [[-.05, '#b9965a', .55], [-.12, '#8a7448', .4], [-.21, '#6a5a3c', .3]] : V === 'B' ? [[-.23, '#5ab8c4', .35]] : [[-.08, '#5a7e96', .35], [-.2, '#3a5e78', .3]]; const HB = -.25;
+    if (V === 'B' && h > -.25) { const t = (h + .25) / .25; put(x, y, ramp(['#123a58', '#17506e', '#1d6684', '#2a7e92', '#3e94a0'], t, x, y)); }
+    for (const [th, c, a] of ECHO) if (h >= th && (Hh(x - 1, y) < th || Hh(x + 1, y) < th || Hh(x, y - 1) < th || Hh(x, y + 1) < th) && (V !== 'A' || th > -.1 || ((x / 3 | 0) + (y / 3 | 0)) & 1)) put(x, y, c, a);
+    if (V === 'A' && h > -.045) put(x, y, '#1a3a52', .4); if (V === 'C' && h > -.05) put(x, y, '#2a4a62', .5); }
+  const LAND = V === 'A' ? ['#2a3c3a', '#33483f', '#3d5444', '#48604a', '#566e52', '#687e5c'] : V === 'B' ? ['#245236', '#2c623c', '#367244', '#43824a', '#549452', '#6aa85c'] : ['#16303c', '#1e3c46', '#284a52', '#34585c', '#426866', '#567a72'];
+  const BEACH = V === 'B' ? ['#9a8658', '#b8a06a', '#d2ba80'] : V === 'A' ? ['#7a6a48', '#968258', '#ae9a68'] : ['#5a6264', '#727a78', '#8a928c'];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const h = Hh(x, y); if (h <= 0) continue;
+    const I = ISL[If[y * W + x]], coast = !(Hh(x - 1, y) > 0 && Hh(x + 1, y) > 0 && Hh(x, y - 1) > 0 && Hh(x, y + 1) > 0);
+    const lit = (h - Hh(x - 2, y - 2)) * (V === 'C' ? 6 : 3.2), n = vn(x * .022, y * .022, 61) * .6 + vn(x * .085, y * .085, 62) * .4;
+    let c;
+    if (I.t === 'rock') c = ramp(['#2a3442', '#3a4656', '#4e5a6a', '#647080'], .45 + lit + (n - .5) * .4, x, y);
+    else if (h < .09 || I.t === 'sand') c = ramp(BEACH, .5 + lit * .8 + (n - .5) * .5, x, y);
+    else c = ramp(LAND, .42 + lit + (n - .5) * .55 + Math.min(.15, h * .2), x, y);
+    if (coast) c = V === 'B' ? ((Hh(x, y - 1) <= 0 || Hh(x - 1, y) <= 0) ? '#f0dca0' : '#7a6440') : V === 'C' ? ((Hh(x, y - 1) <= 0 || Hh(x - 1, y) <= 0) ? '#c4d8e0' : '#6a8494') : ((Hh(x, y - 1) <= 0 || Hh(x - 1, y) <= 0) ? '#e8c87a' : '#a08048');
+    put(x, y, c); }
+  // innerer Schatten rechts unten am Ufer
+  for (let y = 1; y < H - 2; y++) for (let x = 1; x < W - 2; x++) if (Hh(x, y) > 0 && (Hh(x + 1, y + 1) <= 0 || Hh(x + 2, y + 2) <= 0) && Hh(x + 1, y) > 0 && Hh(x, y + 1) > 0) put(x, y, '#0c1e2c', .35);
+  // Hügel & Bäume als gezeichnete Symbole
+  const objs = [];
+  for (let y = 3; y < H; y += 4) for (let x = 3; x < W; x += 5) { const xx = x + Math.round((hs(x, y, 70) - .5) * 4), yy = y + Math.round((hs(x, y, 71) - .5) * 3), h = Hh(xx, yy); if (h < .14) continue;
+    const I = ISL[If[yy * W + xx]]; if (I.t === 'sand' || I.t === 'rock') continue; if (I.t === 'harbor' && (h > .62 || Math.abs(xx - ST[0][0]) < 50)) continue;
+    if (ST.slice(1).some(p => Math.abs(xx - p[0]) < 10 && yy > p[1] - 8 && yy < p[1] + 16)) continue;
+    if (I.r > Hs * .2 && h > .42 && hs(x, y, 76) < .16) objs.push(['hill', xx, yy]); else if (hs(x, y, 72) < .5) objs.push(['tree', xx, yy, hs(x, y, 73) > .5]); }
+  for (let y = 4; y < H; y += 7) for (let x = 4; x < W; x += 9) { const h = Hh(x, y), I = ISL[If[y * W + x]]; if (h > .03 && h < .1 && I.t !== 'rock' && hs(x, y, 74) < .28) objs.push(['palm', x, y, hs(x, y, 75) > .5 ? 1 : -1]); }
+  objs.sort((a, b) => a[2] - b[2]);
+  for (const o of objs) { const [k, x, y] = o;
+    if (k === 'tree') { const C = V === 'B' ? (o[3] ? ['#123422', '#2e7040', '#46904c', '#72b462'] : ['#123422', '#286238', '#3c8044', '#62a456']) : V === 'A' ? (o[3] ? ['#14241e', '#3a5a44', '#4e7050', '#6a8a5e'] : ['#14241e', '#324e3c', '#46644a', '#5e7e56']) : (o[3] ? ['#0a1c26', '#244a50', '#365e62', '#507a76'] : ['#0a1c26', '#1e4048', '#30565a', '#466e6c']);
+      put(x + 1, y + 2, '#0a1a26', .5); put(x + 2, y + 2, '#0a1a26', .35); put(x, y + 2, '#5a4632');
+      for (const [dx, dy, i] of [[0, -2, 2], [-1, -1, 2], [0, -1, 3], [1, -1, 1], [-1, 0, 2], [0, 0, 2], [1, 0, 1], [0, 1, 1], [-2, -1, 0], [2, -1, 0], [-2, 0, 0], [2, 0, 0], [-1, 1, 0], [1, 1, 0], [-1, -2, 0], [1, -2, 0], [0, -3, 0]]) put(x + dx, y + dy, C[i]); }
+    else if (k === 'hill') { for (let dx = -6; dx <= 6; dx++) { const top = Math.round(Math.sqrt(Math.max(0, 1 - (dx / 6.5) ** 2)) * 5); for (let dy = 0; dy < top; dy++) put(x + dx, y - dy, dx > 0 ? (((dx + dy) & 1) ? '#162c3a' : '#22404c') : '#3e6a6a'); put(x + dx, y - top, '#c8aa66'); } }
+    else if (k === 'palm') { const f = o[3]; for (let i = 0; i < 6; i++) put(x + Math.round(Math.sin(i * .25) * 2 * f), y - i, '#6a5a3e'); const tx = x + Math.round(Math.sin(5 * .25) * 2 * f), ty = y - 5;
+      for (const ang of [-2.8, -2.2, -1.57, -.95, -.35]) for (let t = 1; t <= 4; t++) put(tx + Math.cos(ang) * t, ty + Math.sin(ang) * t + t * t * .12, t < 3 ? '#3e7466' : '#5a907a'); } }
+
+  if (GREY) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const ii = If[y * W + x]; if (ii < 1 || ii <= done + 1 || Hh(x, y) < -.24) continue;
+    const i = (y * W + x) * 4, l = B[i] * .3 + B[i + 1] * .55 + B[i + 2] * .15, f = Hh(x, y) > 0 ? .9 : .75 * Math.min(1, (Hh(x, y) + .24) / .1);
+    B[i] += (l * .7 + 8 - B[i]) * f; B[i + 1] += (l * .7 + 14 - B[i + 1]) * f; B[i + 2] += (l * .7 + 24 - B[i + 2]) * f; }
+  /* ---------- Hafen: Häuser, Leuchtturm, Steg ---------- */
+  const satin = (x, y, w, h, R, dir) => { for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) { const k = dir === 'v' ? ((c + (r >> 1)) & 1) : (((c >> 1) + r) & 1); put(x + c, y + r, R[k ? 2 : 1]); } };
+  { const huts = []; for (let y = H - 4; y > 0; y -= 2) for (let x = ST[0][0] - 80; x < ST[0][0] + 70; x += 3) { const h = Hh(x, y); if (If[y * W + x] !== 0 || h < .26 || h > .6 || Math.abs(x - ST[0][0] + 9) < 9) continue;
+      if (hs(x, y, 80) < .3 && huts.every(q => Math.abs(q[0] - x) > 14 || Math.abs(q[1] - y) > 11) && huts.length < 8) huts.push([x, y, huts.length % 2]); }
+    huts.sort((a, b) => a[1] - b[1]);
+    for (const [x, y, w] of huts) { for (let r = 0; r < 8; r++) for (let c = 0; c < 12; c++) shade(x - 5 + c + 2, y - 4 + r + 2, .35);
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 10; c++) put(x - 5 + c, y - 1 + r, c > 6 ? '#8a7c62' : (r === 4 ? '#a89a78' : '#c8b896')); put(x - 2, y + 1, '#5a3418'); put(x - 2, y + 2, '#5a3418'); put(x + 2, y + 1, '#e8bd55');
+      for (let r = 0; r < 4; r++) for (let c = -6 + (3 - r); c <= 5 - (3 - r) + 1; c++) put(x + c - 0, y - 5 + r, c > 1 ? (w ? '#7a2a20' : '#7a3a1e') : (w ? '#a8402e' : '#a8562a'));
+      for (let c = -6; c <= 6; c++) put(x + c, y - 1, '#2a1a10'); }
+    // Leuchtturm
+    let lx = ST[0][0] + 64, ly = ST[0][1]; while (ly < H - 1 && Hh(lx, ly) < .24) ly++; ly += 6;
+    for (let r = 0; r < 26; r++) for (let c = -4; c <= 6; c++) shade(lx + c + 2, ly - r + 2, r < 18 ? .3 : 0);
+    for (let r = 0; r < 17; r++) { const w = 3 - (r > 10 ? 1 : 0); for (let c = -w; c <= w; c++) put(lx + c, ly - r, Math.floor(r / 4) % 2 ? (((c + r) & 1) ? '#f04a32' : '#c8281a') : (((c + r) & 1) ? '#fff6dc' : '#e2d6b8')); }
+    for (let c = -4; c <= 4; c++) put(lx + c, ly - 17, '#2a1608'); for (let r = 18; r < 22; r++) for (let c = -2; c <= 2; c++) put(lx + c, ly - r, Math.abs(c) === 2 ? '#2a1608' : ((c + r) & 1 ? '#fff2a8' : '#ffd24a'));
+    for (let r = 22; r < 25; r++) for (let c = -(25 - r); c <= 25 - r; c++) put(lx + c, ly - r, (c + r) & 1 ? '#f04a32' : '#a8201a');
+    for (const [a, L] of [[-2.9, 18], [-3.3, 16], [-2.6, 14]]) { const pts = []; for (let t = 4; t <= L; t++) pts.push([lx + Math.cos(a) * t, ly - 20 + Math.sin(a) * t]); pts.forEach(([px_, py_], i) => { if (i % 3 < 2) put(px_, py_, '#e8bd55', .55 - i * .03); }); }
+    // Steg
+    const sx = ST[0][0] - 9; let yb = ST[0][1] + 2; while (Hh(sx, yb) < .02 && yb < H) yb++;
+    for (let y = ST[0][1] + 2; y <= yb + 2; y++) { for (let c = -2; c <= 3; c++) shade(sx + c + 1, y + 1, .35); for (let c = -2; c <= 2; c++) put(sx + c, y, y % 3 === 0 ? '#3a2614' : (c < 1 ? '#8a6a44' : '#6a5034')); }
+  }
+
+  /* ---------- Route als Laufstich ---------- */
+  const route = [];
+  { /* Weg nach der Vorlage des Nutzers (Bildkoordinaten 1392x2576) */
+    const UP = [
+      ['S',0],[748,2335],[700,2308],[600,2305],[480,2335],[370,2368],[300,2365],[265,2335],[265,2300],['S',1],
+      [265,2135],[268,2105],[310,2085],[400,2090],[480,2130],[560,2170],[660,2205],[770,2220],[880,2222],['S',2],
+      [1035,2168],[1100,2150],[1130,2100],['S',3],
+      [1190,1895],[1180,1850],[1110,1808],[1030,1812],[940,1855],[850,1895],[740,1915],[620,1912],['S',4],
+      [410,1878],[320,1840],[268,1785],[266,1720],[310,1672],[400,1655],[520,1665],[640,1690],[740,1708],[830,1697],['S',5],
+      [985,1608],[1060,1558],[1110,1500],[1137,1435],['S',6],
+      [1183,1250],[1190,1180],[1140,1125],[1050,1108],[960,1125],[860,1158],['S',7],
+      [690,1120],[610,1085],[560,1040],[545,1003],['S',8],
+      [565,815],[600,775],[690,758],[790,770],[885,742],['S',9],
+      [990,620],[1010,565],[985,515],[920,500],[840,515],[770,500],[735,455],[738,430],['S',10]];
+    const PTS = []; let seg = 0;
+    for (const q of UP) { if (q[0] === 'S') { const k = q[1]; PTS.push({ p: ST[k], seg: k }); seg = k; } else PTS.push({ p: [q[0] * W / 1392, q[1] * H / 2576], seg }); }
+    /* Punkte vor Insel k gehören noch zu Segment k-1 */
+    for (let i = 0; i < PTS.length; i++) { if (UP[i][0] !== 'S') { let j = i; while (UP[j][0] !== 'S') j++; const nk = UP[j][1]; let jb = i; while (jb >= 0 && UP[jb][0] !== 'S') jb--; const pk = UP[jb][1]; /* Punkt liegt zwischen Station pk und nk */ PTS[i].seg = pk; } }
+    for (let k = 0; k < ST.length - 1; k++) route.push([]);
+    const dense = [];
+    for (let i = 0; i < PTS.length - 1; i++) { const p0 = PTS[Math.max(0, i - 1)].p, p1 = PTS[i].p, p2 = PTS[i + 1].p, p3 = PTS[Math.min(PTS.length - 1, i + 2)].p, k = Math.min(ST.length - 2, PTS[i].seg);
+      const n = Math.max(8, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 1.2));
+      for (let m = 0; m < n; m++) { const t = m / n, t2 = t * t, t3 = t2 * t, f = (a, b, c, d) => .5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+        dense.push({ k, x: f(p0[0], p1[0], p2[0], p3[0]), y: f(p0[1], p1[1], p2[1], p3[1]) }); } }
+    /* leichte Glättung für elegantere Bögen */
+    for (let pass = 0; pass < 6; pass++) for (let i = 6; i < dense.length - 6; i++) { let sx = 0, sy = 0; for (let d = -6; d <= 6; d++) { sx += dense[i + d].x; sy += dense[i + d].y; } dense[i].sx = sx / 13; dense[i].sy = sy / 13; }
+    /* (Glättung nur einmal anwenden, um die Treue zur Vorlage zu halten) */
+    for (let i = 6; i < dense.length - 6; i++) { dense[i].x = dense[i].sx; dense[i].y = dense[i].sy; }
+    for (const d of dense) route[d.k].push([d.x, d.y]); }
+  const nearSt = (x, y) => { x = Math.round(x); y = Math.round(y); if (Math.hypot(x - ST[0][0], y - ST[0][1]) < 12) return true; return Hh(x, y) > -.05 && If[y * W + x] >= 1; };
+  route.forEach((seg, k) => { const on = k <= done; if (on) { runStitch(seg, ['#7a5a14', '#e8bd55', '#e8bd55', '#e8bd55'], 5, 6, false, nearSt); }
+    else { runStitch(seg, ['#41607a', '#5a7a94', '#5a7a94', '#5a7a94'], 4, 6, false, nearSt); } });
+
+  /* ---------- Stationen: gestickte Flaggen ---------- */
+  const DIG = { 1: ['010', '110', '010', '010', '111'], 2: ['111', '001', '111', '100', '111'], 3: ['111', '001', '111', '001', '111'], 4: ['101', '101', '111', '001', '001'], 5: ['111', '100', '111', '001', '111'], 6: ['111', '100', '111', '101', '111'], 7: ['111', '001', '010', '010', '010'], 8: ['111', '101', '111', '101', '111'], 9: ['111', '101', '111', '001', '111'], 0: ['111', '101', '101', '101', '111'] };
+  function marker(x, y, st, num) {
+    const F = st === 'act' ? ['#5a0c08', '#b8221a', '#e83a28', '#ff7a5a'] : st === 'done' ? ['#08060a', '#1e1a24', '#34303c', '#4c4656'] : ['#4a4e56', '#727680', '#848892', '#969aa2'];
+    const sk = st === 'lock' ? ['#3c4048', '#4a4e56'] : ['#d8ccb0', '#fff6e0'], edgeT = st === 'done' ? TH.gold : st === 'act' ? ['#3a0806', '#7a1410', '#9a1c14', '#9a1c14'] : ['#2a2e34', '#4a4e56', '#4a4e56', '#4a4e56'];
+    const pole = st === 'lock' ? TH.grey : TH.brown, ph = 24, fw = 18, fh = 13;
+    if (st === 'act') { const pts = []; for (let a = 0; a <= 360; a += 2) pts.push([x + Math.cos(a * Math.PI / 180) * 16, y + 2 + Math.sin(a * Math.PI / 180) * 6.5]); runStitch(pts, TH.gold, 3, 2); }
+    // Pfahl
+    for (let yy = y - ph; yy <= y; yy++) { shade(x + 2, yy + 1, .4); const br = false; put(x - 1, yy, br ? pole[0] : pole[3]); put(x, yy, br ? pole[0] : pole[2]); put(x + 1, yy, pole[1]); }
+    for (const [dx, dy, k] of [[-1, -1, 2], [0, -1, 3], [1, -1, 2], [-1, 0, 2], [0, 0, 3], [1, 0, 1], [0, 1, 1]]) put(x + dx, y - ph - 2 + dy, st === 'lock' ? TH.grey[k] : TH.gold[k]);
+    // Flagge in Plattstich
+    const fx = x + 2, fy = y - ph + 1, notch = 5, cut = r => fw - 1 - Math.round(notch * (1 - Math.abs(r - (fh - 1) / 2) / ((fh - 1) / 2))), ins = (c, r) => c >= 0 && r >= 0 && r < fh && c <= cut(r);
+    for (let c = -1; c <= fw + 1; c++) { const wv = Math.round(Math.sin(c * .4 + 1) * 1.2), lt = Math.cos(c * .4 + 1); for (let r = -1; r <= fh; r++) {
+      if (ins(c, r)) { const k = lt > .55 ? 3 : (lt > -.2 ? 2 : 1); put(fx + c, fy + r + wv, F[Math.max(0, Math.min(3, k - (r > fh - 4 ? 1 : 0)))]); }
+      else if (c >= 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => ins(c + a, r + b))) { put(fx + c, fy + r + wv, edgeT[1]); shade(fx + c + 1, fy + r + wv + 1, .35); } } }
+    const ex = fx + 4, ey = fy + 3 + Math.round(Math.sin(6 * .4 + 1) * 1.2);
+    ['.#####.', '#######', '#..#..#', '#######', '.#.#.#.', '.......', '#..#..#', '.##.##.'].forEach((r, i) => { for (let c = 0; c < 7; c++) if (r[c] === '#') put(ex + c, ey + i, sk[1]); });
+    // Nummern-Knopf aus Filz
+    const nx = x, ny = y + 8; for (let dy = -6; dy <= 7; dy++) for (let dx = -6; dx <= 7; dx++) if (dx * dx + dy * dy <= 30 && (dx - 1) ** 2 + (dy - 1) ** 2 > 30) shade(nx + dx, ny + dy, .45);
+    for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) { const d = dx * dx + dy * dy; if (d > 30) continue; const lockC = ['#5a5e66', '#7a7e86', '#9a9ea6'], cr = ['#a88a52', '#e8d4a0', '#fff0c8'], R = st === 'lock' ? lockC : cr;
+      put(nx + dx, ny + dy, d > 22 ? R[0] : (dx + dy < -1 ? R[2] : R[1])); }
+    for (let a = 0; a < 360; a += 30) put(nx + Math.round(Math.cos(a * Math.PI / 180) * 3.6), ny + Math.round(Math.sin(a * Math.PI / 180) * 3.6), st === 'lock' ? '#4a4e56' : '#8a5a2e', .0);
+    const ds = String(num), dx0 = nx - 1 - (ds.length - 1) * 2; [...ds].forEach((d, di) => DIG[d].forEach((r, i) => { for (let c = 0; c < 3; c++) if (r[c] === '1') put(dx0 + di * 4 + c, ny - 2 + i, st === 'lock' ? '#34383e' : (st === 'act' ? '#a8201a' : '#3a1e08')); }));
+    if (st === 'act') { const ay = y - ph - 14; ['.ggggggg.', '..ggggg..', '...ggg...', '....g....'].forEach((r, i) => { for (let c = 0; c < 9; c++) if (r[c] === 'g') { shade(x - 4 + c + 1, ay + i + 1, .4); put(x - 4 + c, ay + i, (c + i) & 1 ? TH.gold[3] : TH.gold[2]); } });
+      for (let c = 0; c < 9; c++) put(x - 4 + c, ay - 1, c % 2 ? TH.gold[1] : TH.gold[2]); }
+  }
+  for (let i = 1; i < ST.length; i++) marker(ST[i][0], ST[i][1], i <= done ? 'done' : i === done + 1 ? 'act' : 'lock', i);
+
+  if (V === 'C') { const mx = W * .78, my = H * .18; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (Hh(x, y) > 0) continue; const d = Math.hypot((x - mx) / W, (y - my) / H * .6); if (d < .32) put(x, y, '#3a6a8a', (1 - d / .32) * .28);
+    if (d < .26 && vn(x * .05, y * .7, 95) > .86 && (y % 3 === 0)) put(x, y, '#a8c8dc', .45 * (1 - d / .26)); } }
+  if (V === 'A') for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) put(x, y, '#3a2a10', .06);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = Math.min(x, W - 1 - x) / (W * .12); if (e < 1) put(x, y, '#06121e', (1 - e) * (1 - e) * .55); }
+  if (V === 'A') for (const xx of [7, 10, W - 8, W - 11]) for (let y = 0; y < H; y++) put(xx, y, xx === 7 || xx === W - 8 ? '#c8a65e' : '#8a7040', .85);
+  g.putImageData(new ImageData(B, W, H), 0, 0);
+  const inIsl = (x, y) => { x = Math.round(x); y = Math.round(y); return x >= 0 && y >= 0 && x < W && y < H && Hf[y * W + x] > -.05 && If[y * W + x] >= 1; };
+  return { ST, route, inIsl };
+}
+
+let mapOv = null, mapHintEl = null, mapHintT = 0, mapCache = null, mapStyleDone = false, mapShipAt = -1, mapShipFace = 1, mapSail = null;
+function mapDone() { try { return Math.max(0, Math.min(9, parseInt(localStorage.getItem('bp_story_done'), 10) || 0)); } catch (e) { return 0; } }
+const MAP_OX = 38, MAP_OY = 37;
+function mapShipSprite(mode) {
+  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 44; const g = cv.getContext('2d');
+  const put = (x, y, h, a) => { g.globalAlpha = a == null ? 1 : a; g.fillStyle = h; g.fillRect(Math.round(MAP_OX + x), Math.round(MAP_OY + y), 1, 1); };
+  const shade = (x, y, a) => put(x, y, '#020a16', a);
+  if (mode === 'shadow') {            // Rumpfform: dünn, spitz zulaufend, feine Linie zur Bugspitze
+    for (let x = -12; x <= 13; x++) shade(x + 1, 1, .5);
+    for (let x = -8; x <= 10; x++) shade(x + 1, 2, .32);
+    for (let x = -4; x <= 6; x++) shade(x + 1, 3, .15);
+    for (let x = 14; x <= 22; x++) shade(x, 1, .48 - (x - 14) * .05);
+    return cv; }
+  if (mode === 'wake') { const x = 0, y = 0; for (let i = 0; i < 18; i++) if (i % 3 < 2) put(x - 16 - i, y + 1 + i * .25, '#a8c8d8', .75 - i * .03); return cv; }
+  { const x = 0, y = 0;
+    const rows = [[-14, 15], [-13, 15], [-13, 14], [-12, 13], [-10, 11], [-7, 8]];
+    rows.forEach(([a, b], r) => { for (let c = a; c <= b; c++) { let col = r === 0 ? '#ffd24a' : (((c >> 1) + r) & 1) ? '#9a6a3a' : '#7a4a24'; if (r === 0 && c % 2) col = '#c8961e'; if (r === 5) col = '#4a2810'; if (r === 2 && (c + 20) % 5 === 0 && c > a + 1 && c < b - 2) col = '#2a1608'; put(x + c, y - 5 + r, col); } });
+    for (let r = 0; r < 4; r++) for (let c = -14; c <= -7; c++) put(x + c, y - 9 + r, r === 0 ? ((c & 1) ? '#ffd24a' : '#c8961e') : ((((c >> 1) + r) & 1) ? '#9a6a3a' : '#7a4a24'));
+    for (let t = 0; t < 7; t++) put(x + 15 + t, y - 6 - Math.round(t * .45), '#7a4a24');
+    const mast = (mx, top) => { for (let yy = y - 6; yy >= y - top; yy--) { put(mx, yy, (yy % 4) ? '#b88a52' : '#5a3418'); put(mx + 1, yy, '#5a3418'); } };
+    mast(x - 2, 33); mast(x + 8, 25);
+    const sail = (cx, y1, y2, w) => { for (let yy = y1; yy <= y2; yy++) { const t = (yy - y1) / (y2 - y1), bul = Math.round(Math.sin(t * Math.PI) * 2); for (let c = -w; c <= w + bul; c++) { const u = (c + w) / (2 * w + bul);
+      const st = ((c + (yy >> 1)) & 1); let col = u < .35 ? (st ? '#4a4a58' : '#3a3a48') : u < .75 ? (st ? '#30303c' : '#262632') : (st ? '#20202a' : '#16161e'); put(cx + c, yy, col); } }
+      for (let c = -w - 1; c <= w + 1; c++) put(cx + c, y1 - 1, '#5a3418'); };
+    sail(x - 1, y - 29, y - 17, 8); sail(x - 1, y - 15, y - 8, 9); sail(x + 9, y - 22, y - 9, 6);
+    ['.###.', '#####', '#.#.#', '#####', '.#.#.'].forEach((r, i) => { for (let c = 0; c < 5; c++) if (r[c] === '#') put(x - 3 + c, y - 26 + i, '#ece2c6'); });
+    for (let c = 0; c < 8; c++) { const wv = Math.round(Math.sin(c * .8) * .8); for (let r = 0; r < 4; r++) put(x + c, y - 33 + r + wv, ((c + r) & 1) ? '#f04a32' : '#c8281a'); }
+  }
+  return cv;
+}
+function mapIdxAlong(sg, d) { let acc = 0, i = 1; for (; i < sg.length - 1 && acc < d; i++) acc += Math.hypot(sg[i][0] - sg[i - 1][0], sg[i][1] - sg[i - 1][1]); return i; }
+function mapIdxMargin(sg, R, m) { let i = sg.length - 1; while (i > 0 && R.inIsl(sg[i][0], sg[i][1])) i--; let acc = 0; for (; i > 0 && acc < m; i--) acc += Math.hypot(sg[i][0] - sg[i - 1][0], sg[i][1] - sg[i - 1][1]); return i; }
+function mapDock(R, k, front) {     // front: Schiff liegt vor der Insel (Level noch offen); sonst hinter der Insel (geschafft)
+  if (k === 0) return [R.ST[0][0] + 8, R.ST[0][1] + 8];
+  if (!front && k < R.ST.length - 1) { const sg = R.route[k], i = mapIdxAlong(sg, 50); return [Math.round(sg[i][0]), Math.round(sg[i][1]) + 6]; }
+  const sg = R.route[k - 1], i = mapIdxMargin(sg, R, 36); return [Math.round(sg[i][0]), Math.round(sg[i][1]) + 6];
+}
+function mapPath(R, a) {            // Fahrtweg von Station a bis vor die nächste Insel
+  const sgA = R.route[a], pts = [mapDock(R, a, false)], b0 = a === 0 ? 0 : mapIdxAlong(sgA, 50), e = mapIdxMargin(sgA, R, 36);
+  for (let i = b0; i <= e; i++) pts.push([sgA[i][0], sgA[i][1] + 6]);
+  return pts;
+}
+function mapBuild(keepScroll) {
+  const done = mapDone(), old = mapOv; let frac = null;
+  if (mapSail) { cancelAnimationFrame(mapSail.raf); mapShipAt = mapSail.to; mapSail = null; }
+  if (old) { if (keepScroll) frac = old.scrollTop / Math.max(1, old.scrollHeight - old.clientHeight); old.remove(); }
+  if (!mapStyleDone) { mapStyleDone = true; const st = document.createElement('style'); st.textContent = '#mapOv{scrollbar-width:none;-ms-overflow-style:none}#mapOv::-webkit-scrollbar{display:none}@keyframes mapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5em)}}'; document.head.appendChild(st); }
+  const SH = innerHeight, dpr = devicePixelRatio || 1, gs = Math.max(1, Math.floor(SH / 214 * 2) / 2);
+  const s = Math.max(2, Math.round(dpr * gs * .75)) / dpr, W = Math.ceil(innerWidth / s), Hs = Math.ceil(SH / s), VMAX = 4, H = Math.ceil(Hs * VMAX);
+  const key = W + 'x' + H + 'x' + done;
+  if (!(mapCache && mapCache.key === key)) { const cv0 = document.createElement('canvas'); cv0.width = W; cv0.height = H; const R0 = mapPaint(cv0.getContext('2d'), W, H, Hs, VMAX, done); mapCache = { key, cv: cv0, R: R0 }; }
+  const R = mapCache.R, ST = R.ST;
+  if (mapShipAt < done || mapShipAt > done + 1) mapShipAt = done;
+  const ov = document.createElement('div'); ov.id = 'mapOv'; mapOv = ov;
+  ov.style.cssText = 'position:fixed;inset:0;z-index:46;background:#06121e;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .28s;';
+  const wrap = document.createElement('div'); wrap.style.cssText = `position:relative;width:${W * s}px;height:${H * s}px;margin:0 auto;`; ov.appendChild(wrap);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = `position:absolute;left:0;top:0;width:${W * s}px;height:${H * s}px;image-rendering:pixelated;`;
+  cv.getContext('2d').drawImage(mapCache.cv, 0, 0); wrap.appendChild(cv);
+  const OL = (c, q) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1]].map(([a, b]) => `${a * q}px ${b * q}px 0 ${c}`).join(',');
+  const lab = document.createElement('div'); lab.textContent = 'Brokkoli-Hafen';
+  lab.style.cssText = `position:absolute;left:${Math.round(W * .285) * s}px;top:${(H - 26) * s}px;transform:translate(-50%,0);font:400 ${10.5 * s}px/1 Pirata, serif;color:#ffd24a;white-space:nowrap;text-shadow:${OL('#05090d', s)};pointer-events:none;`; wrap.appendChild(lab);
+  // Schiff (eigene Ebene, damit es fahren kann)
+  const ship = document.createElement('div'); ship.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;will-change:transform;transition:opacity .18s;';
+  const flip = document.createElement('div'); flip.style.cssText = `transform-origin:${MAP_OX * s}px ${MAP_OY * s}px;`;
+  const bob = document.createElement('div'); bob.style.cssText = `position:relative;width:${64 * s}px;height:${44 * s}px;`;
+  const sc = mapShipSprite('ship'), wk = mapShipSprite('wake'), sh = mapShipSprite('shadow');
+  for (const c of [sh, wk, sc]) c.style.cssText = `position:absolute;left:0;top:0;width:${64 * s}px;height:${44 * s}px;image-rendering:pixelated;`;
+  wk.style.opacity = 0; wk.style.transition = 'opacity .4s';
+  // Wellengang: beim Absinken taucht der Rumpfboden ein Stück ins Wasser (Beschnitt an der Wasserlinie)
+  const clip = document.createElement('div'); clip.style.cssText = `position:absolute;left:0;top:0;width:${64 * s}px;height:${44 * s}px;clip-path:inset(0 0 ${(44 - MAP_OY - 1) * s}px 0);`;
+  sc.style.fontSize = s + 'px'; sc.style.animation = 'mapBob 2.6s ease-in-out infinite'; clip.appendChild(sc);
+  bob.appendChild(sh); bob.appendChild(wk); bob.appendChild(clip); flip.appendChild(bob); ship.appendChild(flip); wrap.appendChild(ship);
+  const place = (x, y, face) => { ship.style.transform = `translate(${(x - MAP_OX) * s}px,${(y - MAP_OY) * s}px)`; flip.style.transform = face < 0 ? 'scaleX(-1)' : 'none'; };
+  const d0 = mapDock(R, mapShipAt, mapShipAt > done); place(d0[0], d0[1], mapShipFace);
+  // Tippen auf eine Insel
+  const sail = i => {
+    if (mapSail) return; const at = mapShipAt;
+    if (i === at + 1 && i <= done + 1) {
+      const pts = mapPath(R, at), cum = [0]; for (let j = 1; j < pts.length; j++) cum.push(cum[j - 1] + Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]));
+      const L = cum[cum.length - 1], T = Math.max(10.5, L / 36) * 1000, t0 = performance.now(); let j = 0; wk.style.opacity = 1;
+      mapSail = { to: i, raf: 0 };
+      const A = .12, norm = u => u < A ? u * u / (2 * A * (1 - A)) : u > 1 - A ? 1 - (1 - u) * (1 - u) / (2 * A * (1 - A)) : (u - A / 2) / (1 - A);
+      const step = now => {
+        if (!mapSail || mapOv !== ov) return;
+        const u = Math.min(1, (now - t0) / T), dd = Math.max(0, Math.min(1, norm(u))) * L;
+        while (j < pts.length - 2 && cum[j + 1] < dd) j++;
+        const f = (dd - cum[j]) / Math.max(.001, cum[j + 1] - cum[j]), x = pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f, y = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f;
+        const la = pts[Math.min(pts.length - 1, j + 18)], dx = la[0] - x; if (Math.abs(dx) > 1.5) mapShipFace = dx > 0 ? 1 : -1;
+        place(x, y, mapShipFace);
+        const tgt = Math.max(0, Math.min(ov.scrollHeight - ov.clientHeight, y * s - ov.clientHeight * .55)); ov.scrollTop += (tgt - ov.scrollTop) * .06;
+        if (u < 1) mapSail.raf = requestAnimationFrame(step);
+        else { mapShipAt = i; mapSail = null; wk.style.opacity = 0; ship.style.opacity = 1; const dk = mapDock(R, i, true); place(dk[0], dk[1], mapShipFace); if (i === done + 1) mapHint('Station ' + i + ' – Story kommt bald …'); }
+      };
+      mapSail.raf = requestAnimationFrame(step); return;
+    }
+    if (i === at) mapHint(i === done + 1 ? 'Station ' + i + ' – Story kommt bald …' : 'Du bist hier');
+    else if (i <= done) mapHint('Schon geschafft!');
+    else if (i === at + 1 || i > done + 1) mapHint('Noch nicht freigeschaltet');
+    else mapHint('Schon geschafft!');
+  };
+  for (let i = 1; i < ST.length; i++) { const h = document.createElement('div'); h.style.cssText = `position:absolute;left:${(ST[i][0] - 26) * s}px;top:${(ST[i][1] - 40) * s}px;width:${52 * s}px;height:${62 * s}px;cursor:pointer;-webkit-tap-highlight-color:transparent;`;
+    h.addEventListener('click', () => sail(i)); wrap.appendChild(h); }
+  // Zurück – genau wie im Spielmodus-Fenster (Schrift + gestrichelte Goldlinie)
+  const ps = Math.max(1, Math.floor(innerHeight / 214 * 2) / 2), PH = Math.floor(innerHeight / ps);
+  const bk = document.createElement('div');
+  bk.style.cssText = `position:fixed;left:max(${6 * ps}px,env(safe-area-inset-left));top:max(${6 * ps}px,env(safe-area-inset-top));width:${60 * ps}px;height:${24 * ps}px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;`;
+  const bt = document.createElement('div'); bt.textContent = '‹  Zurück'; bt.style.cssText = `position:absolute;left:0;top:${2 * ps}px;font:400 ${9.5 * ps}px/1.05 Pirata, serif;color:#d8e2ea;white-space:nowrap;text-shadow:${OL('#05090d', ps)};`;
+  const bl = document.createElement('canvas'); bl.width = 44; bl.height = 1; bl.style.cssText = `position:absolute;left:0;top:${14 * ps}px;width:${44 * ps}px;height:${ps}px;image-rendering:pixelated;`;
+  { const g = bl.getContext('2d'), M = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; g.fillStyle = '#b9822e'; for (let x = 0; x < 44; x++) if ((1 - x / 50) * 16 > M[((PH - 7) & 3) * 4 + (x & 3)]) g.fillRect(x, 0, 1, 1); }
+  bk.appendChild(bt); bk.appendChild(bl);
+  bk.addEventListener('click', ev => { ev.stopPropagation(); mapClose(); }); ov.appendChild(bk);
+  mapHintEl = document.createElement('div'); mapHintEl.style.cssText = `position:fixed;left:50%;bottom:max(${10 * ps}px,env(safe-area-inset-bottom));transform:translateX(-50%);font:400 ${8 * ps}px/1.05 Pirata, serif;color:#ffd24a;text-shadow:${OL('#05090d', ps)};opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;`; ov.appendChild(mapHintEl);
+  // Maus: Ziehen zum Scrollen (Touch scrollt nativ)
+  let drag = null;
+  ov.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0 && !bk.contains(e.target)) drag = { y: e.clientY, t: ov.scrollTop }; });
+  addEventListener('pointermove', mapMove); addEventListener('pointerup', mapUp);
+  function mapMove(e) { if (!drag || mapSail) return; ov.scrollTop = drag.t - (e.clientY - drag.y); }
+  function mapUp() { drag = null; }
+  ov._cleanup = () => { removeEventListener('pointermove', mapMove); removeEventListener('pointerup', mapUp); };
+  document.body.appendChild(ov);
+  // Startposition: ganz unten (Hafen); sonst auf das Schiff zentriert
+  const maxS = ov.scrollHeight - ov.clientHeight;
+  if (frac != null) ov.scrollTop = frac * maxS; else if (mapShipAt > 0) ov.scrollTop = Math.max(0, Math.min(maxS, d0[1] * s - ov.clientHeight * .55)); else ov.scrollTop = maxS;
+  if (!old || !keepScroll) requestAnimationFrame(() => requestAnimationFrame(() => { ov.style.opacity = 1; })); else ov.style.opacity = 1;
+}
+function mapHint(t) { if (!mapHintEl) return; mapHintEl.textContent = t; mapHintEl.style.opacity = 1; clearTimeout(mapHintT); const h = mapHintEl; mapHintT = setTimeout(() => { h.style.opacity = 0; }, 1800); }
+function mapOpen() { if (mapOv) return; mapBuild(false); }
+function mapClose() { const ov = mapOv; if (!ov) return; if (mapSail) { cancelAnimationFrame(mapSail.raf); mapShipAt = mapSail.to; mapSail = null; } mapOv = null; mapHintEl = null; if (ov._cleanup) ov._cleanup(); ov.style.opacity = 0; setTimeout(() => ov.remove(), 300); }
+function mapKey(e) {
+  if (e.code === 'Escape') { e.preventDefault(); mapClose(); return; }
+  const step = innerHeight * .35;
+  if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); mapOv.scrollBy({ top: -step, behavior: 'smooth' }); }
+  else if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); mapOv.scrollBy({ top: step, behavior: 'smooth' }); }
+  else if (e.code === 'PageUp') { e.preventDefault(); mapOv.scrollBy({ top: -innerHeight * .8, behavior: 'smooth' }); }
+  else if (e.code === 'PageDown') { e.preventDefault(); mapOv.scrollBy({ top: innerHeight * .8, behavior: 'smooth' }); }
+}
+function modeOpen() { if (modeOv || !inMenu) return; modeSel = 1; modeBuild(false); }
+function modeClose() { const ov = modeOv; if (!ov) return; modeOv = null; ov.style.opacity = 0; const p = ov.firstChild; if (p) p.style.transform = 'translateX(100%)'; setTimeout(() => ov.remove(), 320); }
+function modePick(i) {
+  if (!modeOv) return;
+  if (i === 1) { modeOv.remove(); modeOv = null; startGame(); return; }                 // Klassisch
+  if (modeSel !== i) { modeSel = i; modeBuild(true); }
+  if (i === 0) { mapOpen(); return; }
+  if (modeHint) { modeHint.style.opacity = 1; clearTimeout(modeHintT); const h = modeHint; modeHintT = setTimeout(() => { h.style.opacity = 0; }, 1800); }
+}
+function modeKey(e) {
+  if (mapOv) { mapKey(e); return; }
+  if (e.code === 'Escape') { e.preventDefault(); modeClose(); return; }
+  if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); if (modeSel !== 0) { modeSel = 0; modeBuild(true); } }
+  else if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); if (modeSel !== 1) { modeSel = 1; modeBuild(true); } }
+  else if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat) { e.preventDefault(); modePick(modeSel); }
+}
+addEventListener('resize', () => { if (modeOv) modeBuild(true); if (mapOv) mapBuild(true); });
+startBtn.addEventListener('click', () => { if (net.ready || !ROSTER[menu.index].available || !inMenu) startGame(); else modeOpen(); });
 document.getElementById('menuBtn').addEventListener('click', e => { document.body.classList.remove('set-open'); openMenu(true); e.currentTarget.blur(); });
 
 // Fragezeichen-Platzhalter (Pixel-Bitmap)
