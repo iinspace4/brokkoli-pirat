@@ -201,13 +201,13 @@
   /* ===== Parieren ===== */
   #parryBtn { display:none; right:250px; bottom:54px; width:108px; height:108px; background:none; border:none; cursor:pointer; }
   #parryBtn.show { display:flex; }
-  #abilBtn { right:140px; bottom:60px; width:96px; height:96px; background:none; border:none; cursor:pointer; flex-direction:column; }
-  #abilBtn .pxic { width:54%; height:54%; }
-  #abilCd { position:absolute; inset:9%; border-radius:50%; pointer-events:none; display:none; align-items:center; justify-content:center; font:22px Pirata, serif; color:#f3ecd2; text-shadow:0 2px 0 #000; z-index:2; }
+  #abilBtn { right:140px; bottom:66px; width:67px; height:67px; background:none; border:none; cursor:pointer; flex-direction:column; }
+  #abilBtn .pxic { width:56%; height:56%; position:absolute; left:22%; top:22%; }
+  #abilCd { position:absolute; inset:9%; border-radius:50%; pointer-events:none; display:none; align-items:center; justify-content:center; font:17px Pirata, serif; color:#f3ecd2; text-shadow:0 2px 0 #000; z-index:2; }
   #abilCd.on { display:flex; }
-  #abilLb { position:absolute; bottom:-14px; left:50%; transform:translateX(-50%); font:14px Pirata, serif; color:#ffd24a; text-shadow:0 1px 0 #000, 0 0 3px #000; white-space:nowrap; pointer-events:none; z-index:2; }
+  #abilLb { position:absolute; bottom:-13px; left:50%; transform:translateX(-50%); font:12px Pirata, serif; color:#ffd24a; text-shadow:0 1px 0 #000, 0 0 3px #000; white-space:nowrap; pointer-events:none; z-index:2; }
   #abilBtn.on .pxbg { filter:brightness(1.45); }
-  @media (hover:none) and (pointer:coarse) { #abilBtn { bottom:calc(22px + var(--pad)/2 - 48px) !important; right:140px !important; } }
+  @media (hover:none) and (pointer:coarse) { #abilBtn { bottom:calc(22px + var(--pad)/2 - 34px) !important; right:136px !important; } }
   body.in-menu #abilBtn, body.steering #abilBtn, body.manning #abilBtn, body.upg-open #abilBtn, body.ovw #abilBtn, body.in-menu #buffHud { display:none !important; }
   #buffHud { position:fixed; right:var(--wr, 12px); top:calc(var(--wb, 0px) + 168px); z-index:3; pointer-events:none; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
   #buffHud .bf { display:flex; align-items:center; gap:6px; background:rgba(7,20,28,.62); border:2px solid #b9822e; border-radius:8px; padding:3px 8px 3px 4px; font:15px Pirata, serif; color:#f3ecd2; text-shadow:0 1px 0 #000; }
@@ -310,7 +310,7 @@
   <button id="startBtn">Spiel starten</button>
   <button id="coopBtn">Koop · Mitspieler einladen</button>
   <div id="coopInfo"></div>
-  <div id="verTag">V. 0.66</div>
+  <div id="verTag">V. 0.68</div>
   <div id="rotateHint"><div class="ph"></div><div>Bitte drehe dein Gerät<br>ins Querformat</div></div>
   <div id="menuHint">← → Charakter wechseln · Enter / Leertaste = Spiel starten</div>
 </div>
@@ -655,8 +655,8 @@ const PET_TXT = { parrot: 'Verwirrt Gegnerschiffe: Sie treffen halb so oft.', mo
 const PET_IMG = {}; for (const [k, src] of [['parrot', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADHElEQVR4Xu1WX0hTURz+NDVly3ShM/+MSElnJpIz3wxJcmiEFvVib9pjBQWxh5Ae51MEvQTli0mFhVAgM63IlxVNWWKJkX+YU1PZNJstslyccz23o87tnJsvQR8czt3Zuef7zu/3nd+5wH/8y8g26ENMP/8sg1iZyTwI4Z0ME+1Jc1UUaxKhWQAPQq4VMTIv8mEmuydY2B1CpTEVlr5BeP0BqfUI4kQFEPKhLos6/dbZMeRm6Sj530AoBYT8+2ocTMfe0tb72o+CyymYLfPjQM87vJxdQM2NKk0eEAoZEUAICvuddLPNdwObNl1gK0R6aRrc5/qkUhFRAMv5lYEmSlgwXI2GMyfR3vEEnXO34bC9oeOLS0uqoIT4eCTG/hQWsWUKCPnkQBNIy2l9geFXE2hsqEdiwg5YrVaYj+6jpHqdDinJyYpAWyF2nd4rZYmwAqjhWi344nbTVnXYQBed8gVpY7Day+GdmcG3oDI2PxFAcr6cKYVPQV6XE45+JRWdpT4agem0H3TXjNz3wINA2TJ2SsQgrAdIBPKMIdQU69WlDhlPwFqUT3+Xz3ZQwzFMDi3Sx+kuL5Iy9Vh1eIQ9sKUJeRFHcpNwNekPISNnxAQLbkWEDDmB0Clg2GMLX3K1kkcVsBEkKkwEI2XIMOs01QFhEzKUG9OVx2qld3umaM/SQgXaB0Oi94KwALJ7VpB4uNum1hlSFsICeJCiFAmxVhOyHR6hKEgLIOSsCtIUtCkp0Aqh2zASSkxZmOufp1P4YykKKQHPP3zctC6phjx56vgFBKeV21LkO1HoOmbYaEQm6P3jcTqlsWcZN/cDB80tyDRX0rG+63kRq6KUALarknsVqihC/isYQ3d9aUwZ7q1twaeH5+lztOMoLYCJOFVfi/ujTlr7r5XUYWhkFOk9Tlj0ergCAdo3fY5+J0gLIGlotl1c5wVCXpSfS/unGFT/W+mc3NYIHOe80L3RjYa6R3Toq9cF5LSr3wU+e+Sv5WgRUEmjIdug7+ZFrLjszAPVa+8+C7fGtglY84YaGa9fJWbQJICHcDQ4hCXl8RsSKD623XpKIwAAAABJRU5ErkJggg=='], ['mouse', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADbklEQVR4Xu1WX0hTYRQ/hQwrw39IUnNiCZVPiqajwl7GnI+9Rk89RA8hFMOnsD/4JEJBYD0Z1Bo+ZK0Ip7aXltVmiHtprJg23W24B2WVIwnK+H323b7d++3eu3qsH1y279z7nd85v3O+cy/Rf/zr2FaqAPaaik3tHmVtvWQ/HJY3cuL06hddzA21u5ntbwIxBMg5gsEgu8Q1h0wdMxRVQHSmzXpsbJyqqnYx3x6PR+XIZj9RR4tdXVtRRBoAyIcHr6mOKpsOq0QgAebnXxcEwO03BvupteUQu+e9NGAaxHatRCJ55fp2isUTBRkCqVSKcrm81A7wfUjCrCwFAWjJPZ1OOuFooXsjN2l8PEDl5WXsUpQP1NvroXx+o8Ae8I2w5/m+J8EQnTl12jAInQI8AzgB2mxV1LphU7MNhZ6x//yXA2tOLu4LR98Y9mGZ7O7z5bjqJBGLUaz8G9mUDCUSSbLbm3RbYFeUDK1I9u2tq6PkwruiQeiaEGWAbMmlZZY5yDu72snZ0WaYSWoxxSQH+D76/oPCkRnDRtQpgKMz6vdtdjuP00QuzTLg6Oo5qf6PTj0qWKduXafmRgeTPEPE9pmRA9ISIIhwZIaNXMjX13dWJd5Xu4M+rn4tuuZy49fKHJAGAPDN4jECuQhxHY+/V29ZIeYoOoj4A+mHIZqcjVBuIU3Zhp3MvLKSVYcNwMmTiylLsouQNmFoelJ95sWrKFW8zTBy3oiBp1v3bcIpBjng2O8gn99vWQVDBS5fucqc5j/nGDk6HUC3o+FYj/yyAZ1Hj1B9TTVTZNTvKwgCpZSVRtcDeJAr4HL/ftEA3osXKPB4Yutsa4gBkMvAfPYPk2vIqwtCegxdbg/rATFiOIEKqH99/R4dD+za3rAC6SgGsUwu1B5vutnoHPONgHhQsC8vKeowEgFfriEvQQXty0kaQDEgc9RfOxm5HUBviOUBhBLomrO0AGqqpWMZdkfj1oeISA5is9ex5W9CnskD/90CgfjJAG7fua+OYACSc6AEsrKWHAAcdh/rZhnzLx8QO7vaKRKdYyOYE4OUo9h0tByA+LGCryQ0XPhlmJoPHGTkCAZ2DCEz0j+Fm9dUqK1qGzh/jtfbTaRepjBTAM4swV5TMaWsrfcYPDwtu1fSKTCCCXlRmCkgwrIaAqRZi/gJEfjiKE3cBDUAAAAASUVORK5CYII='], ['cham', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4Xu1WS2sTURg9Sm1oe2NtSsn4oNIG6gNakIgoQaFIJCtx4cKVKxduu/APuHUhdGvAWFwUWkqXpUMRClJQQdGNBhIfsTZS2goZUdrCyLnjDJnO3DtRiLiYs5kkc+c75zvfYwLEiBEjRoz/GcdSwm63vv0qApK/vj3YdhFKAUTRXMP9fKqtIvaFOcDsH58XWE924n21gaHhJCbMzchqfN60QuPp0BEVleQUQSdmVzaQEQeUj0xB2H8qIqDYzf5H9qRHZJWrnhNiZFgpoPToOZ6GmKAT5XOA5LXiVSy8/ILC3Sce0eyN454ToyNA4cyRgIitF69gXegHVjZwndcmTJhQOqNtQiM3JMMMNLbl9dxAQluxyxmBbLozcEY3Tcoe6DttINHXJYOxGSli8cNPXMwCC2tdQL0CGBl531o2IS7l8aY0J0Wu75GwVLGUwgMOjN+akTV/MJbAqberGO93JoHk3dZBX18QhdwJX3Ce4/lWpobwOSCbJSVskc7Lm2kxLa/bX5PoBnBWCDTKVaBclXYvLZu49zvrZ6U5fPvuLM7Jyo5XOrqng3IP7H2oaAzKn7Z6bdR2675+YNZExdrxeoAiOLoEHeH3sGloaXFwOijgofUR1446Qoj51U9yL0zVd5ETtvx8qCcYUkVORAog+U2jQ2ZHgtHew7jzrhZw1V1UBCeBC4xgL+j2QEsCGIgimCkRFtAVSjS7oMue0K7i5qB0gIbpyJ0zQLbHabwo8pZL4PqtszLsv4PuvIvIEjThSqDw0ViMOhIl4G9IVQgVo30X/AtEOdD2EvwCAhL19lNW0hYAAAAASUVORK5CYII='], ['monkey', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADj0lEQVR4Xu1WTUhUURT+TNOmtBqt/JcsaERqwKEkK7OJKR9hVtCirCwtolq0mF21qkTIhYUYbSTIsqBaRH+8CZEIykWQMW50MJmFjr7IsVKRfmjinPFe3uj8u/WDy7vvvrnn+86555w7wAIWsIB5IC891TeP7YxF8RggYhrpSrOcx2OHkBTrRkFMuGS+j8ueeqTlbARUu2/IO5kQq72oN4hwk9dETLislqBR6ZHzP867PNcLoX3hhEUlQHgtiC/eW4Hz5hHp7B1nNlpO/oB1SxbKrmdLIXzGRbX419ceIEqPsAKE12TkRnUvExPa7RZ0d76CZf1qfk8pLEVt8yeekxCKzKQ2CIOxgNfiEkDkF5UNbKDf8xPPtSImRl4ZFEWBqqrAUDd/V85c9b8DqLXfRnVmH7qwTzpKOeJV7UGjEDEJ84tLkF8M5PZ+9pMpCnIzDBgem4ba5hdAOH3sEK+Z7adgs1WhqxMchRTtLbzOwLzQI2gZCu+J3LrZxEMgIy2Zp+SxUm7huX5NoNE2hStWIC05fKUHjQBlbYvq8lV6fkLzaNha7D9LQsfNS/5IFP7yP8stvPZdG0ZJQi8849Nyz7XWd9hWtAZubYJ+GrQaQiYhRaFg5RIYUhLZKBk6bK4ANuUy6ZETdinq4AErR6nndT/sj58gx2jgPcalybx/bWYaHM7R2HJgpnZlhyMDbTUmqJhk4lNnj7PXBCJ3D7h5PvH7H/q1KVSas9jzXKMh4MznBYrKqNrk21Vg9D1qOC3n9H7rQhW3Z0Eg2jU9m2osAd/0iKoR6Y3W7zEhPSMbz16+5+WDVdv56R0bQWqiDy2qa04nNGUuC3kMEctQT956bge/fvoygp1l6yQxgZqSy/0Vu4tWoasvMOHCHUPUAvQgMup+AtQViXw2KPwkaHFykqiEOYhJwIsPA9LA4cJS2QeedjyU68Pj00HzjBIz2KUU0/8BU85yHn9+/51DItap/AjReE+ISQDdCTSO1tVK7zW3CzZbBRw9w/g46OXaJ9A9IkIfyntC1EdA4XM4R/mCovrX3KkyCoUrUwIaD/UAEkTEhHn/H9BXAs2prPZbt8gWXdfwgDslNSvxPZzXekTdB2Zfz9TlhIfkMeUAgfpAJK/jEgBgb156qkO/ecg7WTmTcA5//X+TazN4E7QkdIgUgb2RDOiOxyEEhUBQMTFVQThEIA+JSBHQI+po6BDxCP4DYKujSWNFrgUAAAAASUVORK5CYII=']]) { const im = new Image(); im.src = src; PET_IMG[k] = im; }
 const PET_FLY = ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC8UlEQVR4Xu2WMWgTYRTHX4pplUuKSWlNanoqgiUOpbQBqUN1MBDcVAQHN10sDrpIFieX4iIuTloXBcFBcGiEVMEMimBLDKFSUYhJbLVp01pPbBPayPvO9/Hd5ZK7yxVc+oOPXO7ue///e9/77g5ghx0cEvJ7ak5CtDmZjOL3A7IjE44MbActG6DsESdVsG0AhXFkJyPwXlE0RWilH1x2yogC61u72JRKtcqnXrgXhfCJg/By9hOkL6bY+WJZsRRbjWaDs3dPsruPTr+F2eERdvxkLMkjtLvd7BjNWjVhCpX9Tu5aDen1764lEgn2Xw4G+eiUpNqhS2G2RKZB/2HaA2y9JyKAo2/iFXR522G9sgmxWIxreCSJDcpexMyMoQHKGH+74gMwNVNmMU8N+WH5VwUeP33ONQJjISguLMDi0hJ4zwWhs9/Hr9F8MZ6+MqxR9C5RlPA9/ABXzx9m4sSNn3thvrvC/y9Ol6CUU5j4SnoVtl7k2TUxDrE8ntF4cIn7mcDtlb81BMnUHDt14I0a8PMPF/ReD0PPcDe/t5Bd5cfNxI/t6wH55gxEPB6NgTbs1MvfVQECb0Lx6Gg/P/f1uMwywkxRlAaCwjgIfeYoTsmIoC7rASMTCJk4Eo9qJmLA+cmiRjgQlljpRXG8j8TF3kBQHHUNnwNXRmp8AjnHapAhfOjowZ7YiLthbW6FzRWzJvEHUQkgqWiWge+CRlXAyTj0S9IMMWsxczqm7DFG3eOSdoRRB2N21BdiFT6+zkE6/w02OtwNS47QDhCfkHVLwC+OZ9ieFY3o15HA8pdSCmz+cUFyj7oEIkbCRMN3QSMjmOmgvL/pEhDNhE0NEHoj7jN9ALJ6Fd9+hPLlN3RkyuCLD1gSJiy9MkWoRwYfjfLT725nmTiatfsWtG0AQRFWCYHqs4LlbwAR298DRF2jQcFSX+hp2QCyNnVaiKd9yVjF9HtAD71iCW8owgYuidm73wjbBrab/26g5V1gVIlWPkL/AstlYNWUSbSAAAAAAElFTkSuQmCC', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC00lEQVR4Xu1Wz2sTQRR+0W5r2aSYlP5ITBcFocaDlDYgXqKHBEJvVgQP3tpTT4og/ROCIEEQT229KAgiBQ9GqAr2IoItIcRWRTEksdW2aWtNsU1sI+8lu242s5ndbMFLPxjYbGbe9733vplZgAMcwCK8LnvJSohDVhYj+Xi3ZEmEJQH7gYYFyNkjrFTBtAAkxpF85od3+XxVERrxg81MGZFge6+JlhSKRWXplXsh8J0/Di/nP0H86gy9z67lDcUuRzOBoTsXaPbp2TcwP3COnh+NTisRmgWBnlGsURFcyGWPpq6VEB7XkVIsFqPfktutjDZRLJ0Y9lGLuEEr4HqA+j3pBxw9k6+g3dEM24VdCIfDCoddFGnI2ZsBV4AawX4X5H4V4OHjp8rr7lEvZJeWYHl1FRyX3NDW6zTDX9+EmH3gVBMMBSUil3Hz51FY7Cgov5dnV2AllSfy9fgG7D1PGzYh16ko4mRXuaWff9jAc90HnQMdCnkmuaE8myVHGNoFHqcAMx/+0IKdFqGKFIHEjcJQBbTBB6NBmLo/B60e+z8v+ERYjC4wddTbjnUrgOVvHztTFfRsVycdOlqgJ3bGBNj8uF5rxEhC90zQ3QUs8kaBSeidDcwW4OQbcyOw8Dqly6muAs6Lp7+RP7BCLOD82/3jNe2oEiCrRMVYShZCgV56rRaAd8D7J19h97cNDrfqH4K4TXORBK2XfaF4QFvy4ektmAiJNf3ETPukY3W7wTqMLt/NwgQAJUeo+IIEqMlxIoJFjsADB6RyDMxcRv7LFrQk1sCpMa0MjIdJQSUxEhJJlGzyh4V8t/vtdhj5nub6re9BQJnz9laSyLGsvIsIP17UXOQB7SLeNYrzhYs9VSKLUxnuOhYXtYBHyIK2zznIcKvG4jJ0FOth88Wg6q+yu83C1HUsl1B9Ojq8fhrYEl7/WTAtYL/x3wVwb0MW9ErdiJn/AtmFIksPujZHAAAAAElFTkSuQmCC'].map(src => { const im = new Image(); im.src = src; return im; });
 const pets = []; let petSeq = 0;
-const ABIL = { pirat: { k: 'cry', n: 'Kampfruf', d: 'Alle Angriffe ×3' }, truchses: { k: 'heal', n: 'Festmahl', d: 'Volles Leben + 20 Schild' }, lois: { k: 'speed', n: 'Rückenwind', d: 'Alle 10 % schneller' }, ruppi: { k: 'fix', n: 'Zimmermann', d: 'Lecks 3× schneller flicken' } };
-const ABIL_T = 10, ABIL_CD = 60, SHIELD = 20, FIX_T = 3, BUFF_K = ['cry', 'heal', 'speed', 'fix'];
+const ABIL = { pirat: { k: 'cry', n: 'Kampfruf', d: 'Alle Angriffe ×3' }, truchses: { k: 'heal', n: 'Festmahl', d: 'Volles Leben + 20 Schild' }, lois: { k: 'speed', n: 'Rückenwind', d: 'Alle 15 % schneller' }, ruppi: { k: 'fix', n: 'Zimmermann', d: 'Lecks 3× schneller flicken' } };
+const ABIL_T = 10, ABIL_DUR = { cry: 10, heal: 10, speed: 10, fix: 15 }, ABIL_CD = 60, SHIELD = 20, FIX_T = 3, BUFF_K = ['cry', 'heal', 'speed', 'fix'];
 const buffs = { cry: 0, heal: 0, speed: 0, fix: 0 }; let healSeq = 0, healSeen = -1, abilCd = 0, fixing = null;
 const cryMul = () => buffs.cry > 0 ? 3 : 1;
 const myWho = () => net.role === 'guest' ? 'g' + net.slot : 'h';
@@ -792,7 +792,7 @@ function walkable(x, y) {
 const canStand = (x, y) => walkable(x, y) && walkable(x - 9, y) && walkable(x + 9, y);
 function bodyOK(nx, ny, ox, oy) {                                   // nicht in andere Körper hineinlaufen (Piraten, Mitspieler); wegbewegen geht immer
   const R = BODY_R * 2 - 2;
-  if (deck === 0 && !hero.on) for (const p of pirates) { if (p.st === 'dead' || p.st === 'jump' || p.z > 4) continue; const d = Math.hypot(p.x - nx, p.y - ny); if (d < R && d < Math.hypot(p.x - ox, p.y - oy)) return false; }
+  if (!hero.on) for (const p of pirates) { if (p.st === 'dead' || p.st === 'jump' || p.z > 4 || (p.deck | 0) !== deck) continue; const d = Math.hypot(p.x - nx, p.y - ny); if (d < R && d < Math.hypot(p.x - ox, p.y - oy)) return false; }
   for (const r of remotes) if (r.deck === deck && !r.dead && (r.on | 0) === (hero.on | 0)) { const d = Math.hypot(r.x - nx, r.y - ny); if (d < R && d < Math.hypot(r.x - ox, r.y - oy)) return false; }
   return true;
 }
@@ -925,7 +925,7 @@ function stepZoom(dt) {
   zAnim.t += dt / ZDUR; const u = Math.min(1, zAnim.t);
   if (u >= 1) { resize(); return; }
   const e = u * u * u * (u * (6 * u - 15) + 10), S = zAnim.a * Math.pow(zAnim.b / zAnim.a, e);
-  layoutCanvas(S, S >= .45 ? 2 : S >= .225 ? 4 : 8);
+  layoutCanvas(S, wide() ? (S >= .45 ? 2 : S >= .225 ? 4 : 8) : (S >= .3 ? 2 : 4));
   const sv = [SCALE, W, H]; SCALE = zAnim.b; W = innerWidth / SCALE; H = innerHeight / SCALE;      // Ziel-Bildmitte beim Endzoom (nicht beim aktuellen Zwischenzoom)
   const g = camGoal(), gx = g[0] + W / 2, gy = g[1] + H / 2; SCALE = sv[0]; W = sv[1]; H = sv[2];
   cam.x = zAnim.cx + (gx - zAnim.cx) * e - W / 2; cam.y = zAnim.cy + (gy - zAnim.cy) * e - H / 2;      // Bildmitte wandert im Takt des Zooms geradewegs zum Ziel
@@ -1062,7 +1062,7 @@ function joyFrom(e) {
 function joyReset() { joyId = null; jx = jy = jm = joyU = 0; joyKnob.style.transform = ''; joy.style.left = ''; joy.style.bottom = ''; if (joySprint) { joySprint = false; drawJoyKnob(); } }
 const joyZone = document.getElementById('joyZone');
 function joyDown(e, el, floating) {
-  e.preventDefault(); if (joyId !== null) return;
+  e.preventDefault(); if (joyId !== null || upg) return;                // offenes Fenster (Kanone, Händler): Tippen daneben bewegt die Figur nicht
   if (floating) {                                                   // Joystick springt dorthin, wo der Finger aufsetzt – und bleibt dort, solange er liegt
     const R = joy.offsetWidth / 2, m = 8, cx = clampN(e.clientX, R + m, innerWidth - R - m), cy = clampN(e.clientY, R + m, innerHeight - R - m);
     joy.style.left = (cx - R) + 'px'; joy.style.bottom = (innerHeight - cy - R) + 'px';
@@ -1096,7 +1096,7 @@ function toast(msg, ms = 2200) { toastEl.textContent = msg; toastEl.classList.ad
 const nearLeakOf = (x, y, r) => { let b = null, bd = r; for (const l of leaks) { const d = Math.hypot(l.x - x, l.y - y); if (d < bd) { bd = d; b = l; } } return b; };
 const actLeak = () => carryPlank && deck === 0 && !hero.on && !hero.jump && !steering && !manning ? nearLeakOf(hero.x, hero.y, 120) : null;
 let threatT = 0;                           // >0: ein Pirat bedrängt dich – dann gehört der Knopf dem Angriff
-const rawThreat = () => { if (hero.dead || hero.on || deck || inMenu) return false; for (const p of pirates) { if (p.kind === 'd' || p.st === 'dead' || p.st === 'jump' || p.st === 'smash') continue; if (Math.hypot(p.x - hero.x, p.y - hero.y) < 230) return true; } return false; };
+const rawThreat = () => { if (hero.dead || hero.on || inMenu) return false; for (const p of pirates) { if (p.kind === 'd' || p.st === 'dead' || p.st === 'jump' || p.st === 'smash' || (p.deck | 0) !== deck) continue; if (Math.hypot(p.x - hero.x, p.y - hero.y) < 230) return true; } return false; };
 function actInfo() {                       // was würde der Haupt-Knopf (E) gerade tun?
   if (threatT > 0 && !steering && !manning) return null;
   if (!steering && !manning && actLeak()) return { icon: '⚒', label: 'REPARIEREN', ok: true };
@@ -1260,11 +1260,11 @@ function perform(op, i, who, ex) {
       const k = PET_OF[ex && ex.ch]; if (!k) return { ok: false };
       if (pets.some(q => q.who === who)) return { ok: false, msg: 'Du hast schon ein Haustier.' };
       if (bank < PET_COST) return { ok: false, msg: 'Zu wenig Gold: Das Haustier kostet ' + PET_COST + ' Gold.' };
-      bank -= PET_COST; const o = who === 'h' ? hero : remotes.find(r => r.who === who) || hero, dk = who === 'h' ? deck : (o.deck | 0);
-      pets.push({ id: ++petSeq, who, k, x: o.x + 46, y: o.y + 8, z: 0, deck: dk, st: 'spawn', t: 0, dir: -1, mv: 0, cd: 12, vt: 18, a: 0 });
+      bank -= PET_COST; const ro = remotes.find(r => r.who === who), o = ro || hero, dk = ro ? (ro.deck | 0) : deck;
+      pets.push({ id: ++petSeq, who, k, x: o.x + 46, y: o.y + 8, z: 0, deck: dk, st: 'spawn', t: 0, dir: -1, mv: 0, cd: 0, vt: 18, a: 0 });
       return { ok: true, bank };
     }
-    case 'abil': { const k = ex && ex.k; if (!(k in buffs)) return { ok: false }; buffs[k] = ABIL_T; if (k === 'heal') healSeq++; return { ok: true }; }
+    case 'abil': { const k = ex && ex.k; if (!(k in buffs)) return { ok: false }; buffs[k] = ABIL_DUR[k]; if (k === 'heal') healSeq++; return { ok: true }; }
     case 'lever': if (helmBy && helmBy !== who) return { ok: false }; ship.fast = !!(ex && ex.on); return { ok: true };                              // Händler: Platzhalter zum Testen
     case 'unsteer': if (helmBy === who) helmBy = null; return { ok: true };
     case 'man': {
@@ -1663,7 +1663,8 @@ function updateEnemies(dt) {
       let dh = ship.h - e.he; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); e.he += dh * (1 - Math.exp(-dt / .7));
       const touched = collideEnemy(e);
       e.touchT = touched ? e.touchT + dt : Math.max(0, e.touchT - dt);
-      if (e.dock === 1 && e.touchT > .6) { e.dock = 2; e.dockedT = 0; bToast('Das Piratenschiff hat angelegt!', 2400); }
+      if (touched && shLv.rail >= 3 && !e.spiked) { e.spiked = 1; e.hp = Math.max(1, e.hp - 10); e.flash = .25; const [lx, ly] = toLocal(e.x, e.y); pev('spike', lx, ly, 10); }   // Stahlpanzer-Reling: Stacheln reißen den Rumpf beim ersten Kontakt auf
+      if (e.dock === 1 && e.touchT > .6) { e.dock = 2; e.dockedT = 0; bToast('Das Piratenschiff hat angelegt!', 2400); }   // Stahlpanzer-Reling: Stacheln reißen den Rumpf auf
       if (e.dock === 2) { e.dockedT += dt; if (e.q > 0 && e.capHp > 0 && e.dockedT > 1.2) { e.qT -= dt; if (e.qT <= 0) { const idx = e.np - e.q; launchPirate(e, idx % 3 === 2 && Math.floor(idx / 3) < e.nd ? 'd' : 'e'); e.q--; e.qT = .8; } } }
       continue;
     }
@@ -1686,15 +1687,15 @@ const EP_PIR = EPROPS.find(p => p.n === 'pirate0');
 const pirStats = L => ({ hp: Math.round(PIR_HP * (1 + .35 * L)), dmg: PIR_DMG + L, spd: PIR_SPEED * (1 + .05 * Math.min(L, 6)) });   // Stufe = 1000-m-Schritte
 const dirFrom = (dx, dy, prev) => { const ax = Math.abs(dx), ay = Math.abs(dy), bias = prev ? (prev === 'left' || prev === 'right' ? 1.25 : .8) : 1; return ax * bias > ay ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'); };
 const pwalkExact = (x, y) => { if (!inPoly(x, y, POLY0)) return false; for (const q of SOLIDS) if (x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1) return false; return true; };
-const buildWGR = () => {                                                // Begehbarkeit einmalig als 2-px-Raster vorberechnen (statt je Abfrage ~500 Polygonkanten + Kollisionskästen)
-  const G = 2, xs = POLY0.map(q => q[0]), ys = POLY0.map(q => q[1]), x0 = Math.floor(Math.min(...xs)) - 4, y0 = Math.floor(Math.min(...ys)) - 4, W = Math.ceil((Math.max(...xs) - x0) / G) + 4, H = Math.ceil((Math.max(...ys) - y0) / G) + 4, ok = new Uint8Array(W * H);
+const buildWGR = (PL = POLY0, SL = SOLIDS) => {                          // Begehbarkeit einmalig als 2-px-Raster vorberechnen (statt je Abfrage ~500 Polygonkanten + Kollisionskästen)
+  const G = 2, xs = PL.map(q => q[0]), ys = PL.map(q => q[1]), x0 = Math.floor(Math.min(...xs)) - 4, y0 = Math.floor(Math.min(...ys)) - 4, W = Math.ceil((Math.max(...xs) - x0) / G) + 4, H = Math.ceil((Math.max(...ys) - y0) / G) + 4, ok = new Uint8Array(W * H);
   for (let r = 0; r < H; r++) {
     const y = y0 + (r + .5) * G, cr = [];
-    for (let i = 0, j = POLY0.length - 1; i < POLY0.length; j = i++) { const a = POLY0[j], b = POLY0[i]; if ((a[1] > y) !== (b[1] > y)) cr.push(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])); }
+    for (let i = 0, j = PL.length - 1; i < PL.length; j = i++) { const a = PL[j], b = PL[i]; if ((a[1] > y) !== (b[1] > y)) cr.push(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])); }
     cr.sort((p, q) => p - q);
     for (let k = 0; k + 1 < cr.length; k += 2) { const c0 = Math.max(0, Math.ceil((cr[k] - x0) / G - .5)), c1 = Math.min(W - 1, Math.floor((cr[k + 1] - x0) / G - .5)); for (let c = c0; c <= c1; c++) ok[r * W + c] = 1; }
   }
-  for (const q of SOLIDS) { const c0 = Math.max(0, Math.ceil((q.x0 - x0) / G - .5)), c1 = Math.min(W - 1, Math.floor((q.x1 - x0) / G - .5)), r0 = Math.max(0, Math.ceil((q.y0 - y0) / G - .5)), r1 = Math.min(H - 1, Math.floor((q.y1 - y0) / G - .5)); for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) ok[r * W + c] = 0; }
+  for (const q of SL) { const c0 = Math.max(0, Math.ceil((q.x0 - x0) / G - .5)), c1 = Math.min(W - 1, Math.floor((q.x1 - x0) / G - .5)), r0 = Math.max(0, Math.ceil((q.y0 - y0) / G - .5)), r1 = Math.min(H - 1, Math.floor((q.y1 - y0) / G - .5)); for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) ok[r * W + c] = 0; }
   return { G, x0, y0, W, H, ok };
 };
 let WGR = buildWGR(), spareKey = '00';
@@ -1707,6 +1708,10 @@ function syncSpare() {                                              // gebaute K
 }
 const pwalk = (x, y) => { const c = Math.floor((x - WGR.x0) / WGR.G), r = Math.floor((y - WGR.y0) / WGR.G); return c >= 0 && r >= 0 && c < WGR.W && r < WGR.H && WGR.ok[r * WGR.W + c] === 1; };
 const pstand = (x, y) => pwalk(x, y) && pwalk(x - 9, y) && pwalk(x + 9, y);
+const WGRL = buildWGR(LPOLY, LSOLIDS);                                  // Unterdeck
+const lwalk = (x, y) => { const c = Math.floor((x - WGRL.x0) / WGRL.G), r = Math.floor((y - WGRL.y0) / WGRL.G); return c >= 0 && r >= 0 && c < WGRL.W && r < WGRL.H && WGRL.ok[r * WGRL.W + c] === 1; };
+const lstand = (x, y) => lwalk(x, y) && lwalk(x - 9, y) && lwalk(x + 9, y);
+const dwalk = (dk, x, y) => dk ? lwalk(x, y) : pwalk(x, y), dstand = (dk, x, y) => dk ? lstand(x, y) : pstand(x, y);
 const boardPos = e => [-(e.side || 1) * 80, 190];                  // hier wartet der Enter-Pirat; der Kapitän (EP_PIR) bleibt am Steuer
 const pirLocal = e => { const [bx, by] = boardPos(e); return eToLocal(e, bx, by); };
 const DECK_Y0 = Math.min(...POLY0.map(q => q[1])), DECK_Y1 = Math.max(...POLY0.map(q => q[1]));
@@ -1726,16 +1731,17 @@ function launchPirate(e, kind) {                                    // Pirat spr
   if (e.np - e.q <= 1) bToast((e.lvl ? 'Ein Pirat der Stufe ' + (e.lvl + 1) + ' springt an Bord! ' : 'Ein Pirat springt an Bord!  ') + 'Q / PARIEREN antippen blockt (0,5 s, nach vorn & zur Seite).', 4200);
 }
 /* Wegfindung der Piraten: Raster-A* um Kanonen, Truhen, Mast, Luken-Wände & Co. */
-const NAV = 24, nav = { w: 0, h: 0, x0: 0, y0: 0, ok: null };
-function navBuild() {
-  const xs = POLY0.map(q => q[0]), ys = POLY0.map(q => q[1]);
+const NAV = 24, nav = { w: 0, h: 0, x0: 0, y0: 0, ok: null }, navL = { w: 0, h: 0, x0: 0, y0: 0, ok: null }, navOf = dk => dk ? navL : nav;
+function navBuild(dk = 0) {
+  const nav = navOf(dk), PL = dk ? LPOLY : POLY0, xs = PL.map(q => q[0]), ys = PL.map(q => q[1]);
   nav.x0 = Math.min(...xs) - NAV; nav.y0 = Math.min(...ys) - NAV;
   nav.w = Math.ceil((Math.max(...xs) - nav.x0) / NAV) + 2; nav.h = Math.ceil((Math.max(...ys) - nav.y0) / NAV) + 2;
   nav.ok = new Uint8Array(nav.w * nav.h);
-  for (let gy = 0; gy < nav.h; gy++) for (let gx = 0; gx < nav.w; gx++) { const x = nav.x0 + (gx + .5) * NAV, y = nav.y0 + (gy + .5) * NAV; nav.ok[gy * nav.w + gx] = pstand(x, y) && pwalk(x, y - 8) && pwalk(x, y + 8) ? 1 : 0; }
+  for (let gy = 0; gy < nav.h; gy++) for (let gx = 0; gx < nav.w; gx++) { const x = nav.x0 + (gx + .5) * NAV, y = nav.y0 + (gy + .5) * NAV; nav.ok[gy * nav.w + gx] = dstand(dk, x, y) && dwalk(dk, x, y - 8) && dwalk(dk, x, y + 8) ? 1 : 0; }
 }
-const pirLOS = (ax, ay, bx, by) => { const d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 10)); for (let i = 1; i < n; i++) { const t = i / n; if (!pstand(ax + (bx - ax) * t, ay + (by - ay) * t)) return false; } return true; };
-function navCell(x, y) {                                           // nächste begehbare Zelle zu (x,y)
+const pirLOS = (ax, ay, bx, by, dk = 0) => { const d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 10)); for (let i = 1; i < n; i++) { const t = i / n; if (!dstand(dk, ax + (bx - ax) * t, ay + (by - ay) * t)) return false; } return true; };
+function navCell(x, y, dk = 0) {                                    // nächste begehbare Zelle zu (x,y)
+  const nav = navOf(dk);
   const gx0 = Math.round((x - nav.x0) / NAV - .5), gy0 = Math.round((y - nav.y0) / NAV - .5);
   for (let r = 0; r < 7; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
@@ -1743,9 +1749,9 @@ function navCell(x, y) {                                           // nächste b
   }
   return -1;
 }
-function pirPath(sx, sy, tx, ty) {
-  if (!nav.ok) navBuild();
-  const a = navCell(sx, sy), b = navCell(tx, ty); if (a < 0 || b < 0) return null;
+function pirPath(sx, sy, tx, ty, dk = 0) {
+  const nav = navOf(dk); if (!nav.ok) navBuild(dk);
+  const a = navCell(sx, sy, dk), b = navCell(tx, ty, dk); if (a < 0 || b < 0) return null;
   const W = nav.w, N = W * nav.h, g = new Float32Array(N).fill(1e9), from = new Int32Array(N).fill(-1), closed = new Uint8Array(N);
   const bx = b % W, by = (b / W) | 0, hf = i => { const dx = Math.abs((i % W) - bx), dy = Math.abs(((i / W) | 0) - by); return Math.max(dx, dy) + .414 * Math.min(dx, dy); };
   const heap = [[hf(a), a]]; g[a] = 0;
@@ -1767,27 +1773,67 @@ function pirPath(sx, sy, tx, ty) {
   const cells = []; for (let c = b; c >= 0; c = from[c]) cells.push(c); cells.reverse();
   const pts = cells.map(c => [nav.x0 + ((c % W) + .5) * NAV, nav.y0 + (((c / W) | 0) + .5) * NAV]); pts.push([tx, ty]);
   const out = []; let i = 0;                                         // Pfad glätten (Sichtlinie)
-  while (i < pts.length - 1) { let j = pts.length - 1; while (j > i + 1 && !pirLOS(pts[i][0], pts[i][1], pts[j][0], pts[j][1])) j--; out.push(pts[j]); i = j; }
+  while (i < pts.length - 1) { let j = pts.length - 1; while (j > i + 1 && !pirLOS(pts[i][0], pts[i][1], pts[j][0], pts[j][1], dk)) j--; out.push(pts[j]); i = j; }
   return out;
+}
+function hatchNear(ag, dk) {                                         // nächste Luke: Einstiegspunkt auf diesem Deck
+  let best = null, bd = 1e9;
+  for (const h of HATCHES) { const ex = h.x * AS, ey = (dk ? h.low[1] - 22 : h.up[3] + 16) * AS, d = Math.hypot(ex - ag.x, ey - ag.y); if (d < bd) { bd = d; best = { h, ex, ey }; } }
+  return best;
+}
+function navStep(ag, tdk, tx, ty, spd, dt, mover) {                  // läuft mit Kollision zum Ziel, auch übers andere Deck (Treppe wie die Spieler); Restabstand, solange anderes Deck: Infinity
+  const dk = ag.deck | 0;
+  if (ag.hx) {                                                       // Schritt in die Luke → Deck wechselt
+    const dx = ag.hx[0] - ag.x, dy = ag.hx[1] - ag.y, d = Math.hypot(dx, dy), st = Math.min(d, spd * dt);
+    if (d > .5) { ag.x += dx / d * st; ag.y += dy / d * st; ag.mv = 1; }
+    if (d - st < 2) { ag.deck = ag.hx[2]; ag.hx = null; ag.path = null; }
+    return Infinity;
+  }
+  let gx = tx, gy = ty;
+  if (dk !== tdk) { const H = hatchNear(ag, dk); gx = H.ex; gy = H.ey;
+    if (Math.hypot(gx - ag.x, gy - ag.y) < 16) { ag.hx = [H.h.x * AS, (dk ? H.h.low[1] + 8 : H.h.up[3] - 12) * AS, dk ? 0 : 1]; return Infinity; } }
+  let wx = gx, wy = gy;
+  if (ag.fp > 0 || !pirLOS(ag.x, ag.y, gx, gy, dk)) {
+    ag.rp = (ag.rp || 0) - dt;
+    if (!ag.path || ag.rp <= 0 || ag.pdk !== dk) { ag.path = pirPath(ag.x, ag.y, gx, gy, dk); ag.pi = 0; ag.rp = .4; ag.pdk = dk; }
+    if (ag.path) { while (ag.pi < ag.path.length - 1 && Math.hypot(ag.path[ag.pi][0] - ag.x, ag.path[ag.pi][1] - ag.y) < 16) ag.pi++; [wx, wy] = ag.path[Math.min(ag.pi, ag.path.length - 1)]; }
+  } else ag.path = null;
+  const wd = Math.hypot(wx - ag.x, wy - ag.y); if (wd > .5) mover(ag, (wx - ag.x) / wd, (wy - ag.y) / wd, Math.min(wd, spd * dt));
+  if (ag.fp > 0 && !ag.pir) ag.fp = Math.max(0, ag.fp - dt);
+  return dk === tdk ? Math.hypot(gx - ag.x, gy - ag.y) : Infinity;
+}
+function petMover(p, ux, uy, st) {                                   // Tiere: kleine Körper, nur Wände und Gegenstände zählen
+  const dk = p.deck | 0, nx = p.x + ux * st, ny = p.y + uy * st, free = !dwalk(dk, p.x, p.y);
+  if (free || dwalk(dk, nx, ny)) { p.x = nx; p.y = ny; } else if (Math.abs(ux * st) > .4 && dwalk(dk, nx, p.y)) p.x = nx; else if (Math.abs(uy * st) > .4 && dwalk(dk, p.x, ny)) p.y = ny; else { p.x = nx; p.y = ny; }   // festgeklemmt: kleine Tiere schlüpfen am Weg entlang durch
+  if (Math.abs(ux) > .15) p.dir = ux < 0 ? -1 : 1; p.mv = 1;
+}
+function pirMoveN(p, ux, uy, st) { const ox = p.x, oy = p.y; p.mv = pirMove(p, ux, uy, st); p.dir = dirFrom(ux, uy, p.dir); pirStuck(p, ox, oy, st); }
+function pirStuck(p, ox, oy, want) {                                 // kommt ein Läufer kaum voran: Weg neu planen, im Notfall in die nächste freie Zelle schieben
+  const dt = 1 / 60, moved = Math.hypot(p.x - ox, p.y - oy);
+  if (want > .8 && moved < want * .3) p.stk = (p.stk || 0) + dt; else p.stk = Math.max(0, (p.stk || 0) - dt * 2);
+  if (p.stk > .3 && !(p.fp > 0)) { p.fp = 1.4; p.rp = 0; p.path = null; }
+  if (p.stk > .9) { const dk = p.deck | 0, N = navOf(dk), c = navCell(p.x, p.y, dk);
+    if (c >= 0) { const cx = N.x0 + ((c % N.w) + .5) * NAV, cy = N.y0 + (((c / N.w) | 0) + .5) * NAV, d = Math.hypot(cx - p.x, cy - p.y); if (d > 1) { const k = Math.min(1, 10 / d); p.x += (cx - p.x) * k; p.y += (cy - p.y) * k; } }
+    p.stk = .45; p.rp = 0; }
 }
 function pirTargets() {
   const L = [];
-  if (!hero.dead && deck === 0 && !hero.on && !hero.jump && !inRoom) L.push({ who: 'h', x: hero.x, y: hero.y, parry: hero.parry, dir: hero.dir });
-  if (net.role === 'host') for (const r of remotes) if (r.deck === 0 && !r.on && !r.dead && !r.rm) L.push({ who: r.who, x: r.x, y: r.y, parry: r.na === 'parry', dir: r.dir });
+  if (!hero.dead && !hero.on && !hero.jump && !inRoom) L.push({ who: 'h', x: hero.x, y: hero.y, parry: hero.parry, dir: hero.dir, dk: deck });
+  if (net.role === 'host') for (const r of remotes) if (!r.on && !r.dead && !r.rm) L.push({ who: r.who, x: r.x, y: r.y, parry: r.na === 'parry', dir: r.dir, dk: r.deck | 0 });
   return L;
 }
 function pirMove(p, ux, uy, step) {
   const sgn = p.bias || (p.bias = Math.random() < .5 ? 1 : -1);
   for (const a of [0, .7, -.7, 1.25, -1.25, 1.9, -1.9]) {
     const aa = a * sgn, c = Math.cos(aa), sn = Math.sin(aa), vx = ux * c - uy * sn, vy = ux * sn + uy * c, nx = p.x + vx * step, ny = p.y + vy * step;
-    if (pstand(nx, ny) && pirFree(p, nx, ny)) { p.x = nx; p.y = ny; return true; }
+    if (dstand(p.deck | 0, nx, ny) && pirFree(p, nx, ny)) { p.x = nx; p.y = ny; return true; }
   }
   return false;
 }
 function pirFree(p, nx, ny) {                                      // keine Körper durchlaufen: andere Piraten, Spieler
   const R = BODY_R * 2 - 4;
-  for (const q of pirates) { if (q === p || q.st === 'dead' || q.st === 'jump') continue; const d = Math.hypot(q.x - nx, q.y - ny); if (d < R && d < Math.hypot(q.x - p.x, q.y - p.y)) return false; }
-  for (const t of pirBodies) { const d = Math.hypot(t.x - nx, t.y - ny); if (d < R + 6 && d < Math.hypot(t.x - p.x, t.y - p.y)) return false; }
+  for (const q of pirates) { if (q === p || q.st === 'dead' || q.st === 'jump' || (q.deck | 0) !== (p.deck | 0)) continue; const d = Math.hypot(q.x - nx, q.y - ny); if (d < R && d < Math.hypot(q.x - p.x, q.y - p.y)) return false; }
+  for (const t of pirBodies) { if ((t.dk | 0) !== (p.deck | 0)) continue; const d = Math.hypot(t.x - nx, t.y - ny); if (d < R + 6 && d < Math.hypot(t.x - p.x, t.y - p.y)) return false; }
   return true;
 }
 let pirBodies = [];
@@ -1795,15 +1841,15 @@ function pirSeparate(dt) {                                         // Notfall-Au
   const A = pirates.filter(q => q.st !== 'dead' && q.st !== 'jump'), R = BODY_R * 2 - 2, f = Math.min(1, dt * 12);
   for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) {
     const a = A[i], b = A[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-    if (d >= R || d < .01) continue;
+    if (d >= R || d < .01 || (a.deck | 0) !== (b.deck | 0)) continue;
     const m = (R - d) / 2 * f, ux = dx / d, uy = dy / d;
-    if (pstand(a.x - ux * m, a.y - uy * m)) { a.x -= ux * m; a.y -= uy * m; }
-    if (pstand(b.x + ux * m, b.y + uy * m)) { b.x += ux * m; b.y += uy * m; }
+    if (dstand(a.deck | 0, a.x - ux * m, a.y - uy * m)) { a.x -= ux * m; a.y -= uy * m; }
+    if (dstand(b.deck | 0, b.x + ux * m, b.y + uy * m)) { b.x += ux * m; b.y += uy * m; }
   }
   for (const a of A) for (const t of pirBodies) {
     const dx = a.x - t.x, dy = a.y - t.y, d = Math.hypot(dx, dy), Rt = R + 4;
-    if (d >= Rt || d < .01) continue; const m = (Rt - d) * f;
-    if (pstand(a.x + dx / d * m, a.y + dy / d * m)) { a.x += dx / d * m; a.y += dy / d * m; }
+    if (d >= Rt || d < .01 || (t.dk | 0) !== (a.deck | 0)) continue; const m = (Rt - d) * f;
+    if (dstand(a.deck | 0, a.x + dx / d * m, a.y + dy / d * m)) { a.x += dx / d * m; a.y += dy / d * m; }
   }
 }
 function pirFx(k, x, y, id) {                                      // Optik – läuft auf beiden Seiten
@@ -1835,7 +1881,8 @@ function pirFx(k, x, y, id) {                                      // Optik – 
     snd('impact', SND.atLocal(x, y));
     floaters.push({ x, y, t: 0, txt: '-' + id, loc: true, col: '#ff6a5a', big: true }); shake = Math.max(shake, .9);
     for (let i = 0; i < 18; i++) { const a = Math.random() * 6.283, sp = 60 + Math.random() * 140; particles.push({ x, y, z: 10 + Math.random() * 20, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .45, vz: 60 + Math.random() * 110, life: .5 + Math.random() * .4, col: ['#d9a066', '#6a3f1c', '#3a3a3a', '#ffb347'][i % 4], s: Math.random() < .5 ? 4 : 3 }); }
-  } else if (k === 'pgold') { snd('coin', SND.atLocal(x, y)); floaters.push({ x, y: y - 70, t: 0, txt: '+1 GOLD', loc: true, col: '#ffd24a', big: true }); }
+  } else if (k === 'spike') { snd('impact', SND.atLocal(x, y)); floaters.push({ x, y: y - 120, t: 0, txt: '-' + id + ' STACHELN', loc: true, col: '#ff6a5a', big: true }); shake = Math.max(shake, .5); }
+  else if (k === 'pgold') { snd('coin', SND.atLocal(x, y)); floaters.push({ x, y: y - 70, t: 0, txt: '+1 GOLD', loc: true, col: '#ffd24a', big: true }); }
   else if (k === 'smiss') splash(x, y);
   else if (k === 'muz') { snd('boom', SND.atOcean(x, y)); for (let i = 0; i < 14; i++) { const a = Math.random() * 6.283, sp = 20 + Math.random() * 60; splashes.push({ x, y, z: 30, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vz: 20 + Math.random() * 50, life: .5 + Math.random() * .5, s: Math.random() < .5 ? 4 : 2, col: i % 3 ? 'rgba(230,230,230,.85)' : '#ffb347' }); } shake = Math.max(shake, .15); }
   else if (k === 'cdie') { snd('dead'); toast('Kapitän besiegt!  Das Schiff gibt in 10 s keine Fahrt mehr her.', 3600); }
@@ -1852,7 +1899,7 @@ function pirStrike(p, T) {
   const [vx, vy] = VEC[p.dir];
   for (const t of T) {
     const dx = t.x - p.x, dy = t.y - p.y, d = Math.hypot(dx, dy);
-    if (d > PIR_REACH || dx * vx + dy * vy < -12 || !pirLOS(p.x, p.y, t.x, t.y)) continue;      // nichts schlägt durch Kanonen o. Ä. hindurch
+    if ((t.dk | 0) !== (p.deck | 0) || d > PIR_REACH || dx * vx + dy * vy < -12 || !pirLOS(p.x, p.y, t.x, t.y, p.deck | 0)) continue;      // nichts schlägt durch Kanonen o. Ä. hindurch
     if (t.parry && parryCovers(t, p)) { p.st = 'stagger'; p.stT = 0; pev('parry', (p.x + t.x) / 2, (p.y + t.y) / 2 - 90, p.id); return; }
     if (t.who === 'h') hurtHero(p.dmg || PIR_DMG); else { sendTo(peerByWho(t.who), { t: 'dmg', a: p.dmg || PIR_DMG }); pirFx('dmg', t.x, t.y - 120, p.id); }
   }
@@ -1881,14 +1928,14 @@ function smashAI(p, dt) {                                           // Zerstörp
   p.st = 'chase';
   if (d < 28) { p.st = 'smash'; p.stT = 0; return; }
   const los = pirLOS(p.x, p.y, sx, sy), spd = p.spd || PIR_SPEED;
-  if (los) { p.dir = dirFrom(dx, dy, p.dir); p.mv = pirMove(p, dx / d, dy / d, spd * dt); }
+  if (los && !(p.fp > 0)) { const ox = p.x, oy = p.y; p.dir = dirFrom(dx, dy, p.dir); p.mv = pirMove(p, dx / d, dy / d, spd * dt); pirStuck(p, ox, oy, spd * dt); }
   else {
     p.rp = (p.rp || 0) - dt;
     if (!p.path || p.rp <= 0) { p.path = pirPath(p.x, p.y, sx, sy); p.pi = 0; p.rp = .4; }
     let wx = sx, wy = sy;
     if (p.path) { while (p.pi < p.path.length - 1 && Math.hypot(p.path[p.pi][0] - p.x, p.path[p.pi][1] - p.y) < 16) p.pi++; [wx, wy] = p.path[Math.min(p.pi, p.path.length - 1)]; }
     const wd = Math.hypot(wx - p.x, wy - p.y) || 1; p.dir = dirFrom(wx - p.x, wy - p.y, p.dir);
-    p.mv = pirMove(p, (wx - p.x) / wd, (wy - p.y) / wd, spd * dt);
+    { const ox = p.x, oy = p.y; p.mv = pirMove(p, (wx - p.x) / wd, (wy - p.y) / wd, spd * dt); pirStuck(p, ox, oy, spd * dt); }
   }
 }
 /* ---------- Haustiere (Host / Solo rechnet, Gäste zeigen nur) ---------- */
@@ -1916,49 +1963,49 @@ function updatePets(dt) {
     p.t += dt; p.mv = 0;
     const own = p.who === 'h' ? hero : remotes.find(r => r.who === p.who);
     if (p.k === 'parrot') {
-      if (!p.air) { if (!petDeck(p, 0, dt, 170)) continue; p.air = 1; p.st = 'fly'; p.z = 0; }
+      if (!p.air) { if ((p.deck | 0) || p.hx) { navStep(p, 0, SHIP_CX, SHIP_CY, 170, dt, petMover); continue; } p.air = 1; p.st = 'fly'; p.z = 0; }
       p.cd -= dt; p.vt -= dt;
-      const foe = enemies.filter(e => !e.sink && e.hp > 0).sort((a, b) => Math.hypot(a.x - ship.x, a.y - ship.y) - Math.hypot(b.x - ship.x, b.y - ship.y))[0];
+      const foe = enemies.filter(e => !e.sink && e.hp > 0 && e.shots > 0 && e.capHp > 0 && e.dock <= 2 && !pets.some(o => o !== p && o.k === 'parrot' && o.eid === e.id && o.st !== 'fly') && foeDistM(e) <= 100).sort((a, b) => foeDistM(a) - foeDistM(b))[0];
       if (p.st === 'fly') {                                          // kreist hoch über dem Schiff (meist außerhalb des Bildes)
         p.a += dt * .45; p.z += (230 - p.z) * Math.min(1, dt * 1.5);
         petGo(p, SHIP_CX + Math.cos(p.a) * 330, SHIP_CY + Math.sin(p.a) * 700, 300, dt);
-        if (p.cd <= 0 && foe && Math.hypot(foe.x - ship.x, foe.y - ship.y) < 260 * PX_PER_M) { p.st = 'go'; p.eid = foe.id; p.t = 0; }
+        if (p.cd <= 0 && foe) { p.st = 'go'; p.eid = foe.id; p.t = 0; }
         else if (p.vt <= 0 && own && !own.dead && !(own === hero ? deck : own.deck)) { p.st = 'visit'; p.t = 0; }
       } else if (p.st === 'visit') {                                 // schaut kurz bei seinem Piraten vorbei
-        p.z += (70 - p.z) * Math.min(1, dt * 2); if (own) petGo(p, own.x + 50, own.y - 6, 340, dt);
+        p.a += dt * 2.4; p.z += (60 + Math.sin(p.t * 3) * 14 - p.z) * Math.min(1, dt * 3); if (own) { const tx = own.x + Math.cos(p.a) * 78, ty = own.y + Math.sin(p.a) * 40; if (p.t < .8) petGo(p, tx, ty, 420, dt); else { p.x = tx; p.y = ty; p.dir = -Math.sin(p.a) < 0 ? -1 : 1; p.mv = 1; } }   // umkreist ihn
         if (p.t > 5 || !own) { p.st = 'fly'; p.vt = 18 + Math.random() * 10; }
       } else {
         const e = enemies.find(q => q.id === p.eid && !q.sink);
-        if (!e) { p.st = 'fly'; p.cd = 6; continue; }
+        if (!e || !(e.shots > 0) || e.capHp <= 0 || e.dock > 2) { p.st = 'fly'; p.cd = 3; p.eid = 0; continue; }   // hat alle Schüsse abgegeben (oder ist erledigt): zurück
         const [ex, ey] = eToLocal(e, EP_PIR.x, EP_PIR.y - 40);
         if (p.st === 'go') { p.z += (160 - p.z) * Math.min(1, dt * 2); if (petGo(p, ex, ey, 520, dt) < 40) { p.st = 'conf'; p.t = 0; snd('pirDie', SND.atLocal(ex, ey)); } }
-        else { p.a += dt * 3.2; p.x = ex + Math.cos(p.a) * 90; p.y = ey + Math.sin(p.a) * 50; p.dir = -Math.sin(p.a) < 0 ? -1 : 1; p.mv = 1; if (p.t > 8) { p.st = 'fly'; p.cd = 22; } }
+        else { p.a += dt * 3.2; p.x = ex + Math.cos(p.a) * 90; p.y = ey + Math.sin(p.a) * 50; p.dir = -Math.sin(p.a) < 0 ? -1 : 1; p.mv = 1; }
       }
     } else if (p.k === 'mouse') {                                    // sucht unter Deck zwischen Fässern und Kisten nach Gold
-      if (!petDeck(p, 1, dt, 150)) continue;
       if (p.st !== 'walk' && p.st !== 'search') { p.st = 'walk'; p.tg = null; }
-      if (p.st === 'walk') { if (!p.tg) { const S = MOUSE_SPOTS(); p.tg = S[(Math.random() * S.length) | 0]; } if (petGo(p, p.tg[0], p.tg[1], 150, dt) < 4) { p.st = 'search'; p.t = 0; } }
-      else if (p.t > 2.6) { p.st = 'walk'; p.tg = null; if (Math.random() < .4 && !gameOver) { bank += 1; pev('pgold', p.x, p.y, 0); } }
+      if (p.st === 'walk') { if (!p.tg) { const S = MOUSE_SPOTS(); p.tg = S[(Math.random() * S.length) | 0]; } if (navStep(p, 1, p.tg[0], p.tg[1], 150, dt, petMover) < 10) { p.st = 'search'; p.t = 0; } }
+      else { petDust(p, dt); }
+      if (p.st === 'search' && p.t > 2.6) { p.st = 'walk'; p.tg = null; if (Math.random() < .4 && !gameOver) { bank += 1; pev('pgold', p.x, p.y, 0); } }
     } else if (p.k === 'cham') {                                     // setzt sich auf Lecks
-      if (!petDeck(p, 0, dt, 200)) continue;
       let l = p.lid ? leaks.find(q => q.id === p.lid) : null;
       if (!l) { p.lid = 0; l = leaks.find(q => !q.cov || !pets.some(o => o.id === q.cov)); if (l) { l.cov = p.id; p.lid = l.id; } }
-      if (l) { if (petGo(p, l.x, l.y + 4, 360, dt) < 4) { if (p.st !== 'sit') snd('pick'); p.st = 'sit'; } else p.st = 'run'; }
-      else { p.st = 'home'; const [hx, hy] = petHome('cham'); petGo(p, hx, hy, 200, dt); }
+      if (l) { if (p.st === 'sit' || navStep(p, 0, l.x, l.y + 4, 360, dt, petMover) < 26) { if (p.st !== 'sit') { snd('pick'); p.x = l.x; p.y = l.y + 4; } p.st = 'sit'; } else p.st = 'run'; }
+      else { p.st = 'home'; const [hx, hy] = petHome('cham'); navStep(p, 0, hx, hy, 200, dt, petMover); }
     } else if (p.k === 'monkey') {                                   // lenkt einen Piraten ab, bevorzugt Zerstörpiraten
-      if (!petDeck(p, 0, dt, 200)) continue;
       const ok = q => q.st !== 'dead' && q.st !== 'jump' && q.st !== 'land';
       let q = p.pid ? pirates.find(o => o.id === p.pid && ok(o)) : null;
       if (!q) { p.pid = 0; const free = pirates.filter(o => ok(o) && !(o.mk && pets.some(m => m.id === o.mk && m.pid === o.id)));
         q = free.sort((a, b) => (b.kind === 'd') - (a.kind === 'd') || Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0]; if (q) p.pid = q.id; }
       if (q) {
+        if (p.st === 'tease' && (q.deck | 0) !== (p.deck | 0)) p.st = 'run';
         if (p.st === 'tease') { q.mk = p.id; p.a += dt * 2.6; p.x = q.x + Math.cos(p.a) * 62; p.y = q.y + Math.sin(p.a) * 34 + 6; p.z = Math.abs(Math.sin(p.t * 9)) * 18; p.dir = q.x < p.x ? -1 : 1; p.mv = 1; }
-        else { p.z = 0; p.st = 'run'; if (petGo(p, q.x + 60, q.y + 6, 380, dt) < 30) { p.st = 'tease'; p.t = 0; p.a = 0; q.mk = p.id; } }
-      } else { p.st = 'home'; p.z = 0; const [hx, hy] = petHome('monkey'); petGo(p, hx, hy, 200, dt); }
+        else { p.z = 0; p.st = 'run'; if (navStep(p, q.deck | 0, q.x, q.y, 380, dt, petMover) < 80) { p.st = 'tease'; p.t = 0; p.a = Math.atan2(p.y - q.y, p.x - q.x); q.mk = p.id; } }
+      } else { p.st = 'home'; p.z = 0; const [hx, hy] = petHome('monkey'); navStep(p, 0, hx, hy, 200, dt, petMover); }
     }
   }
 }
-function guestPets(dt) { for (const p of pets) { if (p.tx == null) continue; const k = Math.min(1, dt * 12); p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; p.z += ((p.tz || 0) - p.z) * k; p.t += dt; } }
+function petDust(p, dt) { p.dt = (p.dt || 0) - dt; if (p.dt > 0) return; p.dt = .28; for (let i = 0; i < 2; i++) particles.push({ x: p.x + p.dir * -14 + (Math.random() - .5) * 10, y: p.y + 2, z: 3, vx: p.dir * -(20 + Math.random() * 40), vy: (Math.random() - .5) * 20, vz: 30 + Math.random() * 40, life: .35, col: ['#8a6a48', '#b39070'][i], s: 2, dust: true }); }
+function guestPets(dt) { for (const p of pets) { if (p.st === 'search') petDust(p, dt); if (p.tx == null) continue; const k = Math.min(1, dt * 12); p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; p.z += ((p.tz || 0) - p.z) * k; p.t += dt; } }
 function tickAbil(dt) {                                              // Dauer der Fähigkeiten, Abklingzeit, Festmahl-Schild, Leck flicken
   for (const k of BUFF_K) buffs[k] = Math.max(0, buffs[k] - dt);
   abilCd = Math.max(0, abilCd - dt);
@@ -1984,7 +2031,7 @@ function updatePirates(dt) {                                       // Host / Sol
     shipHP = Math.min(SHIP_MAX, shipHP + tot); if (shipHP >= SHIP_MAX - 1e-6) heals.length = 0;
   }
   for (let i = pirates.length - 1; i >= 0; i--) {
-    const p = pirates[i]; p.t += dt; p.stT += dt; p.flash = Math.max(0, p.flash - dt); p.mv = false;
+    const p = pirates[i]; p.t += dt; p.stT += dt; p.flash = Math.max(0, p.flash - dt); p.mv = false; p.fp = Math.max(0, (p.fp || 0) - dt);
     if (p.st === 'dead') { if (p.stT > .9) pirates.splice(i, 1); continue; }
     if (p.st === 'jump') {
       const e = enemies.find(q => q.id === p.eid), u = Math.min(1, p.stT / JUMP_T);
@@ -2003,21 +2050,22 @@ function updatePirates(dt) {                                       // Host / Sol
         if (p.st === 'wait') { if (p.stT > .5) { p.st = 'wind'; p.stT = 0; } } else if (p.st === 'wind') { if (p.stT > .45) { p.st = 'strike'; p.stT = 0; snd('swing', SND.atLocal(p.x, p.y)); } } else if (p.st === 'strike') { if (p.stT > .4) { p.st = 'wait'; p.stT = 0; } } else { p.st = 'wait'; p.stT = 0; }
         continue; } }
     if (p.kind === 'd') { smashAI(p, dt); continue; }
-    const T = pirBodies; let tg = null, d = 1e9;
-    for (const t of T) { const dd = Math.hypot(t.x - p.x, t.y - p.y); if (dd < d) { d = dd; tg = t; } }
-    if (!tg) { if (p.st !== 'chase') { p.st = 'chase'; p.stT = 0; } continue; }                        // niemand an Deck: wartet
+    const T = pirBodies, pdk = p.deck | 0; let tg = null, d = 1e9, best = 1e9;
+    for (const t of T) { const dd = Math.hypot(t.x - p.x, t.y - p.y), cost = dd + ((t.dk | 0) === pdk ? 0 : 900); if (cost < best) { best = cost; d = dd; tg = t; } }
+    if (!tg) { if (p.st !== 'chase') { p.st = 'chase'; p.stT = 0; } continue; }                        // niemand da: wartet
+    if ((tg.dk | 0) !== pdk || p.hx) { if (p.st !== 'chase') { p.st = 'chase'; p.stT = 0; } navStep(p, tg.dk | 0, tg.x, tg.y, p.spd || PIR_SPEED, dt, pirMoveN); continue; }   // folgt über die Treppe aufs andere Deck
     const dx = tg.x - p.x, dy = tg.y - p.y;
     if (p.st === 'chase') {
-      const los = pirLOS(p.x, p.y, tg.x, tg.y);
+      const los = pirLOS(p.x, p.y, tg.x, tg.y, pdk);
       if (d <= PIR_STOP && los) { p.dir = dirFrom(dx, dy, p.dir); p.st = 'wait'; p.stT = 0; }
-      else if (los) { p.dir = dirFrom(dx, dy, p.dir); p.mv = pirMove(p, dx / d, dy / d, (p.spd || PIR_SPEED) * dt); p.path = null; }
+      else if (los && !(p.fp > 0)) { const ox = p.x, oy = p.y, st = (p.spd || PIR_SPEED) * dt; p.dir = dirFrom(dx, dy, p.dir); p.mv = pirMove(p, dx / d, dy / d, st); p.path = null; pirStuck(p, ox, oy, st); }
       else {                                                       // etwas steht im Weg: um Hindernisse herum laufen
         p.rp = (p.rp || 0) - dt;
-        if (!p.path || p.rp <= 0) { p.path = pirPath(p.x, p.y, tg.x, tg.y); p.pi = 0; p.rp = .4; }
+        if (!p.path || p.rp <= 0 || p.pdk !== pdk) { p.path = pirPath(p.x, p.y, tg.x, tg.y, pdk); p.pi = 0; p.rp = .4; p.pdk = pdk; }
         let wx = tg.x, wy = tg.y;
         if (p.path) { while (p.pi < p.path.length - 1 && Math.hypot(p.path[p.pi][0] - p.x, p.path[p.pi][1] - p.y) < 16) p.pi++; [wx, wy] = p.path[Math.min(p.pi, p.path.length - 1)]; }
-        const wd = Math.hypot(wx - p.x, wy - p.y) || 1; p.dir = dirFrom(wx - p.x, wy - p.y, p.dir);
-        p.mv = pirMove(p, (wx - p.x) / wd, (wy - p.y) / wd, (p.spd || PIR_SPEED) * dt);
+        const wd = Math.hypot(wx - p.x, wy - p.y) || 1, ox = p.x, oy = p.y, st = (p.spd || PIR_SPEED) * dt; p.dir = dirFrom(wx - p.x, wy - p.y, p.dir);
+        p.mv = pirMove(p, (wx - p.x) / wd, (wy - p.y) / wd, st); pirStuck(p, ox, oy, st);
       }
     } else if (p.st === 'wait') {                                  // 1. Sekunde: tut nichts
       p.dir = dirFrom(dx, dy, p.dir);
@@ -2050,8 +2098,9 @@ function hitPirates(pl) {                                          // Dolch des 
     e.capHp -= PL_DAGGER * cryMul(); pev('chit', px, py - 100, e.id);
     if (e.capHp <= 0) { e.capHp = 0; e.capT = 0; pev('cdie', px, py, e.id); }
   }
+  const pdk = pl === hero ? deck : (pl.deck | 0);
   for (const p of pirates) {
-    if (p.st === 'dead' || p.st === 'jump' || Math.hypot(p.x - cx, p.y - cy) > 74) continue;
+    if (p.st === 'dead' || p.st === 'jump' || (p.deck | 0) !== pdk || Math.hypot(p.x - cx, p.y - cy) > 74) continue;
     p.hp -= PL_DAGGER * cryMul();
     if (pstand(p.x + vx * 14, p.y + vy * 14)) { p.x += vx * 14; p.y += vy * 14; }
     pev('hit', p.x, p.y - 100, p.id);
@@ -2433,9 +2482,10 @@ function update(dt) {
       if (hero.queued) { hero.queued = false; const fd = faceDir(); if (fd) hero.dir = fd; startAttack(); }
     } else {
       hero.frame = f;
-      if (f === 3 && !hero.hit) { hero.hit = true; doHit(); if (!deck) hitPirates(hero); }
+      if (f === 3 && !hero.hit) { hero.hit = true; doHit(); hitPirates(hero); }
       if (f === 2 || f === 3) { const [vx, vy] = VEC[hero.dir]; moveHero(vx * 80 * dt, vy * 80 * dt); }
     }
+    if ((mx || my) && hero.attacking && !parryHeld) { const len = Math.hypot(mx, my); moveHero(mx / len * WALK_SPEED * .4 * dt, my / len * WALK_SPEED * .4 * dt); }   // beim Schlagen weiterlaufen, nur langsamer
   } else if (parryHeld) {                              // Parieren: Waffe hoch, kein Laufen
     hero.parry = true; if (hero.anim !== 'parry') { hero.anim = 'parry'; hero.t = 0; } hero.frame = 0; hero.t += ms;
     { const fd = analog ? dirFromVec(mx, my) : faceDir(); if (fd) hero.dir = fd; }
@@ -2447,7 +2497,7 @@ function update(dt) {
     if (sprinting && hero.frame !== hero.lastFrame && (hero.frame === 0 || hero.frame === 3)) spawnDust(hero.x, hero.y, mx, my);
     if (hero.frame !== hero.lastFrame && (hero.frame === 0 || hero.frame === 3)) snd('step', undefined, sprinting);
     hero.lastFrame = hero.frame;
-    const len = Math.hypot(mx, my), sp = WALK_SPEED * (analog ? Math.max(joyV(joyU), (shiftHeld || sprintToggle) ? SPRINT_MULT * (.4 + .6 * jm) : 0) : sprinting ? SPRINT_MULT : 1) * (carrying || carryPlank ? CARRY_SLOW : 1) * (hero.slowT > 0 ? .5 : 1) * (buffs.speed > 0 ? 1.1 : 1);
+    const len = Math.hypot(mx, my), sp = WALK_SPEED * (analog ? Math.max(joyV(joyU), (shiftHeld || sprintToggle) ? SPRINT_MULT * (.4 + .6 * jm) : 0) : sprinting ? SPRINT_MULT : 1) * (carrying || carryPlank ? CARRY_SLOW : 1) * (hero.slowT > 0 ? .5 : 1) * (buffs.speed > 0 ? 1.15 : 1);
     moveHero(mx / len * sp * dt, my / len * sp * dt);
   } else {
     if (hero.anim !== 'idle') { hero.anim = 'idle'; hero.t = 0; }
@@ -2732,7 +2782,7 @@ function petSprite(im, flip) {                                        // Haustie
 }
 function drawPet(p, hx, hy, camX, camY, al) {
   const fly = p.air && p.z > 4, im = fly ? PET_FLY[Math.floor(p.t * 9) % 2] : PET_IMG[p.k]; if (!im || !im.complete || !im.width) return;
-  const sc = AS, w = im.width * sc, h = im.height * sc, bob = p.mv && !fly ? -Math.round(Math.abs(Math.sin(p.t * 16)) * 3) : 0, wig = p.st === 'search' ? Math.round(Math.sin(p.t * 22) * 2) : 0;
+  const sc = AS, w = im.width * sc, h = im.height * sc, bob = p.mv && !fly ? -Math.round(Math.abs(Math.sin(p.t * 16)) * 3) : p.st === 'search' ? (Math.floor(p.t * 4) % 3 === 0 ? 2 : 0) : 0, wig = 0;   // suchen: schnuppert mit kurzem Nicken
   ctx.globalAlpha = al;
   if (fly) { const sh = Math.max(6, 22 - p.z * .05); ctx.fillStyle = 'rgba(5,20,30,.25)'; ctx.fillRect(hx - sh - camX, hy - 2 - camY, sh * 2, 4); }   // Schatten am Boden
   const z = Math.round(p.z || 0), sit = p.st === 'sit' ? 4 : 0;
@@ -2872,10 +2922,10 @@ function drawEnemy(e, camX, camY, Q) {
     ctx.globalAlpha = al; ctx.drawImage(epImg, a.x, a.y, a.w, a.h, Math.round((sx + rx) / Q) * Q - a.ax * AS * KK, Math.round((sy + ry) / Q) * Q - a.ay * AS * KK, a.w * AS * KK, a.h * AS * KK);
     if (p.n === 'pirate0' && e.warn && e.dock !== 5 && !sk) {          // dezentes Ausrufezeichen: Der Kapitän will gleich fliehen
       const tt = performance.now() / 1000, bx = Math.round((sx + rx) / Q) * Q, by = Math.round((sy + ry - a.ay * AS * KK - 16 + Math.sin(tt * 5) * 2) / Q) * Q, u = 3;
-      ctx.globalAlpha = al * (.55 + .35 * Math.sin(tt * 6));
+      ctx.globalAlpha = al * (.75 + .25 * Math.sin(tt * 6));
       ctx.fillStyle = '#1a0d05'; ctx.fillRect(bx - 2 * u, by - 1 * u, 4 * u, 8 * u); ctx.fillRect(bx - 2 * u, by + 8 * u, 4 * u, 4 * u);
-      ctx.fillStyle = '#ffd24a'; ctx.fillRect(bx - u, by, 2 * u, 6 * u); ctx.fillRect(bx - u, by + 9 * u, 2 * u, 2 * u);
-      ctx.fillStyle = '#fff3b0'; ctx.fillRect(bx - u, by, u, 3 * u);
+      ctx.fillStyle = '#e8302a'; ctx.fillRect(bx - u, by, 2 * u, 6 * u); ctx.fillRect(bx - u, by + 9 * u, 2 * u, 2 * u);
+      ctx.fillStyle = '#ff9a8a'; ctx.fillRect(bx - u, by, u, 3 * u);
     }
   }
   { const ch = SHIP.atlas[e.chOpen ? 'chest_open' : 'chest'], [rx, ry] = rot(EP_CHEST.x * sc, EP_CHEST.y * sc, ang), bx = Math.round((sx + rx) / Q) * Q, by = Math.round((sy + ry) / Q) * Q;   // Schatztruhe
@@ -3078,7 +3128,7 @@ function render(time) {
     const rmHide = (x, y, inR) => roomT > .01 && RM_BOX(x / AS, y / AS) && ((roomT > .5) !== !!inR);      // Dach-Läufer im Raum nicht zeigen, Raum-Leute nicht auf dem Dach
     if (dk === 0 && deck === 0) for (const r of remotes) if (r.deck === 1) a.push({ pl: r, hx: Math.round(r.x / Q) * Q, hy: Math.round(r.y / Q) * Q, al: GHOST_P });
     if (al > .05) for (const r of remotes) if (r.deck === dk && !(dk === 0 && (rmHide(r.x, r.y, r.rm) || (roomT <= .01 && r.rm && RM_BOX(r.x / AS, r.y / AS))))) a.push({ pl: r, hx: Math.round(r.x / Q) * Q, hy: Math.round(r.y / Q) * Q, al: deck === dk ? 1 : al });
-    if (dk === 0) for (const p of pirates) if (!rmHide(p.x, p.y, false)) a.push({ pir: p, pl: p, hx: Math.round(p.x / Q) * Q, hy: Math.round(p.y / Q) * Q, al: deck === 0 ? 1 : al });
+    for (const p of pirates) if ((p.deck | 0) === dk && (al > .05 || deck === dk) && !(dk === 0 && rmHide(p.x, p.y, false))) a.push({ pir: p, pl: p, hx: Math.round(p.x / Q) * Q, hy: Math.round(p.y / Q) * Q, al: deck === dk ? 1 : al });
     for (const p of pets) if (!p.air && (p.deck | 0) === dk && (al > .05 || deck === dk)) a.push({ pet: p, pl: p, hx: Math.round(p.x / Q) * Q, hy: Math.round(p.y / Q) * Q, al: deck === dk ? 1 : al });
     return a.sort((p, q) => p.hy - q.hy);
   };
@@ -3389,7 +3439,7 @@ function stepRemote(dt) {
     if (r.attacking) {
       r.t += ms; let acc = 0, f = 0; for (; f < ATT_N; f++) { if (r.t < acc + ATT_MS[f]) break; acc += ATT_MS[f]; }
       if (f >= ATT_N) { r.attacking = false; r.anim = 'idle'; r.t = 0; r.frame = 0; }
-      else { r.frame = f; if (f === 3 && !r.hit) { r.hit = true; if (r.deck === deck) doHit(r); if (net.role === 'host' && r.deck === 0) hitPirates(r); } }
+      else { r.frame = f; if (f === 3 && !r.hit) { r.hit = true; if (r.deck === deck) doHit(r); if (net.role === 'host') hitPirates(r); } }
     }
     if (!r.attacking) {
       const want = r.na === 'attack' ? 'idle' : (r.na || 'idle');
@@ -3405,7 +3455,7 @@ function snapshot() {
   return { t: 's', sh: [r1(ship.x), r1(ship.y), Math.round(ship.h * 1e4) / 1e4, r1(ship.v), Math.round(ship.w * 1e4) / 1e4, Math.round(ship.wa * 1e4) / 1e4, ship.fast ? 1 : 0], ps, sunk, sk: r1(shipHP), bk: bank, go: gameOver ? 1 : 0, gr: gameOver ? gameOver.reason : '',
     en: enemies.map(e => [e.id, r1(e.x), r1(e.y), r1(e.vx), r1(e.vy), Math.round(e.he * 1e3) / 1e3, e.hp, e.max, Math.round(e.sink * 1e3) / 1e3, e.side, e.crew ? 1 : 0, e.dock | 0, e.coins | 0, e.chOpen ? 1 : 0, e.capHp, e.k || 1, e.n | 0, e.warn ? 1 : 0]),
     lk: leaks.map(l => [l.id, Math.round(l.x), Math.round(l.y)]), eb: eballs.map(b => [b.id, Math.round(b.x), Math.round(b.y), Math.round(b.z)]),
-    pi: pirates.map(p => [p.id, r1(p.x), r1(p.y), P_DIRS.indexOf(p.dir), P_STS.indexOf(p.st), Math.round(p.stT * 100) / 100, p.hp, Math.round(p.z), p.eid, p.mv ? 1 : 0, p.lvl | 0, p.max, p.kind === 'd' ? 1 : 0]),
+    pi: pirates.map(p => [p.id, r1(p.x), r1(p.y), P_DIRS.indexOf(p.dir), P_STS.indexOf(p.st), Math.round(p.stT * 100) / 100, p.hp, Math.round(p.z), p.eid, p.mv ? 1 : 0, p.lvl | 0, p.max, p.kind === 'd' ? 1 : 0, p.deck | 0]),
     pr: SYNC.map(i => { const p = PROPS[i]; return [p.ammo, p.store, p.open ? 1 : 0, r1(p.cool || 0), p.broken ? 1 : 0, p.hid ? 1 : 0, p.lv || 0, p.pk ? p.pk.map(k => PK_CH[k]).join('') : '', p.x || '']; }), bp: bpLv, bx: bpX, shl: SH_K.map(k => shLv[k]), pt: pets.map(p => [p.id, p.k, r1(p.x), r1(p.y), Math.round(p.z || 0), p.deck | 0, p.dir, p.st, p.who, p.air ? 1 : 0, p.eid | 0]), bf: BUFF_K.map(k => Math.round(buffs[k] * 10) / 10), hs: healSeq };
 }
 function applySnap(m) {
@@ -3424,7 +3474,8 @@ function applySnap(m) {
   const pseen = new Set();
   for (const a of (m.pi || [])) {
     pseen.add(a[0]); let p = pirates.find(q => q.id === a[0]); const st = P_STS[a[4]];
-    if (!p) { const q = pirStats(a[10] | 0); pirates.push({ id: a[0], eid: a[8], x: a[1], y: a[2], z: a[7], dir: P_DIRS[a[3]], st, stT: a[5], t: 0, hp: a[6], max: a[11] || q.hp, lvl: a[10] | 0, dmg: q.dmg, flash: 0, mv: !!a[9], kind: a[12] ? 'd' : 'e' }); continue; }
+    if (!p) { const q = pirStats(a[10] | 0); pirates.push({ id: a[0], eid: a[8], x: a[1], y: a[2], z: a[7], dir: P_DIRS[a[3]], st, stT: a[5], t: 0, hp: a[6], max: a[11] || q.hp, lvl: a[10] | 0, dmg: q.dmg, flash: 0, mv: !!a[9], kind: a[12] ? 'd' : 'e', deck: a[13] | 0 }); continue; }
+    if ((a[13] | 0) !== (p.deck | 0)) { p.deck = a[13] | 0; p.x = a[1]; p.y = a[2]; }
     p.x += (a[1] - p.x) * .55; p.y += (a[2] - p.y) * .55; p.z = a[7]; p.dir = P_DIRS[a[3]]; p.hp = a[6]; p.mv = !!a[9];
     if (p.st !== st) { p.st = st; p.stT = a[5]; } else p.stT += (a[5] - p.stT) * .5;
   }
@@ -4554,11 +4605,11 @@ function drawSteerUI() {                                                       /
   P(13, ky - 3, '#f1f3f5'); P(14, ky - 3, '#c9ced3');
   const t = document.querySelectorAll('#lvZone .lvT'); if (t.length === 2) { t[0].classList.toggle('on', up); t[1].classList.toggle('on', !up); }
 }
-const ABIL_IC = {                                                        // 16×16 Symbole der Fähigkeiten
-  cry: { p: { k: '#150c06', h: '#8a5731', H: '#c0925c', g: '#c98d27', G: '#f6d56a', w: '#fff6d8' }, a: ['................', '.............ww.', '...........ww.w.', '..kkk.....w..w..', '.kGGgk......w...', 'kGHhhgkk...w....', 'kgHhhhhgkk......', '.kghhhhhhgkk....', '..kkghhhhhhgk...', '....kkghhhhhgk..', '......kkghhhhgk.', '........kkgggk..', '..........kkk...', '................', '................', '................'] },
-  heal: { p: { k: '#150c06', b: '#2e62b8', B: '#8fd0ff', r: '#c42a20', R: '#ff6a5a', w: '#ffd0c8' }, a: ['..kkkkkkkkkkkk..', '.kBBBBBBBBBBBBk.', '.kBbbbbbbbbbbBk.', '.kBbkkbbbkkbbBk.', '.kBkRRkbkRrkbBk.', '.kBkRwRkRRrkbBk.', '.kBkRRRRRrrkbBk.', '.kBbkRRRrrkbbBk.', '.kBbbkRrrkbbbBk.', '..kBbbkrkbbbBk..', '..kBbbbkbbbbBk..', '...kBbbbbbbBk...', '....kBbbbbBk....', '.....kBBBBBk....', '......kkkkk.....', '................'] },
-  speed: { p: { k: '#150c06', y: '#f6d56a', Y: '#fff6c0', o: '#e8a030', w: '#bfe6ff' }, a: ['.........kkkk...', '........kYyyk...', '.......kYyyk....', 'ww....kYyyk.....', '.....kYyyk......', 'www.kYyyykkkk...', '...kYyyyyyyyk...', '..kkkkkyyyok....', '......kyyok..ww.', '.....kyyok......', '....kyyok..www..', '...kyok.........', '..kyok..........', '..kok...........', '..kk............', '................'] },
-  fix: { p: { k: '#150c06', s: '#8d949c', S: '#c9ced3', d: '#3a3e46', h: '#8a5731', H: '#c0925c', p: '#a2733f', P: '#e0b070' }, a: ['................', '...kkkkk........', '..kSSSSdk.......', '..kSssssdk......', '..kkkkksdk......', '......kkhk......', '.......kHhk.....', '........kHhk....', '.........kHhk...', '..........kHhk..', 'kkkkkkkkkkkkHhk.', 'kPPPPPPPPPPPkkk.', 'kpppkpppppkpppk.', 'kpppppppppppppk.', 'kkkkkkkkkkkkkkk.', '................'] }
+const ABIL_IC = {                                                        // 16×16 Symbole der Fähigkeiten, mittig
+  cry: { p: { k: '#150c06', d: '#5c636d', m: '#8f98a2', l: '#c4ccd3', w: '#f4f7fa', G: '#fbe08a', g: '#d9a032', o: '#8a5a1c', b: '#4a2c17', B: '#7b4d2b', r: '#c42a20', R: '#ff6a3a', Y: '#ffd24a' }, a: ['.......kk.......', '..k...krrk..kk..', '.kmk..krrk.kwmk.', '.kmdkkrRRrklwdk.', '.kldkrrRRrwldk..', '.klldrRYYwlddk..', '.krwmdYYYwmdrrk.', 'krrwlddYwmdRRrrk', '.kkkwlddldrrkkk.', '...krwlddrrrk...', '...kwwwlddrkk...', '..kGlmdwlddkGk..', '.kglgdkrwldgkgk.', '..kgdkkrrwwmgk..', '.kBkk..kkkkwkBk.', '..k........k.k..'] },
+  heal: { p: { k: '#150c06', m: '#a0461e', M: '#d0703a', l: '#f0a060', b: '#efe6d0', B: '#ffffff', s: '#c8bca0' }, a: ['................', '......kkkk......', '....kkMMMMkk....', '...kMMllMMMmk...', '...kMllMMMMmk...', '..kMMMMMMMMmmk..', '..kMMMMMMMmmmk..', '...kmMMMMmmmk...', '....kkmmmmkk....', '......kkbk......', '.......kbbk.....', '......kbBbbk....', '......kbbsbk....', '.......kkkk.....', '................', '................'] },
+  speed: { p: { k: '#150c06', y: '#f6d56a', Y: '#fff6c0', o: '#e8a030', w: '#bfe6ff' }, a: ['................', '........kkkkk...', '.......kYyyyk...', '......kYyyyk....', 'ww...kYyyyk.....', '....kYyyyk......', '...kYyyyykkkk...', '..kkkkkkyyyok...', '......kyyyok....', '.....kyyyok..ww.', '....kyyyok......', '....kyyok.......', '...kyyok........', '...kyok.........', '...kkk..........', '................'] },
+  fix: { p: { k: '#150c06', s: '#8d949c', S: '#c9ced3', d: '#3a3e46', h: '#8a5731', H: '#c0925c', p: '#a2733f', P: '#e0b070' }, a: ['................', '...kkkkk........', '..kSSSSdk.......', '..kSssssdk......', '..kkkkksdk......', '......kkhk......', '.......kHhk.....', '........kHhk....', '.........kHhk...', '..........kHhk..', '.kkkkkkkkkkkHhk.', '.kPPPPPPPPPPkkk.', '.kpppkppppkpppk.', '.kpppppppppppk..', '.kkkkkkkkkkkkk..', '................'] }
 };
 function drawAbilIc(cv, k) { const I = ABIL_IC[k]; cv.width = 16; cv.height = 16; const g = cv.getContext('2d'); g.clearRect(0, 0, 16, 16); I.a.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') { g.fillStyle = I.p[c] || I.p[c.toLowerCase()] || '#fff'; g.fillRect(x, y, 1, 1); } })); }
 const abilBtn = document.getElementById('abilBtn'), abilCdEl = document.getElementById('abilCd'), buffHud = document.getElementById('buffHud');
@@ -4568,7 +4619,7 @@ function useAbil() {
   const A = ABIL[hero.char]; if (!A) return;
   if (abilCd > 0) { snd('click'); toast(A.n + ' ist noch nicht bereit (' + Math.ceil(abilCd) + ' s).', 1400); return; }
   abilCd = ABIL_CD; abilBtn.classList.add('on'); setTimeout(() => abilBtn.classList.remove('on'), 160);
-  netReq('abil', null, { k: A.k }, r => { if (r && r.ok) { buffs[A.k] = ABIL_T; if (A.k === 'heal' && net.role !== 'guest') {} snd('build'); floaters.push({ x: hero.x, y: hero.y - 160, t: 0, txt: A.n.toUpperCase() + '!', loc: true, col: '#ffd24a', big: true }); toast(A.n + ': ' + A.d + ' – ' + ABIL_T + ' Sekunden.', 2400); } else abilCd = 0; });
+  netReq('abil', null, { k: A.k }, r => { if (r && r.ok) { buffs[A.k] = ABIL_DUR[A.k]; if (A.k === 'heal' && net.role !== 'guest') {} snd('build'); floaters.push({ x: hero.x, y: hero.y - 160, t: 0, txt: A.n.toUpperCase() + '!', loc: true, col: '#ffd24a', big: true }); toast(A.n + ': ' + A.d + ' – ' + ABIL_DUR[A.k] + ' Sekunden.', 2400); } else abilCd = 0; });
 }
 abilBtn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); useAbil(); });
 function abilUI() {                                                   // Knopf (Symbol, Abklingzeit) und Anzeige der aktiven Fähigkeiten rechts
@@ -4579,7 +4630,7 @@ function abilUI() {                                                   // Knopf (
   const act = BUFF_K.filter(b => buffs[b] > 0), bk = act.map(b => b + Math.ceil(buffs[b] * 4)).join(',');
   if (bk !== buffKey) { buffKey = bk; const NM = {}; for (const c in ABIL) NM[ABIL[c].k] = ABIL[c].n;
     buffHud.innerHTML = ''; for (const b of act) { const d = document.createElement('div'); d.className = 'bf'; const cv = document.createElement('canvas'); drawAbilIc(cv, b); d.appendChild(cv);
-      const t = document.createElement('div'); t.className = 'bt'; t.innerHTML = `<span>${NM[b]} · ${Math.ceil(buffs[b])} s</span><div class="bb"><i style="width:${Math.round(buffs[b] / ABIL_T * 100)}%"></i></div>`; d.appendChild(t); buffHud.appendChild(d); } }
+      const t = document.createElement('div'); t.className = 'bt'; t.innerHTML = `<span>${NM[b]} · ${Math.ceil(buffs[b])} s</span><div class="bb"><i style="width:${Math.round(buffs[b] / ABIL_DUR[b] * 100)}%"></i></div>`; d.appendChild(t); buffHud.appendChild(d); } }
 }
 function drawWheel(cv, L = IL, ang = 0) {                                   // L: Auflösung, ang: Drehung (pixelgenau neu gezeichnet)                                                     // Steuerrad: Holzring, Messingnabe, 8 Speichen mit Griffen
   const g = new Array(L * L).fill(null), c0 = L / 2, kk = IL / L, ca = Math.cos(ang), sa = Math.sin(ang);
@@ -4601,25 +4652,10 @@ function drawWheel(cv, L = IL, ang = 0) {                                   // L
   for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) { if (g[y * L + x]) continue; for (let a = -o; a <= o && !out[y * L + x]; a++) for (let b = -o; b <= o; b++) { const X = x + a, Y = y + b; if (Math.abs(a) + Math.abs(b) <= o && X >= 0 && Y >= 0 && X < L && Y < L && g[Y * L + X]) { out[y * L + x] = '#150c06'; break; } } }
   pxPaint(cv, L, (x, y) => { const c = g[y * L + x] || out[y * L + x]; return c ? pxc(c) : 0; });
 }
-function drawSword(cv) {                                                     // Machete nach Skizze: breite Klinge mit gerader Rückenlinie, Bauch nach unten, Spitze oben rechts; Parierstange quer, kurzer Griff
-  const g = new Array(IL * IL).fill(null), put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < IL && y < IL) g[y * IL + x] = c; };
-  const bx = 7.2, by = 16.3, L = 16.2, ux = Math.SQRT1_2, uy = -Math.SQRT1_2, nx = -uy, ny = ux, W0 = 3.8;
-  const Wf = t => t < .55 ? W0 + 1.5 * (t / .55) : 1.5 + (W0 + 1.5 - 1.5) * (1 - Math.pow((t - .55) / .45, 2.4));
-  for (let t = 0; t <= 1.0001; t += .004) {
-    const W = Wf(t), cx = bx + ux * L * t, cy = by + uy * L * t;
-    for (let o = 0; o <= W + .01; o += .3) {
-      const k = o / Math.max(W, .5), col = k < .14 ? '#69707a' : k < .5 ? '#9aa2aa' : k < .82 ? '#c9d0d6' : '#f6f8fa';
-      put(cx + nx * o, cy + ny * o, col);
-    }
-  }
-  for (let t = .06; t < .8; t += .01) { const W = Wf(t), cx = bx + ux * L * t + nx * W * .38, cy = by + uy * L * t + ny * W * .38; put(cx, cy, '#7e868f'); }   // Hohlkehle
-  const cx0 = bx + nx * W0 / 2, cy0 = by + ny * W0 / 2;
-  for (let q = 0; q < 4; q++) for (let o = -3.9; o <= 3.9; o += .3) { const k = (o + 3.9) / 7.8; put(cx0 - ux * (.2 + q * .45) + nx * o, cy0 - uy * (.2 + q * .45) + ny * o, k < .3 ? '#fbe7a1' : k < .75 ? '#e8bd55' : '#b9822e'); }   // Parierstange
-  for (let t = 1.9; t <= 4.8; t += .25) for (let o = -1; o <= 1; o += .4) put(cx0 - ux * t + nx * o, cy0 - uy * t + ny * o, Math.floor(t * 1.6) % 2 ? '#5a3720' : '#7b4d2b');   // Griff
-  for (let t = 4.9; t <= 6.3; t += .3) for (let o = -1.5; o <= 1.5; o += .4) put(cx0 - ux * t + nx * o, cy0 - uy * t + ny * o, t < 5.3 ? '#e8bd55' : '#2b2118');   // Knauf
-  const out = new Array(IL * IL).fill(null);
-  for (let y = 0; y < IL; y++) for (let x = 0; x < IL; x++) { if (g[y * IL + x]) continue; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const X = x + a, Y = y + b; if (X >= 0 && Y >= 0 && X < IL && Y < IL && g[Y * IL + X]) { out[y * IL + x] = '#0c0d0f'; break; } } }
-  pxPaint(cv, IL, (x, y) => { const c = g[y * IL + x] || out[y * IL + x]; return c ? pxc(c) : 0; });
+function drawSword(cv) {                                                     // Entermesser: geschwungene Stahlklinge, goldener Bügel, Ledergriff
+  const A = ['........................', '.....................kk.', '...................kkmdk', '..................kwwdk.', '................kkwlmdk.', '...............kwwlmddk.', '...............kwlmddk..', '..............kwlmmdk...', '.............kwllmddk...', '...........kkwllmddk....', '.........kkwwllmddk.....', '........kwwwllmddk......', '......kkwwllmmddk.......', '.....kGGklmmdddk........', '......kGGmdddkk.........', '.......kggdkk...........', '......kbbggk............', '.....kbbBbgGk...........', '....kBbBbkGGgk..........', '...kbbBbkGGgk...........', '..kGGBbGGGgk............', '..kgggGGgkk.............', '...kgggkk...............', '....kkk.................'], C = { k: '#150c06', d: '#5c636d', m: '#8f98a2', l: '#c4ccd3', w: '#f4f7fa', G: '#fbe08a', g: '#d9a032', o: '#8a5a1c', b: '#4a2c17', B: '#7b4d2b', r: '#c42a20', R: '#ff6a3a', Y: '#ffd24a' };
+  const P = 3, S = IL + 2 * P;                                                     // mit Rand gemalt → wirkt etwas kleiner im Knopf
+  pxPaint(cv, S, (x, y) => { const c = (A[y - P] || '')[x - P]; return c && c !== '.' ? pxc(C[c]) : 0; });
 }
 function drawShield(cv) {                                                    // Schild mit Stahlfeld, Goldkreuz und Buckel
   const g = new Array(IL * IL).fill(null);
@@ -4643,9 +4679,11 @@ function sizeJoy() {                                                         // 
 drawJoyBase(); drawJoyKnob(); drawBtnDisc(document.getElementById('atkBg'), BL); drawBtnDisc(document.getElementById('parryBg'), BL); drawBtnDisc(document.getElementById('abilBg'), BL);
 drawSword(document.getElementById('atkSword')); drawWheel(document.getElementById('atkWheel')); drawWheel(document.getElementById('swCv'), 48, 0);
 {                                                                              // Steuern: Rad links (wischen = drehen, ±45°), Hebel daneben (tippen = 5 ↔ 15 KN)
-  const sz = document.getElementById('swZone'), lz = document.getElementById('lvZone'); let sid = null, sx = 0, sa = 0;
-  sz.addEventListener('pointerdown', e => { e.preventDefault(); if (sid !== null) return; sid = e.pointerId; sx = e.clientX; sa = steerWA; try { sz.setPointerCapture(sid); } catch (_) {} });
-  sz.addEventListener('pointermove', e => { if (e.pointerId !== sid) return; const w = sz.getBoundingClientRect().width || 150; steerWA = clampN(sa + (e.clientX - sx) / w * 90, -45, 45); drawSteerUI(); });
+  const sz = document.getElementById('swZone'), lz = document.getElementById('lvZone'); let sid = null, la = 0;
+  const ang = e => { const r = sz.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+  sz.addEventListener('pointerdown', e => { e.preventDefault(); if (sid !== null) return; sid = e.pointerId; la = ang(e); try { sz.setPointerCapture(sid); } catch (_) {} });
+  sz.addEventListener('pointermove', e => { if (e.pointerId !== sid) return; const a = ang(e); let d = a - la; d -= Math.round(d / 360) * 360; la = a;      // wie ein echtes Rad: im Uhrzeigersinn kreisen = nach rechts
+    steerWA = clampN(steerWA + d, -45, 45); drawSteerUI(); });
   const end = e => { if (e.pointerId === sid) sid = null; }; sz.addEventListener('pointerup', end); sz.addEventListener('pointercancel', end);
   lz.addEventListener('pointerdown', e => { e.preventDefault(); if (steering) setLever(!ship.fast); });
 } drawBallIcon(document.getElementById('atkBall')); drawShield(document.getElementById('parryShield'));
@@ -4718,15 +4756,15 @@ function drawCoinIcon(put, x0, y0) {
 const SHIPI = ['......M......', '.....MWW.....', '....MWWWW....', '...MWWWWWW...', '......M......', 'HHHHHHHHHHHHH', '.HHHHHHHHHHH.', '..DDDDDDDDD..'], shipCv = document.getElementById('shipCv');
 const hpCv = document.getElementById('hpCv'), goldCv = document.getElementById('goldCv'), dbCv = document.getElementById('dbCv');
 function drawHp() {
-  hpFrac = hero.hp; const shd = Math.ceil(hero.shield || 0), f = clampN(hero.hp / hero.maxhp, 0, 1), txt = Math.ceil(hero.hp - 1e-6) + '/' + hero.maxhp + (shd > 0 ? ' +' + shd : ''), hurt = hero.hurtT > 0, BW = 64, TW = ptw(txt), HX = LIVES_MAX * 11 - 2, W0 = HX + 4 + BW + 4 + TW + 1, H0 = 9, sc = hudScale();
-  pxPaintWH(hpCv, W0, H0, (put) => {
+  hpFrac = hero.hp; const shd = Math.ceil(hero.shield || 0), f = clampN(hero.hp / hero.maxhp, 0, 1), txt = Math.ceil(hero.hp - 1e-6) + '/' + hero.maxhp, hurt = hero.hurtT > 0, BW = 64, TW = ptw(txt), HX = LIVES_MAX * 11 - 2, W0 = HX + 4 + BW + 4 + TW + 1, OY = shd > 0 ? 4 : 0, H0 = 9 + OY, sc = hudScale();
+  pxPaintWH(hpCv, W0, H0, (put0) => { const put = (x, y, c) => put0(x, y + OY, c);
     for (let i = 0; i < LIVES_MAX; i++) { const ox = i * 11, full = i < hero.lives;            // drei Herzen: volle = übrige Leben, leere = verloren
       for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) if (HEART[y][x] === 'X') put(ox + x, y, pxc(full ? ((x + y < 5 && x > 0) ? (y < 2 && x < 4 ? '#ffb0a8' : '#ff6a5a') : x + y > 10 ? '#8e1d1d' : '#d9322b') : ((x + y < 5 && x > 0) ? '#5a2a2e' : '#3a1a1e')));
       for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) if (HEART[y][x] !== 'X') { let n = false; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + a, Y = y + b; if (X >= 0 && Y >= 0 && X < 9 && Y < 8 && HEART[Y][X] === 'X') n = true; } if (n) put(ox + x, y, pxc('#150c06')); } }
     const bx = HX + 4;
     for (let y = 1; y < 8; y++) for (let x = 0; x < BW; x++) {
       const edge = y === 1 || y === 7 || x === 0 || x === BW - 1;
-      if (edge) { put(bx + x, y, pxc(shd > 0 ? (y === 1 || y === 7 ? '#8fd0ff' : '#3a86c0') : (x === 0 || x === BW - 1) && y > 1 && y < 7 ? '#b9822e' : '#150c06')); continue; }
+      if (edge) { put(bx + x, y, pxc((x === 0 || x === BW - 1) && y > 1 && y < 7 ? '#b9822e' : '#150c06')); continue; }
       const inner = x - 1, fw = (BW - 2) * f;
       if (inner < fw) {
         const tick = (inner % 6) === 5 && inner < fw - 1, row = y - 2;
@@ -4734,7 +4772,9 @@ function drawHp() {
         put(bx + x, y, pxc(tick ? cols[3] : cols[Math.min(4, row)]));
       } else put(bx + x, y, pxc(((x + y) & 1) ? '#4a1414' : '#3a0f0f'));
     }
-    ptextO(put, txt, bx + BW + 4, 1, pxc(shd > 0 ? '#bfe6ff' : '#f3ecd2'), pxc('#ffffff'), pxc('#150c06'));
+    ptextO(put, txt, bx + BW + 4, 1, pxc('#f3ecd2'), pxc('#ffffff'), pxc('#150c06'));
+    if (shd > 0) { const sw = Math.round((BW - 2) * clampN(shd / SHIELD, 0, 1));             // Schild: silberner Balken über dem Lebensbalken
+      for (let y = 0; y < 4; y++) for (let x = 0; x < sw + 2; x++) { const e = y === 0 || y === 3 || x === 0 || x === sw + 1; put0(bx + x, y, pxc(e ? '#150c06' : y === 1 ? '#ffffff' : x % 6 === 5 ? '#8d949c' : '#c9ced3')); } }
   });
   hpCv.style.width = W0 * sc + 'px'; hpCv.style.height = H0 * sc + 'px';
 }
@@ -4882,7 +4922,7 @@ function upgKit(g, P, s) {
   return { hs, vn, px, rect, dith, INK, INK2, INK3, PG, parch, stain, ptx, coin, icon, T, OL, plank, hit, IC, bigIcon, smallIcon, sketch };
 }
 const upgS = (W, H) => { const c = matchMedia('(pointer:coarse)').matches, vw = c ? Math.max(screen.width, screen.height) : innerWidth, vh = c ? Math.min(screen.width, screen.height) : innerHeight;
-  const d = Math.min(3, devicePixelRatio || 1); return Math.max(1, Math.round(Math.min(vw * .64 / W, Math.min(vh * .5, innerHeight * .6) / H) * d) / d); };   // fester Maßstab: Vollbild an/aus ändert nichts
+  const d = Math.min(3, devicePixelRatio || 1) * 2; return Math.max(1, Math.round(Math.min(vw * .72 / W, Math.min(vh * .56, innerHeight * .66) / H) * d) / d); };   // fester Maßstab: Vollbild an/aus ändert nichts
 function upgFrame(W, H, sc, bottom) {                                // Grundgerüst: Container + Pixel-Leinwand
   upgOv.innerHTML = '';
   const P = document.createElement('div'), s = sc;
@@ -5370,7 +5410,7 @@ function tryUpgrade(t) {
 }
 addEventListener('resize', () => { upgKey = ''; });
 
-window.__bp = { hurtHero, pets, buffs, get abilCd() { return abilCd; }, get fixing() { return fixing; }, useAbil, get shopItems() { return SHOP_ITEMS; }, get bank() { return bank; }, get upg() { return upg; }, get bpLv() { return bpLv; }, upgOpen, upgClose, canBuy, bpBuy, tryUpgrade, get inRoom() { return inRoom; }, get roomT() { return roomT; }, MENU_SCENE, SND, get ovw() { return ovw; }, setOvw, joyV, setBank(v) { bank = v; }, perform, openMenu, bToast, snapshotFn: () => snapshot(), cam, W_: () => W, H_: () => H, SCALE_: () => SCALE, camGoal, SHIP_CX_2: () => SHIP_CX, addLeak, heals, pstand, POLY0, SOLIDS, HATCHES, DECK_Y0, DECK_Y1, PROPS, leaks, eballs, enemyShoot, damageShip, startParry, parryCovers, EPROPS, EPOLY, PX_PER_M, HULL_E, PLANK_AT, LPROPS, get shipHP() { return shipHP; }, set shipHP(v) { shipHP = v; }, get gameOver() { return gameOver; }, get carryPlank() { return carryPlank; }, set carryPlank(v) { carryPlank = v; }, get shipNum() { return shipNum; }, set shipNum(v) { shipNum = v; }, hurtHero, get target() { return target; }, goDeck, ship, jumpPlan, findTarget, doAct, actInfo, hitPirates, eToLocal, lToE, estand, setCoins(v) { coins = v; }, get coins() { return coins; }, get bank() { return bank; }, EP_CHEST, EP_PIR, SHIP_CX_(){ return SHIP_CX; }, POLY0, navBuild, pirPath, pirLOS, foeDistM, goDeck, snapCam, pirates, hero, hurtHero, launchPirate, parryHold(v) { if (v) startParry(); }, pirTargets, linkInfo, brokerCount, toOcean, toLocal, net, remotes, perform, netReq, mpHost, mpJoin, ROSTER, menu, get helmBy() { return helmBy; }, setCarry(v) { carrying = v; }, wake, enemies, spawnEnemy, fireAction, get manning() { return manning; }, hero, ship, startAttack, press, release, enterSteer, leaveSteer, doAct, PROPS, LPROPS, balls, get deck() { return deck; }, get carrying() { return carrying; }, get target() { return target; }, get steering() { return steering; }, get helmNear() { return helmNear; } };
+window.__bp = { hurtHero, pets, navStep, petMover, pirLOS, pirPath, dwalk, dstand, navCell, hatchNear, buffs, get abilCd() { return abilCd; }, get fixing() { return fixing; }, useAbil, get shopItems() { return SHOP_ITEMS; }, get bank() { return bank; }, get upg() { return upg; }, get bpLv() { return bpLv; }, upgOpen, upgClose, canBuy, bpBuy, tryUpgrade, get inRoom() { return inRoom; }, get roomT() { return roomT; }, MENU_SCENE, SND, get ovw() { return ovw; }, setOvw, joyV, setBank(v) { bank = v; }, perform, openMenu, bToast, snapshotFn: () => snapshot(), cam, W_: () => W, H_: () => H, SCALE_: () => SCALE, camGoal, SHIP_CX_2: () => SHIP_CX, addLeak, heals, pstand, POLY0, SOLIDS, HATCHES, DECK_Y0, DECK_Y1, PROPS, leaks, eballs, enemyShoot, damageShip, startParry, parryCovers, EPROPS, EPOLY, PX_PER_M, HULL_E, PLANK_AT, LPROPS, get shipHP() { return shipHP; }, set shipHP(v) { shipHP = v; }, get gameOver() { return gameOver; }, get carryPlank() { return carryPlank; }, set carryPlank(v) { carryPlank = v; }, get shipNum() { return shipNum; }, set shipNum(v) { shipNum = v; }, hurtHero, get target() { return target; }, goDeck, ship, jumpPlan, findTarget, doAct, actInfo, hitPirates, eToLocal, lToE, estand, setCoins(v) { coins = v; }, get coins() { return coins; }, get bank() { return bank; }, EP_CHEST, EP_PIR, SHIP_CX_(){ return SHIP_CX; }, POLY0, navBuild, pirPath, pirLOS, foeDistM, goDeck, snapCam, pirates, hero, hurtHero, launchPirate, parryHold(v) { if (v) startParry(); }, pirTargets, linkInfo, brokerCount, toOcean, toLocal, net, remotes, perform, netReq, mpHost, mpJoin, ROSTER, menu, get helmBy() { return helmBy; }, setCarry(v) { carrying = v; }, wake, enemies, spawnEnemy, fireAction, get manning() { return manning; }, hero, ship, startAttack, press, release, enterSteer, leaveSteer, doAct, PROPS, LPROPS, balls, get deck() { return deck; }, get carrying() { return carrying; }, get target() { return target; }, get steering() { return steering; }, get helmNear() { return helmNear; } };
 })();
 </script>
 <script>
