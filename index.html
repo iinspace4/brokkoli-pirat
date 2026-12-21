@@ -333,7 +333,7 @@
   <button id="startBtn">Spiel starten</button>
   <button id="coopBtn">Koop · Mitspieler einladen</button>
   <div id="coopInfo"></div>
-  <div id="verTag">V. 0.95</div>
+  <div id="verTag">V. 0.96</div>
   <div id="rotateHint"><div class="ph"></div><div>Bitte drehe dein Gerät<br>ins Querformat</div></div>
   <div id="menuHint">← → Charakter wechseln · Figur anklicken = Steckbrief · Enter / Leertaste = Spiel starten</div>
 </div>
@@ -2201,7 +2201,9 @@ function updateEnemies(dt) {
   for (let i = enemies.length - 1; i >= 0; i--) {
     const e = enemies[i]; e.t += dt; e.flash = Math.max(0, e.flash - dt);
     if (trialBonus && !enemies.some(q => !q.sink && q.capHp > 0 && q.dock !== 5)) { trialBonus = 0; bank += 60; bToast('Prüfwelle überstanden!  Die Truhe bringt 60 Gold in den Schatz.', 4200); }
-    if (e.boss && !e.cpDone && (e.sink || e.capHp <= 0)) { e.cpDone = 1; bossDone = Math.max(bossDone, e.boss); bossId = 0; nextEnemyM = (Math.floor(northM / 500) + 2) * 500; if (BOSS[e.boss].fin) { spawnLoot(); bToast('ENDBOSS BESIEGT!  Der Weg in die Lagune ist frei – fahrt übers Treibgut und sammelt das Gold ein!', 6000); } else cpSave(northM); }   // Zwischenboss besiegt → Checkpoint
+    if (e.boss && !e.cpDone && !e.sink && e.capHp > 0 && !BOSS[e.boss].fin && e.dock === 2 && e.dockedT > 3 && !(e.dp || []).some(d => !d.idle) && !pirates.some(p => p.eid === e.id && p.st !== 'dead')) {
+      e.capHp = 0; e.capT = 0; e.shots = 0; bToast('Die ganze Mannschaft ist besiegt – der Steuermann gibt auf und springt über Bord!', 3800); }   // Zwischenboss: Mannschaft besiegt reicht, Steuermann zählt nicht
+    if (e.boss && !e.cpDone && (e.sink || e.capHp <= 0)) { e.cpDone = 1; bossDone = Math.max(bossDone, e.boss); bossId = 0; nextEnemyM = northM + 200; if (BOSS[e.boss].fin) { spawnLoot(); bToast('ENDBOSS BESIEGT!  Der Weg in die Lagune ist frei – fahrt übers Treibgut und sammelt das Gold ein!', 6000); } else cpSave(northM); }   // Zwischenboss besiegt → Checkpoint
     if (e.sink) {                                                    // geht unter
       e.sink += dt / 3.4; e.vx *= Math.pow(.5, dt); e.vy *= Math.pow(.5, dt); e.x += e.vx * dt; e.y += e.vy * dt;
       sinkFx(e, dt);
@@ -2586,10 +2588,10 @@ function musketAI(p, dt, T) {                                       // Musketens
   const los = pirLOS(p.x, p.y, tg.x, tg.y, p.deck | 0);
   if (p.st === 'wind') { p.dir = dirFrom(tg.x - p.x, tg.y - p.y, p.dir); if (p.stT >= .9) { p.st = 'strike'; p.stT = 0; p.did = false; } return; }
   if (p.st === 'strike') {
-    if (!p.did && p.stT >= .1) { p.did = true; const hit = los && d < MUS_RANGE + 60 && Math.random() < .7;
+    if (!p.did && p.stT >= .1) { p.did = true; const hit = los && d < MUS_RANGE + 60 && Math.random() < (d > 90 ? .1 : .7);   // aus der Ferne: 90 % daneben
       pev('mus', p.x, p.y, p.id);
       if (hit) { if (tg.parry && parryCovers(tg, p)) pev('parry', (p.x + tg.x) / 2, (p.y + tg.y) / 2 - 90, p.id); else if (tg.who === 'h') hurtHero(p.dmg); else { sendTo(peerByWho(tg.who), { t: 'dmg', a: p.dmg }); pirFx('dmg', tg.x, tg.y - 120, p.id); } } }
-    if (p.stT >= .5) { p.st = 'wait'; p.stT = 0; p.rl = 1.6; }
+    if (p.stT >= .5) { p.st = 'wait'; p.stT = 0; p.rl = 3.2; }
     return;
   }
   if (p.st === 'wait') { p.rl = (p.rl || 0) - dt; p.dir = dirFrom(tg.x - p.x, tg.y - p.y, p.dir); if (p.rl > 0) return; }
@@ -5014,7 +5016,7 @@ function mapPaint(g, W, H, Hs, VMAX, done) {
   const route = [];
   { const UP = [
       ['S',0],[748,2335],[700,2308],[600,2305],[480,2335],[370,2368],[300,2365],[265,2335],[265,2300],['S',1],
-      [265,2135],[268,2105],[310,2085],[400,2090],[480,2130],[560,2170],[660,2205],[770,2220],[880,2222],[935,2214],[985,2194],
+      [265,2135],[268,2105],[310,2085],[400,2090],[480,2130],[560,2170],[660,2205],[770,2220],[880,2222],[945,2240],[1000,2222],
       [1035,2168],[1100,2150],[1130,2100],['S',2],
       [1190,1895],[1180,1850],[1110,1808],[1030,1812],[940,1855],[850,1895],[740,1915],[620,1912],['S',3],
       [410,1878],[320,1840],[268,1785],[266,1720],[310,1672],[400,1655],[520,1665],[640,1690],[740,1708],[830,1697],['S',4],
