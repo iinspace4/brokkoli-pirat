@@ -136,7 +136,7 @@
   #charInfo.on .ci-r { opacity:1; transform:none; } #charInfo.on .ci-r:nth-of-type(1) { transition-delay:.22s; } #charInfo.on .ci-r:nth-of-type(2) { transition-delay:.34s; }
   #charInfo .ci-ic { flex:none; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 40% 35%, #3a5a76, #14202c); box-shadow:0 0 0 2px #c98d27, 0 0 0 4px #3a2410; }
   #charInfo .ci-ic canvas { width:30px; height:30px; image-rendering:pixelated; }
-  #charInfo .ci-k { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#9a5a14; }
+  #charInfo .ci-k { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#7a1a14; }
   #charInfo .ci-n { font-size:17px; color:#2a1608; }
   #charInfo .ci-t { font-size:12.5px; color:#5b3f22; }
   body.ci-open #prevBtn, body.ci-open #nextBtn { opacity:0; pointer-events:none; }
@@ -207,7 +207,7 @@
   #hudBox { display:flex; flex-direction:column; align-items:flex-end; gap:2px; padding:3px 5px; background:rgba(0,0,0,.25); border-radius:3px; }
   #goldRow { position:fixed; z-index:3; pointer-events:none; line-height:0; right:calc(var(--wr) + var(--wsz) + 12px); top:var(--wt); height:calc(var(--wsz)*1.03); display:flex; align-items:center; gap:14px; }
 
-  #dbCv { display:none; }
+  #dbCv { display:none; padding:3px 5px; background:rgba(60,0,0,.32); border-radius:3px; }
   @media (hover:none) and (pointer:coarse) { #hpBar { bottom:4px; } #toast { bottom:36px !important; } }
   #coopTag { left:max(12px, env(safe-area-inset-left)); top:calc(var(--radar) + 62px); font-size:10px; padding:2px 7px; z-index:3; pointer-events:none; display:none; }
   body.coop-on #coopTag { display:block; }
@@ -331,14 +331,14 @@
   <button id="startBtn">Spiel starten</button>
   <button id="coopBtn">Koop · Mitspieler einladen</button>
   <div id="coopInfo"></div>
-  <div id="verTag">V. 0.74</div>
+  <div id="verTag">V. 0.76</div>
   <div id="rotateHint"><div class="ph"></div><div>Bitte drehe dein Gerät<br>ins Querformat</div></div>
   <div id="menuHint">← → Charakter wechseln · Figur anklicken = Steckbrief · Enter / Leertaste = Spiel starten</div>
 </div>
 <div id="mp">
   <div class="mpbox">
-    <h2>Koop · bis zu 4 Spieler</h2>
-    <p id="mpInfo">Einer hostet und bekommt einen 9-stelligen Code. Bis zu drei Mitspieler geben ihn ein – fertig. Alle brauchen dieselbe Spielversion: im Zweifel vorher die Seite neu laden. <span id="mpVer" style="opacity:.7"></span> (Beide brauchen Internet; am zuverlässigsten im selben WLAN.)</p>
+    <h2>Koop · bis zu 5 Spieler</h2>
+    <p id="mpInfo">Einer hostet und bekommt einen 9-stelligen Code. Bis zu vier Mitspieler geben ihn ein – fertig. Alle brauchen dieselbe Spielversion: im Zweifel vorher die Seite neu laden. <span id="mpVer" style="opacity:.7"></span> (Beide brauchen Internet; am zuverlässigsten im selben WLAN.)</p>
     <div class="row" id="mpChoose"><button id="mpHostBtn">Ich hoste</button><button id="mpJoinBtn">Ich trete bei</button></div>
     <div class="mpstep" id="mpHost">
       <label>Dein Einladungscode</label>
@@ -360,7 +360,7 @@
 <button id="setBtn" aria-label="Einstellungen"></button>
 <div id="hpBar"><canvas id="hpCv"></canvas></div>
 <div id="goldRow"><canvas id="waveCv"></canvas><canvas id="navCv"></canvas><canvas id="recCv"></canvas><canvas id="goldCv"></canvas></div>
-<div id="goldHud"><div id="hudBox"><canvas id="shipCv"></canvas><canvas id="tmpCv"></canvas><canvas id="dbCv"></canvas></div></div>
+<div id="goldHud"><div id="hudBox"><canvas id="shipCv"></canvas><canvas id="tmpCv"></canvas></div><canvas id="dbCv"></canvas></div>
 <div class="panel" id="coopTag"></div>
 <div id="hurtFx"></div>
 <div id="deadTxt"></div>
@@ -667,7 +667,7 @@ const BUILD_COST = 50, SPARE_SOL = [], UPG_COST = [0, 0, 60, 120], BP_COST = [0,
 let bpLv = 1;                                                     // freigeschaltete Kanonenstufe (Bauplan-Tisch)
 /* Extrastufe (Stufe 4) und Schiffsausbau: Deck, Reling, Kugellager */
 const X_NM = { A: 'Donnerkanone', R: 'Langrohr', F: 'Drehkanone', M: 'Trommelkanone' }, X_ROLE = { A: 'Allrounder', R: 'Scharfschütze', F: 'Schnellfeuer', M: 'Magazin-Kanone' }, X_DMG = { A: 45, R: 40, F: 30, M: 35 }, BPX_COST = 100, X_COST = 200;
-const SH_K = ['deck', 'rail', 'ammo'], SH_NM = { deck: ['Kiefernplanken', 'Geteerte Eiche', 'Schwarzeiche'], rail: ['Holzreling', 'Eisenbeschlagen', 'Stahlpanzer'], ammo: ['Kleines Lager', 'Kugellager', 'Großes Lager'] }, SH_COST = { deck: [0, 0, 40, 90], rail: [0, 0, 40, 90], ammo: [0, 0, 30, 70] };
+const SH_K = ['deck', 'rail', 'ammo', 'lower'], SH_NM = { deck: ['Kiefernplanken', 'Geteerte Eiche', 'Schwarzeiche'], rail: ['Holzreling', 'Eisenbeschlagen', 'Stahlpanzer'], ammo: ['Kleines Lager', 'Kugellager', 'Großes Lager'], lower: ['Einfacher Rumpf', 'Verstärkter Rumpf', 'Festungsrumpf'] }, SH_COST = { deck: [0, 0, 40, 90], rail: [0, 0, 40, 90], ammo: [0, 0, 30, 70], lower: [0, 0, 50, 110] };
 const LEAK_P = [1, 1, .6, .3], RAIL_F = [1, 1, .8, .6], AMMO_CAP = [3, 3, 6, 10];
 let bpX = 0; const shLv = { deck: 1, rail: 1, ammo: 1 };
 /* Haustiere (je Figur eins, beim Händler) und Fähigkeiten (Knopf links neben dem Angriff) */
@@ -730,6 +730,7 @@ SHIP.lower.col = SHIP.lower.col.filter(c => !((c.y0 === 288 && (c.x0 === 251 || 
 function setShip(k, lv) {                                                                          // Ausbaustufe von Deck / Reling / Kugellager setzen
   shLv[k] = Math.max(1, Math.min(3, lv | 0 || 1));
   if (k === 'ammo') { AMMO_MAX = AMMO_CAP[shLv.ammo]; for (const q of PROPS) if (q.k === 'a' && q.store > AMMO_MAX) q.store = AMMO_MAX; }
+  if (k === 'lower') { SHIP_MAX = SHIP_HP_LV[shLv.lower]; if (shipHP > SHIP_MAX) shipHP = SHIP_MAX; }
 }
 const CRATE_AT = [[262, 950], [432, 950]];                                                         // neue Kugelkisten (unendlich Vorrat): hinter dem hinteren Mast, links und rechts der Treppe
 for (const [n, x, y] of [['barrel', 240, 330], ['barrel', 226, 352], ['crate', 224, 394], ['barrel', 256, 412], ['barrel', 212, 430], ['crate', 446, 334], ['barrel', 468, 358], ['crate', 470, 434], ['barrel', 322, 198], ['barrel', 372, 198]]) {   // vorne im Unterdeck: mehr Fässer und Kisten
@@ -948,10 +949,14 @@ let fogCv = null;
 function drawFog(B, camX, camY, time, top) {                              // Nebelbänke ziehen übers Bild; in der Nebelnacht wird es dunkel bis auf einen Lichtkreis ums Schiff
   const f = B.fog + B.night * .5;
   if (f > .02) {
-    if (!fogCv) { fogCv = document.createElement('canvas'); fogCv.width = 256; fogCv.height = 128; const g = fogCv.getContext('2d'); for (let i = 0; i < 26; i++) { const x = (i * 53) % 256, y = (i * 29) % 128, r = 18 + (i * 7) % 26, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(220,228,236,.5)'); gr.addColorStop(1, 'rgba(220,228,236,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } }
-    const t = time / 1000, sc = Math.max(W, H) / 256 * 1.4; ctx.globalAlpha = Math.min(.8, f * (top ? .16 : .75));
-    for (let k = 0; k < 2; k++) { const ox = -((t * (14 + k * 9) + camX * .3) % (256 * sc)), oy = -((camY * .3 + k * 60) % (128 * sc)); for (let x = ox; x < W; x += 256 * sc) for (let y = oy - 128 * sc; y < H; y += 128 * sc) ctx.drawImage(fogCv, x, y, 256 * sc, 128 * sc); }
-    ctx.globalAlpha = 1;
+    if (!fogCv) {                                                    // nahtlos kachelnde, weiche Nebeltextur (Wolken werden über die Ränder gespiegelt)
+      fogCv = document.createElement('canvas'); fogCv.width = 512; fogCv.height = 256; const g = fogCv.getContext('2d'); let sd = 11; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 46; i++) { const x = rn() * 512, y = rn() * 256, r = 34 + rn() * 60, a = .16 + rn() * .22;
+        for (const ox of [-512, 0, 512]) for (const oy of [-256, 0, 256]) { const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); gr.addColorStop(0, `rgba(222,230,238,${a})`); gr.addColorStop(.6, `rgba(222,230,238,${a * .45})`); gr.addColorStop(1, 'rgba(222,230,238,0)'); g.fillStyle = gr; g.fillRect(x + ox - r, y + oy - r, r * 2, r * 2); } } }
+    const t = time / 1000, sc = Math.max(W, H) / 512 * 1.3, TW = 512 * sc, TH = 256 * sc, sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = true; ctx.globalAlpha = Math.min(.8, f * (top ? .16 : .8));
+    const md = (v, m) => ((v % m) + m) % m;
+    for (let k = 0; k < 2; k++) { const ox = -md(t * (14 + k * 9) + camX * .3 + k * 190, TW), oy = -md(camY * .3 + k * 97, TH); for (let x = ox; x < W; x += TW) for (let y = oy; y < H; y += TH) ctx.drawImage(fogCv, Math.floor(x), Math.floor(y), Math.ceil(TW) + 1, Math.ceil(TH) + 1); }
+    ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = sm;
   }
   if (B.night > .02 && top) {
     const [lx, ly] = [SHIP_CX - camX, SHIP_CY - camY], r = Math.max(W, H) * .42, g = ctx.createRadialGradient(lx, ly, r * .35, lx, ly, r * 1.25);
@@ -1027,7 +1032,7 @@ if (window.visualViewport) visualViewport.addEventListener('resize', kickResize)
 resize(); lastDimK = dimK();
 
 const hero = { x: 0, y: 0, dir: 'down', anim: 'idle', t: 0, frame: 0, attacking: false, queued: false, hit: false, char: 'pirat', ac: 0, hp: 20, maxhp: 20, lives: 3, dead: false, deadT: 0, hurtT: 0, regenT: 0, parry: false, parryT: 0 };
-const remotes = [];                                                // die anderen Spieler im Koop (bis zu 3)
+const remotes = [];                                                // die anderen Spieler im Koop (bis zu 4)
 const cam = { x: -W / 2, y: -H / 2 - 20 };
 Object.assign(hero, { on: 0, ex: 0, ey: 0, jump: null, jz: 0, slowT: 0, warn: 0 });
 const WALK_SPEED = 158.4, WALK_MS = 95, IDLE_MS = 520;   // 158,4 = 10 % schneller als vorher (144)
@@ -1047,7 +1052,7 @@ for (const h of HATCHES) LSOLIDS.push({ x0: (h.low[0] - 3) * AS, y0: (h.low[3] +
 let hatchIdx = 0;
 let helmNear = false, best = 0;
 let parryHeld = false;
-let shipHP = 100, gameOver = null, overT = 0; const SHIP_MAX = 100, RESPAWN_T = 10, PARRY_T = .5, BODY_R = 19;
+let shipHP = 100, shipRegen = 0, SHIP_MAX = 100, gameOver = null, overT = 0; const SHIP_HP_LV = [0, 100, 200, 300], RESPAWN_T = 10, PARRY_T = .5, BODY_R = 19;
 let carryPlank = false, lastLk = '';
 let coins = 0, bank = 0; const COIN_MAX = 10, CAP_HP = 14, JUMP_Z = 74, JUMP_SPAN = 190, JUMP_EDGE = 60;
 let buildSel = null;                                   // Bauplatz, der gerade 'angesehen' wird (1. Druck = Vorschau + Preis, 2. Druck = kaufen)
@@ -1349,7 +1354,7 @@ function perform(op, i, who, ex) {
       if (shLv[k] !== ex.lv) return { ok: false, msg: 'Das wurde gerade schon ausgebaut.' };
       if (shLv[k] >= 3) return { ok: false, msg: 'Schon voll ausgebaut.' };
       const c = SH_COST[k][shLv[k] + 1]; if (bank < c) return { ok: false, msg: 'Zu wenig Gold: Der Ausbau kostet ' + c + ' Gold.' };
-      bank -= c; setShip(k, shLv[k] + 1); return { ok: true, bank, lv: shLv[k] };
+      bank -= c; setShip(k, shLv[k] + 1); if (k === 'lower') shipHP = Math.min(SHIP_MAX, shipHP + 100); return { ok: true, bank, lv: shLv[k] };
     }
     case 'gold': bank += 100; return { ok: true, bank };
     case 'jump': {                                                       // Testhilfe: 500 m nach vorn (Gegner bleiben zurück)
@@ -1836,7 +1841,7 @@ function updateEballs(dt) {
     b.x = b.sx + (b.tx - b.sx) * u; b.y = b.sy + (b.ty - b.sy) * u; b.z = 50 * (1 - u) + 4 * (b.mor ? 520 : 70) * u * (1 - u);
     if (u >= 1) {
       eballs.splice(i, 1);
-      if (b.hit) { damageShip(b.dmg * RAIL_F[shLv.rail], 'Das Schiff wurde versenkt.'); pev('shit', b.tl[0], b.tl[1], b.dmg); if (Math.random() < Math.min(.95, LEAK_P[shLv.deck] * (b.lk || 1)) && addLeak(b.tl[0], b.tl[1], b.dmg)) pev('leak', b.tl[0], b.tl[1], -1);
+      if (b.hit) { const dm = b.dmg * RAIL_F[shLv.rail]; damageShip(dm, 'Das Schiff wurde versenkt.'); pev('shit', b.tl[0], b.tl[1], b.dmg); if (Math.random() < Math.min(.95, LEAK_P[shLv.deck] * (b.lk || 1)) && addLeak(b.tl[0], b.tl[1], b.dmg)) pev('leak', b.tl[0], b.tl[1], -1); else if (shipHP > 0) { shipRegen += dm; pev('deckok', b.tl[0], b.tl[1], 0); }
         if (b.mor) for (const t of pirTargets()) if (!(t.dk | 0) && Math.hypot(t.x - b.tl[0], t.y - b.tl[1]) < 110) { if (t.who === 'h') hurtHero(6); else sendTo(peerByWho(t.who), { t: 'dmg', a: 6 }); } }
       else pev('smiss', b.tx, b.ty, 0);
     }
@@ -1914,7 +1919,7 @@ function updateEnemies(dt) {
     }
     if (e.shots > 0 && e.capHp > 0 && e.dock <= 2 && !gameOver && shipHP > 0 && foeDistM(e) < FIRE_M * (e.ty === 'mor' ? 2.2 : 1) && !ghostOff(e)) {
       e.rangeT = (e.rangeT || 0) + dt;                                 // erst FIRE_DELAY s, nachdem das Schiff in Reichweite unserer Kanonen ist
-      if (e.rangeT >= FIRE_DELAY) { e.shT -= dt; if (e.shT <= 0) { enemyShoot(e); e.shots--; e.shT = SHOT_GAP * ((ETY[e.ty] || {}).gap || 1); } }
+      if (e.rangeT >= FIRE_DELAY) { e.shT -= dt; if (e.shT <= 0) { enemyShoot(e); e.shots--; e.shT = SHOT_GAP * ((ETY[e.ty] || {}).gap || 1); if (e.shots <= 0 && e.dp) { const [cx, cy] = ECAN(e); e.dp.push({ id: 900 + e.dp.length, k: 'e', x: cx + (e.side || 1) * 50, y: cy + 4, tx: null, ty: null, w: 1, dir: 'down', mv: 0, ph: 0, idle: 1 }); } } }
     }
     if (e.dock === 4) {                                                  // führerlos: Fahrt verebbt
       const sp = Math.hypot(e.vx, e.vy); if (sp > 0) { const ns = Math.max(0, sp - 6 * dt) / sp; e.vx *= ns; e.vy *= ns; }   // verliert ganz langsam Fahrt, bis es steht
@@ -1954,8 +1959,8 @@ function updateEnemies(dt) {
       if (e.dock === 2) { e.dockedT += dt;
         if (e.q > 0 && e.capHp > 0 && e.dockedT > (e.qFast ? .5 : 1.2) && e.dp && e.dp.length) {
           e.qT -= dt;
-          if (e.qT <= 0 && !e.dp.some(d => d.go)) {                     // nächster Pirat geht zur Reling (Elite-Kapitän zuletzt)
-            const fs = -(e.side || 1), pool = e.dp.filter(d => !isElite(d.k)).length ? e.dp.filter(d => !isElite(d.k)) : e.dp;
+          if (e.qT <= 0 && !e.dp.some(d => d.go) && e.dp.some(d => !d.idle)) {                     // nächster Pirat geht zur Reling (Elite-Kapitän zuletzt)
+            const fs = -(e.side || 1), cand = e.dp.filter(d => !d.idle), pool = cand.filter(d => !isElite(d.k)).length ? cand.filter(d => !isElite(d.k)) : cand;
             let b = pool[0]; for (const d of pool) if (d.x * fs > b.x * fs) b = d; b.go = 1; b.tx = null; e.qT = e.qFast ? .35 : .8;
           }
           const j = e.dp.findIndex(d => d.at);
@@ -2193,6 +2198,7 @@ function pirFx(k, x, y, id) {                                      // Optik – 
   } else if (k === 'spike') { snd('impact', SND.atLocal(x, y)); floaters.push({ x, y: y - 120, t: 0, txt: '-' + id + ' STACHELN', loc: true, col: '#ff6a5a', big: true }); shake = Math.max(shake, .5); }
   else if (k === 'pgold') { snd('coin', SND.atLocal(x, y)); floaters.push({ x, y: y - 70, t: 0, txt: '+1 GOLD', loc: true, col: '#ffd24a', big: true }); }
   else if (k === 'smiss') splash(x, y);
+  else if (k === 'deckok') floaters.push({ x, y: y - 70, t: 0, txt: 'KEIN LECK – REPARIERT SICH', loc: true, col: '#b6f7a0' });
   else if (k === 'bon') floaters.push({ x, y: y - 90, t: 0, txt: 'VOLLTREFFER ×1,5', loc: true, col: '#9ff59f', big: true });
   else if (k === 'mal') floaters.push({ x, y: y - 90, t: 0, txt: 'WENIG WIRKUNG', loc: true, col: '#c8b8a0' });
   else if (k === 'evade') { floaters.push({ x, y: y - 60, t: 0, txt: 'AUSGEWICHEN', loc: true, col: '#bfe0ff', big: true }); }
@@ -2578,6 +2584,10 @@ function restartGame() {                                            // Neustart 
 document.getElementById('overBtn').addEventListener('click', restartGame);
 document.getElementById('overMenu').addEventListener('click', () => { overHide = true; overEl.classList.remove('on'); openMenu(true); });
 document.getElementById('overLeave').addEventListener('click', () => { overHide = true; overEl.classList.remove('on'); openMenu(false); });
+function shipRegenTick(dt) {                                       // Treffer ohne Loch: Planken federn zurück, das Leben kommt langsam wieder (Host / Solo)
+  if (net.role === 'guest' || gameOver || shipHP <= 0 || shipRegen <= 0) return;
+  const a = Math.min(shipRegen, dt * 5); shipRegen -= a; shipHP = Math.min(SHIP_MAX, shipHP + a); if (shipHP >= SHIP_MAX) shipRegen = 0;
+}
 function damageShip(a, why) {                                      // nur Host / Solo
   if (net.role === 'guest' || gameOver) return;
   if (shipHP <= 0) return;
@@ -2596,15 +2606,16 @@ const hpBox = document.getElementById('hpBar'), hurtFx = document.getElementById
 let hpShown = -1, hpHurt = false, livesShown = -1, hudKey = '';
 function updateHeroVitals(dt) {
   if (hero.slowT > 0) hero.slowT = Math.max(0, hero.slowT - dt);
+  shipRegenTick(dt);
   { const k = coins + '|' + bank + '|' + (hero.slowT > 0 ? Math.ceil(hero.slowT) : 0) + '|' + Math.ceil(shipHP); if (k !== hudKey) { hudKey = k; drawGoldHud(); drawShipHud(); } }
   if (hero.dead) {
     hero.deadT += dt;
     const hz = n => n + (n === 1 ? ' Herz' : ' Herzen');
-    if (hero.lives <= 0) deadEl.textContent = remotes.length ? 'Keine Herzen mehr – du bist raus.' : 'Keine Herzen mehr.';
-    else if (hero.deadT > RESPAWN_T) { respawnHero(true); toast('Wieder da!  Noch ' + hz(hero.lives) + ' · 30 s lang halb so schnell.', 3400); }
-    else deadEl.textContent = 'Besiegt – noch ' + hz(hero.lives) + ' · zurück in ' + Math.ceil(RESPAWN_T - hero.deadT) + ' s';
-  }
-  deadEl.style.display = hero.dead && !gameOver ? 'block' : 'none';
+    if (hero.lives <= 0) { if (!hero.outMsg && remotes.length) { hero.outMsg = 1; toast('Keine Herzen mehr – du bist raus.', 3000); } }
+    else if (hero.deadT > RESPAWN_T) { respawnHero(true); toast('Wieder da!  Noch ' + hz(hero.lives) + ' · 30 s lang 25 % langsamer.', 3400); }
+  } else hero.outMsg = 0;
+  deadEl.style.display = 'none';
+  { const bl = hero.dead && hero.lives >= 0 && hero.lives < LIVES_MAX && !gameOver ? (Math.floor(hero.deadT * 3.2) % 2 ? 1 : 2) : 0; if (bl !== hero.blinkK) { hero.blinkK = bl; drawHp(); } }   // das gerade verlorene Herz blinkt, bis man zurück ist
   if (net.role !== 'guest' && !gameOver && hero.dead && hero.lives <= 0 && remotes.every(r => r.dead && r.lives <= 0)) endGame(remotes.length ? 'Niemand hat mehr Herzen übrig.' : 'Du hast keine Herzen mehr.');
   if (!hero.dead) { hero.regenT += dt; if (hero.regenT > 6 && hero.hp < hero.maxhp) hero.hp = Math.min(hero.maxhp, hero.hp + dt * .45); }
   if (hero.hurtT > 0) { hero.hurtT -= dt; if (hero.hurtT <= 0) { hurtFx.classList.remove('on'); hpBox.classList.remove('hurt'); } else { hurtFx.classList.add('on'); hpBox.classList.add('hurt'); } }
@@ -2923,7 +2934,7 @@ function update(dt) {
     if (sprinting && hero.frame !== hero.lastFrame && (hero.frame === 0 || hero.frame === 3)) spawnDust(hero.x, hero.y, mx, my);
     if (hero.frame !== hero.lastFrame && (hero.frame === 0 || hero.frame === 3)) snd('step', undefined, sprinting);
     hero.lastFrame = hero.frame;
-    const len = Math.hypot(mx, my), sp = WALK_SPEED * (analog ? Math.max(joyV(joyU), (shiftHeld || sprintToggle) ? SPRINT_MULT * (.4 + .6 * jm) : 0) : sprinting ? SPRINT_MULT : 1) * (carrying || carryPlank ? CARRY_SLOW : 1) * (hero.slowT > 0 ? .5 : 1) * (buffs.speed > 0 ? 1.15 : 1);
+    const len = Math.hypot(mx, my), sp = WALK_SPEED * (analog ? Math.max(joyV(joyU), (shiftHeld || sprintToggle) ? SPRINT_MULT * (.4 + .6 * jm) : 0) : sprinting ? SPRINT_MULT : 1) * (carrying || carryPlank ? CARRY_SLOW : 1) * (hero.slowT > 0 ? .75 : 1) * (buffs.speed > 0 ? 1.15 : 1);
     moveHero(mx / len * sp * dt, my / len * sp * dt);
   } else {
     if (hero.anim !== 'idle') { hero.anim = 'idle'; hero.t = 0; }
@@ -3333,6 +3344,16 @@ function propsDeckImg(lv) {                            // Masten und Steuerrad i
   let im; try { im = g.getImageData(0, 0, c.width, c.height); } catch (e) { return PROPSD[lv] = propsImg; }
   woodTint(im.data, lv); g.putImageData(im, 0, 0); return PROPSD[lv] = c;
 }
+const LOWC = [];
+function lowerCanvas(lv) {                            // Unterdeck-Stufe: gleicher Farbverlauf wie oben, an das dunklere Unterdeck angepasst
+  if (lv <= 1 || !lowerImg.width) return lowerImg; if (LOWC[lv]) return LOWC[lv];
+  const c = document.createElement('canvas'); c.width = lowerImg.width; c.height = lowerImg.height; const g = c.getContext('2d'); g.drawImage(lowerImg, 0, 0);
+  let im; try { im = g.getImageData(0, 0, c.width, c.height); } catch (e) { return LOWC[lv] = lowerImg; }
+  const d = im.data;
+  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3] || !isWood(d[i], d[i + 1], d[i + 2])) continue; const L0 = .3 * d[i] + .55 * d[i + 1] + .15 * d[i + 2], t = tintPx(d[i] * 1.3, d[i + 1] * 1.3, d[i + 2] * 1.3, lv), L1 = .3 * t[0] + .55 * t[1] + .15 * t[2] || 1, k = Math.min(1.25, Math.max(.5, L0 / L1 * (lv === 3 ? .78 : .86)));
+    d[i] = t[0] * k; d[i + 1] = t[1] * k; d[i + 2] = t[2] * k; }
+  g.putImageData(im, 0, 0); return LOWC[lv] = c;
+}
 function deckCanvas(lv) {                             // Deck-Stufe: Holz umgefärbt (2 = geteert, 3 = fahles Schwarzholz mit starkem Kontrast)
   if (lv <= 1 || !shipImg.width) return shipImg;
   if (DECKC[lv]) return DECKC[lv];
@@ -3369,6 +3390,7 @@ function drawEnemy(e, camX, camY, Q) {
   const items = EPROPS.filter((p, i) => !hid.includes(p.n) && !(hid.includes(1) && p.n === 'mast_e' && p.y > 0)).map(p => { const [rx, ry] = rot(p.x * sc, p.y * sc, ang); return { p, rx, ry }; });
   for (const [n, x, y] of eExtras(e)) { const [rx, ry] = rot(x * sc, y * sc, ang); items.push({ p: { n: 'xx', k: n }, rx, ry }); }
   if (e.shots !== undefined && e.capHp > 0 && !sk) { const [cx, cy] = ECAN(e), [rx, ry] = rot(cx * sc, cy * sc, ang); items.push({ p: { n: 'ecan' }, rx, ry }); }
+  if ((e.gun || e.shots > 0) && e.capHp > 0 && !sk) { const [cx, cy] = ECAN(e), gx = cx + (e.side || 1) * 50, [rx, ry] = rot(gx * sc, (cy + 4) * sc, ang); items.push({ p: { n: 'gunner' }, rx, ry }); }   // Kanonier steht an der Kanone, solange sie feuert
   for (const d of (e.dp || [])) { const [rx, ry] = rot(d.x * sc, d.y * sc, ang); items.push({ p: { n: 'crew', d }, rx, ry }); }
   items.sort((a, b) => a.ry - b.ry);
   for (const { p, rx, ry } of items) {                                // Mast, Fässer, Pirat stehen aufrecht auf dem gedrehten Deck
@@ -3378,6 +3400,8 @@ function drawEnemy(e, camX, camY, Q) {
       ctx.drawImage(EXA, a[0], a[1], a[2], a[3], Math.round((sx + rx) / Q) * Q - Math.round(a[4] * kk), Math.round((sy + ry) / Q) * Q - Math.round(a[5] * kk), Math.round(a[2] * kk), Math.round(a[3] * kk)); continue;
     }
     if (p.n === 'mast_e' && (TT.sail || e.boss)) { const a = EN.atlas.mast_e, m = mastFor(e.boss === 2 ? 'purpur' : e.boss === 1 ? 'nacht' : TT.sail, TT.torn || e.boss === 2); ctx.globalAlpha = al; ctx.drawImage(m, Math.round((sx + rx) / Q) * Q - a.ax * AS * KK, Math.round((sy + ry) / Q) * Q - a.ay * AS * KK, a.w * AS * KK, a.h * AS * KK); continue; }
+    if (p.n === 'gunner') { const fire = e.shT != null && e.shT > SHOT_GAP * ((ETY[e.ty] || {}).gap || 1) - .35;
+      drawPirate({ kind: 'e', st: fire ? 'strike' : 'wait', stT: .2, t: e.t + 1.3, dir: (e.side || 1) > 0 ? 'left' : 'right', z: 0, hp: 1, max: 1, flash: 0, lvl: 0 }, sx + rx + camX, sy + ry + camY, camX, camY, al); continue; }
     if (p.n === 'crew') { const d = p.d; drawPirate({ kind: d.k, st: d.mv ? 'chase' : 'wait', mv: d.mv, t: e.t + d.ph, dir: d.dir || 'down', z: 0, hp: 1, max: 1, flash: 0, lvl: 0 }, sx + rx + camX, sy + ry + camY, camX, camY, al); continue; }
     if (p.n === 'pirate0') {                                           // Kapitän am Steuer (fällt um, wenn besiegt)
       if (e.capHp <= 0) { if (e.capT < 1.3) drawPirate({ kind: 'c', st: 'dead', stT: e.capT, dir: 'up', t: 0, z: 0, hp: 0, max: 1, flash: 0 }, sx + rx + camX, sy + ry + camY, camX, camY, al); continue; }
@@ -3592,7 +3616,7 @@ function render(time) {
   drawLayer(shipLayer(), camX, camY);
   if (roomT > .01) { const pt = ROOM.patch; ctx.globalAlpha = roomT; ctx.drawImage(propsImg, pt.x, pt.y, pt.w, pt.h, pt.ox * AS - camX, pt.oy * AS - camY, pt.w * AS, pt.h * AS); ctx.globalAlpha = 1; }   // Kapitänsraum über dem Heck
   if (deckT > .01) {                                                 // Unterdeck einblenden, Oberdeck als blasser Geist darüber
-    ctx.globalAlpha = deckT; drawLayer(lowerImg, camX, camY);
+    ctx.globalAlpha = deckT; drawLayer(lowerCanvas(shLv.lower), camX, camY);
     ctx.globalAlpha = GHOST * deckT; drawLayer(shipLayer(), camX, camY); ctx.globalAlpha = 1;
   }
   const hx = Math.round(hero.x / Q) * Q, hy = Math.round(hero.y / Q) * Q;
@@ -3683,7 +3707,7 @@ function mqttClient(url, onMsg, onUp) {                         // winziger MQTT
   return c;
 }
 net.me = Math.random().toString(36).slice(2, 10); net.clients = []; net.relay = null; net.peerId = ''; net.code = ''; net.peers = new Map(); net.slot = 0; net.lobby = []; net.bseq = 0; net.seen = new Set();
-const MAXP = 4, NET_V = 8;                                       // NET_V: Netzwerk-Version – Host und Mitspieler müssen gleich sein                                                  // bis zu 4 Spieler: Host + 3 Mitspieler (Stern: alle reden nur mit dem Host)
+const MAXP = 5, NET_V = 9;                                       // NET_V: Netzwerk-Version – Host und Mitspieler müssen gleich sein                                                  // bis zu 4 Spieler: Host + 3 Mitspieler (Stern: alle reden nur mit dem Host)
 const isHostish = () => net.pending === 'host' || net.role === 'host';
 const myTopic = () => TOPIC + net.code + (isHostish() ? '/h' : '/g/' + net.me);
 const bTopic = () => TOPIC + net.code + '/b';                     // Rundruf des Hosts an alle Mitspieler (ein Paket pro Vermittler statt eins pro Spieler)
@@ -3830,7 +3854,7 @@ function connected(l) {                                          // Gast ist dri
 const peerErr = err => {
   const t = err && err.type;
   if (t === 'notfound') return 'Kein Spiel mit diesem Code gefunden. Ist der Host noch im Menü und der Code richtig?';
-  if (t === 'full') return 'Dieses Spiel ist schon voll (4 Spieler).';
+  if (t === 'full') return 'Dieses Spiel ist schon voll (5 Spieler).';
   if (t === 'old') return 'Ihr habt unterschiedliche Spielversionen. Bitte beide die Seite komplett neu laden (Version ' + NET_V + ') und es nochmal versuchen.';
   if (t === 'run') return 'Dieses Spiel läuft gerade – tritt bei, sobald der Host wieder im Menü ist.';
   if (t === 'network') return 'Keine Verbindung zu den Vermittlungs-Servern – ist Internet da?';
@@ -3894,8 +3918,8 @@ function onNetUp() {
   if (inMenu) renderMenuUI();
 }
 /* ---- Nachrichten ---- */
-const PCOL = ['#ffd24a', '#7fd4ff', '#ff9a7a', '#b6f7a0'];        // Farbe je Spieler (Namensschild)
-const spawnOff = s => [-120, -40, 40, 120][s] || 0;
+const PCOL = ['#ffd24a', '#7fd4ff', '#ff9a7a', '#b6f7a0', '#e0a8ff'];        // Farbe je Spieler (Namensschild)
+const spawnOff = s => [-120, -40, 40, 120, 0][s] || 0;
 function mkRemote(s, ch) {
   const x = SHIP.spawn[0] * AS + spawnOff(s), y = SHIP.spawn[1] * AS;
   return { sid: s, who: s ? 'g' + s : 'h', present: true, char: ch || 'truchses', x, y, tx: x, ty: y, dir: 'down', anim: 'idle', na: 'idle', t: 0, frame: 0, attacking: false, hit: false, ac: 0, deck: 0, pdeck: 0, carrying: false, plank: false, steer: false, inp: 0, man: -1, dead: false, on: 0, pon: 0, jz: 0, co: 0 };
@@ -3929,7 +3953,7 @@ const r1 = v => Math.round(v * 10) / 10;
 function snapshot() {
   const ps = [[0, myState()]]; for (const p of net.peers.values()) if (p.st) ps.push([p.slot, p.st]);
   return { t: 's', sh: [r1(ship.x), r1(ship.y), Math.round(ship.h * 1e4) / 1e4, r1(ship.v), Math.round(ship.w * 1e4) / 1e4, Math.round(ship.wa * 1e4) / 1e4, ship.fast ? 1 : 0], ps, sunk, sk: r1(shipHP), bk: bank, go: gameOver ? 1 : 0, gr: gameOver ? gameOver.reason : '',
-    en: enemies.map(e => [e.id, r1(e.x), r1(e.y), r1(e.vx), r1(e.vy), Math.round(e.he * 1e3) / 1e3, e.hp, e.max, Math.round(e.sink * 1e3) / 1e3, e.side, e.crew ? 1 : 0, e.dock | 0, e.coins | 0, e.chOpen ? 1 : 0, e.capHp, e.k || 1, e.n | 0, e.warn ? 1 : 0, (e.dp || []).map(d => [d.id, Math.round(d.x), Math.round(d.y), P_DIRS.indexOf(d.dir), PK.indexOf(d.k), d.mv ? 1 : 0]), e.boss | 0, e.ty || 'std']),
+    en: enemies.map(e => [e.id, r1(e.x), r1(e.y), r1(e.vx), r1(e.vy), Math.round(e.he * 1e3) / 1e3, e.hp, e.max, Math.round(e.sink * 1e3) / 1e3, e.side, e.crew ? 1 : 0, e.dock | 0, e.coins | 0, e.chOpen ? 1 : 0, e.capHp, e.k || 1, e.n | 0, e.warn ? 1 : 0, (e.dp || []).map(d => [d.id, Math.round(d.x), Math.round(d.y), P_DIRS.indexOf(d.dir), PK.indexOf(d.k), d.mv ? 1 : 0]), e.boss | 0, e.ty || 'std', e.shots > 0 ? 1 : 0]),
     lk: leaks.map(l => [l.id, Math.round(l.x), Math.round(l.y), l.fire ? 1 : 0]), eb: eballs.map(b => [b.id, Math.round(b.x), Math.round(b.y), Math.round(b.z)]),
     pi: pirates.map(p => [p.id, r1(p.x), r1(p.y), P_DIRS.indexOf(p.dir), P_STS.indexOf(p.st), Math.round(p.stT * 100) / 100, p.hp, Math.round(p.z), p.eid, p.mv ? 1 : 0, p.lvl | 0, p.max, Math.max(0, PK.indexOf(p.kind)), p.deck | 0, p.loot | 0, Math.round((p.vis == null ? 1 : p.vis) * 10)]),
     pr: SYNC.map(i => { const p = PROPS[i]; return [p.ammo, p.store, p.open ? 1 : 0, r1(p.cool || 0), p.broken ? 1 : 0, p.hid ? 1 : 0, p.lv || 0, p.pk ? p.pk.map(k => PK_CH[k]).join('') : '', p.x || '', p.ct || '']; }), bp: bpLv, bt: CT.slice(1).map(k => bpT[k]), bx: bpX, shl: SH_K.map(k => shLv[k]), pt: pets.map(p => [p.id, p.k, r1(p.x), r1(p.y), Math.round(p.z || 0), p.deck | 0, p.dir, p.st, p.who, p.air ? 1 : 0, p.eid | 0]), bf: BUFF_K.map(k => Math.round(buffs[k] * 10) / 10), hs: healSeq, cp: cpM, wp: waveInfo(), md: modNow };
@@ -3942,9 +3966,9 @@ function applySnap(m) {
   const seen = new Set();
   for (const a of m.en) {
     seen.add(a[0]); let e = enemies.find(q => q.id === a[0]);
-    if (!e) { enemies.push({ id: a[0], x: a[1], y: a[2], vx: a[3], vy: a[4], he: a[5], hp: a[6], max: a[7], sink: a[8], flash: 0, t: 0, side: a[9], crew: !!a[10], dock: a[11] | 0, coins: a[12] | 0, chOpen: !!a[13], capHp: a[14], capT: 0, k: a[15] || 1, n: a[16] | 0, shots: 0, warn: !!a[17], boss: a[19] | 0, ty: a[20] || 'std', dp: crewIn(null, a[18]) }); continue; }
+    if (!e) { enemies.push({ id: a[0], x: a[1], y: a[2], vx: a[3], vy: a[4], he: a[5], hp: a[6], max: a[7], sink: a[8], flash: 0, t: 0, side: a[9], crew: !!a[10], dock: a[11] | 0, coins: a[12] | 0, chOpen: !!a[13], capHp: a[14], capT: 0, k: a[15] || 1, n: a[16] | 0, shots: 0, warn: !!a[17], boss: a[19] | 0, ty: a[20] || 'std', gun: a[21] | 0, dp: crewIn(null, a[18]) }); continue; }
     e.x += (a[1] - e.x) * .5; e.y += (a[2] - e.y) * .5; e.vx = a[3]; e.vy = a[4];
-    let dh = a[5] - e.he; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); e.he += dh * .5; e.hp = a[6]; e.sink = Math.max(e.sink, a[8]); e.crew = !!a[10]; e.dock = a[11] | 0; e.coins = a[12] | 0; e.chOpen = !!a[13]; if (a[14] <= 0 && e.capHp > 0) e.capT = 0; e.capHp = a[14]; e.warn = !!a[17]; e.boss = a[19] | 0; e.dp = crewIn(e.dp, a[18]);
+    let dh = a[5] - e.he; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); e.he += dh * .5; e.hp = a[6]; e.sink = Math.max(e.sink, a[8]); e.crew = !!a[10]; e.dock = a[11] | 0; e.coins = a[12] | 0; e.chOpen = !!a[13]; if (a[14] <= 0 && e.capHp > 0) e.capT = 0; e.capHp = a[14]; e.warn = !!a[17]; e.boss = a[19] | 0; e.gun = a[21] | 0; e.dp = crewIn(e.dp, a[18]);
   }
   for (let i = enemies.length - 1; i >= 0; i--) if (!seen.has(enemies[i].id)) enemies.splice(i, 1);
   const pseen = new Set();
@@ -4018,7 +4042,7 @@ function mpMode(m) {
   $('mpChoose').style.display = m ? 'none' : 'flex'; $('mpBack').style.display = m ? '' : 'none';
   $('mpHost').classList.toggle('on', m === 'host'); $('mpJoin').classList.toggle('on', m === 'join');
 }
-function mpHostInfo() { if (net.pending === 'host' && !net.ready) mpStatus('Gib diesen Code bis zu 3 Mitspielern – sobald jemand ihn eingibt, geht es los. Weitere können auch später im Menü noch beitreten. (Vermittler: ' + brokerCount() + '/' + BROKERS().length + ')'); }
+function mpHostInfo() { if (net.pending === 'host' && !net.ready) mpStatus('Gib diesen Code bis zu 4 Mitspielern – sobald jemand ihn eingibt, geht es los. Weitere können auch später im Menü noch beitreten. (Vermittler: ' + brokerCount() + '/' + BROKERS().length + ')'); }
 document.getElementById('mpVer').textContent = '(Koop-Version ' + NET_V + ')';
 const fmtCode = c => c.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
 $('coopBtn').addEventListener('click', e => {
@@ -4358,9 +4382,8 @@ function sailURL(Wp, Hp, seed) {                                      // zerfetz
   const inside = (x, y) => y >= top(x) && x < edge[y] && y < bot(x) && !holes.some(h => Math.hypot(x - h[0], (y - h[1]) * 1.2) < h[2]);
   for (let y = YT; y < H; y++) for (let x = 0; x < W; x++) {
     if (!inside(x, y)) continue;
-    const fold = Math.sin(x * .09 + Math.sin(y * .05) * .8), seam = (y - YT) % 14 === 0, st = (y - YT) % 14 === 2 && x % 3 === 0;
+    const fold = Math.sin(x * .09 + Math.sin(y * .05) * .8);
     let col = fold > .55 ? '#f6ecd2' : fold > -.2 ? '#ece0c0' : fold > -.7 ? '#e0d0aa' : '#d2bf96';
-    if (seam) col = '#c8b48a'; if (st) col = '#b39c72';
     if (((x * 7 + y * 13) % 23) === 0) col = '#d8c8a0';
     if (!inside(x + 1, y) || !inside(x - 1, y) || !inside(x, y + 1) || !inside(x, y - 1)) col = x > W * .4 ? '#8a7350' : '#b09a70';      // ausgefranste Kante dunkler
     px(x, y, col);
@@ -4447,7 +4470,7 @@ function startGame(fromNet) {
     wake.length = 0;
     Object.assign(ship, { x: 0, y: 0, h: 0, v: 0, w: 0, rud: 0, snap: null, wa: 0, fast: false }); steerWA = 0; goldAcc = 0; leverPend = false; refreshHelmUI();
     runReg = 0; bossDone = 0; bossId = 0; calmMsg = 0; cpM = 0; trialsDone = []; trialBonus = 0; modNow = '';
-    if (cpResume && checkpoint && net.role !== 'guest') cpLoad(); else checkpoint = null; cpResume = false; nextTy = shipTypeAt(nextEnemyM); wpKey = '';
+    if (cpResume && checkpoint && net.role !== 'guest') cpLoad(); else checkpoint = null; cpResume = false; shipHP = SHIP_MAX; shipRegen = 0; nextTy = shipTypeAt(nextEnemyM); wpKey = '';
     const off = net.ready ? spawnOff(net.slot) : 0, sx = SHIP.spawn[0] * AS, sy = SHIP.spawn[1] * AS;
     inRoom = false; roomT = 0; Object.assign(hero, { x: sx + off, y: sy, dir: 'down', anim: 'idle', t: 0, frame: 0, attacking: false, queued: false, hit: false });
     remotes.length = 0;
@@ -5303,7 +5326,7 @@ const hpCv = document.getElementById('hpCv'), goldCv = document.getElementById('
 function drawHp() {
   hpFrac = hero.hp; const shd = Math.ceil(hero.shield || 0), f = clampN(hero.hp / hero.maxhp, 0, 1), txt = Math.ceil(hero.hp - 1e-6) + '/' + hero.maxhp, hurt = hero.hurtT > 0, BW = 64, TW = ptw(txt), HX = LIVES_MAX * 11 - 2, W0 = HX + 4 + BW + 4 + TW + 1, OY = shd > 0 ? 4 : 0, H0 = 9 + OY, sc = hudScale();
   pxPaintWH(hpCv, W0, H0, (put0) => { const put = (x, y, c) => put0(x, y + OY, c);
-    for (let i = 0; i < LIVES_MAX; i++) { const ox = i * 11, full = i < hero.lives;            // drei Herzen: volle = übrige Leben, leere = verloren
+    for (let i = 0; i < LIVES_MAX; i++) { const ox = i * 11, full = i < hero.lives || (i === hero.lives && hero.blinkK === 2);            // drei Herzen: volle = übrige Leben, leere = verloren (das eben verlorene blinkt)
       for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) if (HEART[y][x] === 'X') put(ox + x, y, pxc(full ? ((x + y < 5 && x > 0) ? (y < 2 && x < 4 ? '#ffb0a8' : '#ff6a5a') : x + y > 10 ? '#8e1d1d' : '#d9322b') : ((x + y < 5 && x > 0) ? '#5a2a2e' : '#3a1a1e')));
       for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) if (HEART[y][x] !== 'X') { let n = false; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + a, Y = y + b; if (X >= 0 && Y >= 0 && X < 9 && Y < 8 && HEART[Y][X] === 'X') n = true; } if (n) put(ox + x, y, pxc('#150c06')); } }
     const bx = HX + 4;
@@ -5348,8 +5371,8 @@ function drawGoldHud() {
   });
   goldCv.style.width = W0 * sc + 'px'; goldCv.style.height = H0 * sc + 'px';
   const on = hero.slowT > 0; dbCv.style.display = on ? 'block' : 'none';
-  if (on) {                                                          // Debuff: Tempo −50 % + Sekunden
-    const t = '-50% ' + Math.ceil(hero.slowT) + 'S', DW = 3 + 9 + 4 + ptw(t) + 3;
+  if (on) {                                                          // Debuff: Tempo −25 % + Sekunden
+    const t = '-25% ' + Math.ceil(hero.slowT) + 'S', DW = 3 + 9 + 4 + ptw(t) + 3;
     pxPaintWH(dbCv, DW, 15, (put, w, h) => {
       const AR = ['...XXX...', '...XXX...', '...XXX...', 'XXXXXXXXX', '.XXXXXXX.', '..XXXXX..', '...XXX...', '....X....'];   // Pfeil nach unten = langsamer
       for (let y = 0; y < 8; y++) for (let xx = 0; xx < 9; xx++) if (AR[y][xx] === 'X') put(3 + xx, 3 + y, pxc(y < 3 || xx < 4 ? '#ff8a7a' : '#d9322b'));
@@ -5502,29 +5525,44 @@ function bpRender() {
     for (let y = 0; y < 15; y++) for (let x = 0; x < w; x++) { const e = x === 0 || y === 0 || x === w - 1 || y === 14, e2 = x === 1 || y === 1 || x === w - 2 || y === 13; if (e && (x === 0 || x === w - 1) && (y === 0 || y === 14)) continue; px(x0 + x, y0 + y, e ? '#150c06' : e2 ? (x + y < w / 2 ? '#e8bd55' : '#b9822e') : '#2a1a0e'); }
     coin(x0 + 3, y0 + 2); ptx(t, x0 + 17, y0 + 4, '#ffd24a', '#2a1808', '#fff3b0'); T('Schatz', x0 + w + 4, 4, { fs: 8, c: '#f3ecd2', sh: OL('#1a0e07') }); }
   plank(W - 30, 1, 18, 16, 5); T('✕', W - 30, 2.4, { fs: 11, c: '#fff6d8', w: 18, al: 'center', sh: OL('#1a0e07') }); hit(W - 34, 0, 26, 22, upgClose);
-  const lvl = bpLv, cat = upg.cat || 0, L = BP_CATS();
+  const lvl = bpLv, cat = upg.cat || 0, L = BP_CATS(), VIS = 5, maxS = Math.max(0, L.length - VIS);
+  if (upg.bps == null) upg.bps = 0;
+  if (upg._lc !== cat) { upg._lc = cat; if (cat < upg.bps) upg.bps = cat; if (cat >= upg.bps + VIS) upg.bps = cat - VIS + 1; }
+  upg.bps = clampN(upg.bps, 0, maxS); const off = upg.bps;
+  const scrollBy = d => { if (!upg) return; const n = clampN((upg.bps || 0) + d, 0, maxS); if (n !== upg.bps) { upg.bps = n; snd('click'); upgKey = ''; } };
+  const listHit = (x, y, w, h, fn) => { const e = document.createElement('div'); e.style.cssText = `position:absolute;left:${x * s}px;top:${y * s}px;width:${w * s}px;height:${h * s}px;cursor:pointer;z-index:3;touch-action:none;`;
+    let sy = null; e.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); sy = ev.clientY; try { e.setPointerCapture(ev.pointerId); } catch (_) {} });
+    e.addEventListener('pointerup', ev => { if (sy == null) return; const dy = ev.clientY - sy; sy = null; if (Math.abs(dy) > 10 * s) scrollBy(-Math.sign(dy) * Math.max(1, Math.round(Math.abs(dy) / (33 * s)))); else fn(); });
+    P.appendChild(e); };
   L.forEach(([ic, name, lv], i) => {
-    const x0 = 16, y0 = 25 + i * 21, w = 108, h = 19, sel = i === cat, lock = lv < 0;
+    if (i < off || i >= off + VIS) return;
+    const x0 = 16, y0 = 27 + (i - off) * 33, w = 106, h = 29, sel = i === cat, lock = lv < 0;
     if (sel) for (let y = -2; y < h + 2; y++) for (let x = -2; x < w + 2; x++) { if (x < 0 || y < 0 || x >= w || y >= h) px(x0 + x, y0 + y, (x === -2 || y === -2 || x === w + 1 || y === h + 1) ? '#5a3a12' : '#e8bd55'); }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const e = x === 0 || y === 0 || x === w - 1 || y === h - 1, n = vn((x0 + x) * .1, (y0 + y) * .1, 20 + i);
       px(x0 + x, y0 + y, e ? (lock ? INK3 : INK) : sel ? (n > .5 ? '#fbf0cf' : '#f5e6bf') : lock ? (dith(x, y, .3) ? PG[2] : PG[1]) : (n > .5 ? PG[0] : PG[1])); }
-    if (CT.includes(ic)) { const im = upgSprite('cvT' + ic + Math.max(1, lv)); g.drawImage(im, 0, 0, im.width, im.height, x0 + 3, y0 + 3, 22, 15); }
+    if (CT.includes(ic)) { const im = upgSprite('cvT' + ic + Math.max(1, lv)); g.drawImage(im, 0, 0, im.width, im.height, x0 + 2, y0 + 6, 24, 17); }
     else { const A = IC[ic]; icon(A, x0 + 5 + Math.floor((20 - A[0].length) / 2), y0 + Math.floor((h - A.length) / 2), lock ? INK3 : INK, lock ? PG[3] : INK3); }
-    T(name, x0 + 28, y0 + 1.5, { fs: 8, c: lock ? '#8a6c46' : INK });
-    if (lock) { T('Bauplan folgt', x0 + 28, y0 + 11, { fs: 5.6, c: '#8a6c46' }); icon(IC.lock, x0 + w - 10, y0 + 6, INK3, PG[3]); hit(x0, y0, w, h, () => toast('Dieser Bauplan kommt noch.', 1600)); }
-    else { for (let k = 0; k < 3; k++) { const dx = x0 + 29 + k * 9, dy = y0 + 12, D = ['..X..', '.XXX.', 'XXXXX', '.XXX.', '..X..'];
+    T(name, x0 + 28, y0 + 4, { fs: name.length > 10 ? 8.6 : 9.5, c: lock ? '#8a6c46' : INK });
+    if (lock) { T('Bauplan folgt', x0 + 28, y0 + 17, { fs: 6.5, c: '#8a6c46' }); icon(IC.lock, x0 + w - 10, y0 + 11, INK3, PG[3]); listHit(x0, y0, w, h, () => toast('Dieser Bauplan kommt noch.', 1600)); }
+    else { for (let k = 0; k < 3; k++) { const dx = x0 + 29 + k * 9, dy = y0 + 17, D = ['..X..', '.XXX.', 'XXXXX', '.XXX.', '..X..'];
         D.forEach((r, yy) => [...r].forEach((ch, xx) => { if (ch !== 'X') return; const edge = yy === 0 || yy === 4 || xx === 0 || xx === 4 || ((yy === 1 || yy === 3) && (xx === 1 || xx === 3));
           px(dx + xx, dy + yy, k < lv ? (edge ? '#7a4d12' : (yy < 2 ? '#fff0b0' : '#e8bd55')) : (edge ? INK2 : '#f5e6bf')); })); }
-      ptx(lv + '/3', x0 + 60, y0 + 11, INK2); if (!sel) hit(x0, y0, w, h, () => { if (upg) { upg.cat = i; upg.pg = 0; snd('click'); upgKey = ''; } }); }
+      ptx(lv + '/3', x0 + 60, y0 + 16, INK2); listHit(x0, y0, w, h, () => { if (upg && !sel) { upg.cat = i; upg.pg = 0; snd('click'); upgKey = ''; } }); }
   });
+  { const bx = 125, t0 = 33, t1 = 182, th = Math.round((t1 - t0) * VIS / L.length), ty = t0 + Math.round((t1 - t0 - th) * (maxS ? off / maxS : 0));   // Scrollleiste mit Pfeilen
+    for (let y = t0; y < t1; y++) if (y % 2) px(bx + 2, y, INK3);
+    for (let y = ty; y < ty + th; y++) for (let x = 0; x < 5; x++) px(bx + x, y, x === 0 || x === 4 || y === ty || y === ty + th - 1 ? INK : '#c9a35a');
+    const arr = (y, up, on) => { for (let k = 0; k < 3; k++) for (let x = -k; x <= k; x++) px(bx + 2 + x, up ? y + k : y + 2 - k, on ? INK : INK3); };
+    arr(26, true, off > 0); arr(185, false, off < maxS);
+    hit(bx - 3, 22, 11, 12, () => scrollBy(-1)); hit(bx - 3, 181, 11, 12, () => scrollBy(1)); }
+  if (!P._wh) { P._wh = 1; P.addEventListener('wheel', ev => { if (upg && upg.mode === 'bp') { ev.preventDefault(); const n = clampN((upg.bps || 0) + Math.sign(ev.deltaY), 0, Math.max(0, BP_CATS().length - 5)); if (n !== upg.bps) { upg.bps = n; upgKey = ''; } } }, { passive: false }); }
   for (let y = 28; y < 190; y++) { const xo = Math.round(vn(y * .07, 2, 9) * 1.4); if (hs(y, 1, 3) > .12) px(132 + xo, y, INK2); }
   const R = 141;
   P.addEventListener('pointerdown', e => { if (upg) { upg.swX = e.clientX; upg.swY = e.clientY; } });
   P.addEventListener('pointerup', e => { if (!upg || upg.swX == null) return; const dx = e.clientX - upg.swX, dy = e.clientY - upg.swY; upg.swX = null;
     if ((upg.cat || 0) === 0 && Math.abs(dx) > 28 * s && Math.abs(dx) > Math.abs(dy) * 1.4) { upg.pg = upg.pg ? 0 : 1; snd('click'); upgKey = ''; } });   // Wischen: Extrastufe
   if (cat === 0 && upg.pg) { bpExtraPage(K, g, s, W, R); return; }
-  if (cat >= 1 && cat <= 3) { bpTypePage(K, g, s, W, R, CT[cat]); return; }
-  if (cat > 3) { bpShipPage(K, g, s, W, R, SH_K[cat - 4]); return; }
+  { const key = (L[cat] || [])[3]; if (CT.includes(key)) { bpTypePage(K, g, s, W, R, key); return; } if (SH_K.includes(key)) { bpShipPage(K, g, s, W, R, key); return; } }
   bpTab(K, W - 76, 21, 'Extra ▸', () => { if (upg) { upg.pg = 1; snd('click'); upgKey = ''; } });
   T('Kanonen', R, 23, { fs: 14, c: INK });
   T('Schaltet die nächste Stufe frei – ausgebaut wird dann an jeder Kanone selbst.', R, 38.5, { fs: 7, c: '#5b3f22' });
@@ -5571,7 +5609,7 @@ function bpRender() {
     T('Alles', BX, 155.5, { fs: 8.5, c: '#9a2b20', w: 94, al: 'center' }); T('freigeschaltet', BX, 164.5, { fs: 8.5, c: '#9a2b20', w: 94, al: 'center' });
   }
 }
-const BP_CATS = () => [['cannon', 'Kanonen', bpLv], ['mor', 'Mörser', bpT.mor], ['har', 'Harpune', bpT.har], ['ket', 'Kettenkugel', bpT.ket], ['deck', 'Deck', shLv.deck], ['rail', 'Reling', shLv.rail], ['balls', 'Kugellager', shLv.ammo], ['sail', 'Segel', -1]];
+const BP_CATS = () => [['cannon', 'Kanonen', bpLv, 'cannon'], ['mor', 'Mörser', bpT.mor, 'mor'], ['har', 'Harpune', bpT.har, 'har'], ['ket', 'Kettenkugel', bpT.ket, 'ket'], ['deck', 'Deck', shLv.deck, 'deck'], ['hull', 'Unterdeck', shLv.lower, 'lower'], ['rail', 'Reling', shLv.rail, 'rail'], ['balls', 'Kugellager', shLv.ammo, 'ammo'], ['sail', 'Segel', -1, 'sail']];
 const CT_LONG = { mor: 'Hohe Bögen über große Entfernung, Flächenschaden – stark gegen Mörserschiffe und angelegte Schiffe.', har: 'Trifft und zieht das Schiff an der Leine heran – stark gegen Schaluppe und Versorgungsschiff.', ket: 'Zwei Kugeln an der Kette zerfetzen die Segel – das Ziel wird langsamer. Stark gegen Rammschiff und Schaluppe.' };
 const CT_DMGF = { std: 1, mor: 1.4, har: .7, ket: .8 };
 function bpTypePage(K, g, s, W, R, k) {                               // eigene Bauplan-Seite für Mörser, Harpune, Kettenkugel
@@ -5650,14 +5688,15 @@ function bpExtraPage(K, g, s, W, R) {
   if (bpX) bpStamp(K, BX, 'Extrastufe', 'freigeschaltet');
   else bpBuyBtn(K, s, BX, BPX_COST, 'Freischalten', bpxBuy, bpLv < 3 ? 'Erst Kanonen-Stufe 3 freischalten' : null);
 }
-const SH_TITLE = { deck: 'Deck', rail: 'Reling', ammo: 'Kugellager' }, SH_TXT = { deck: 'Härteres Holz: Treffer schlagen seltener Löcher ins Deck.', rail: 'Eisen an der Bordwand: Treffer schaden dem Schiff weniger.', ammo: 'Mehr Platz für Kugeln – in allen vier Lagern an Deck.' };
-const SH_VAL = { deck: ['Löcher', ['100%', '60%', '30%']], rail: ['Schaden', ['100%', '80%', '60%']], ammo: ['Kugeln', ['3', '6', '10']] };
+const SH_TITLE = { deck: 'Deck', rail: 'Reling', ammo: 'Kugellager', lower: 'Unterdeck' }, SH_TXT = { deck: 'Härteres Holz: Treffer schlagen seltener Löcher – ohne Loch repariert sich der Schaden von selbst.', rail: 'Eisen an der Bordwand: Treffer schaden dem Schiff weniger.', ammo: 'Mehr Platz für Kugeln – in allen vier Lagern an Deck.', lower: 'Stärkere Spanten im Rumpf: Das Schiff hält mehr aus.' };
+const SH_VAL = { deck: ['Löcher', ['100%', '60%', '30%']], rail: ['Schaden', ['100%', '80%', '60%']], ammo: ['Kugeln', ['3', '6', '10']], lower: ['Leben', ['100', '200', '300']] };
 const shTiles = {};
 function shTile(k, lv) {                                              // Vorschaubild je Stufe (84 × 52 Kunstpixel)
   const key = k + lv; if (shTiles[key]) return shTiles[key];
   const c = document.createElement('canvas'); c.width = 84; c.height = 52; const q = c.getContext('2d'); q.imageSmoothingEnabled = false;
   let ready = shipImg.width > 0 && propsImg.width > 8;
   if (k === 'deck') q.drawImage(deckCanvas(lv), 200, 760, 84, 52, 0, 0, 84, 52);
+  else if (k === 'lower') { ready = ready && lowerImg.width > 0; q.drawImage(lowerCanvas(lv), 214, 600, 84, 52, 0, 0, 84, 52); }
   else if (k === 'rail') { q.fillStyle = '#2b6a9c'; q.fillRect(0, 0, 84, 52); q.drawImage(deckCanvas(1), 112, 760, 84, 52, 0, 0, 84, 52); const ri = RAIL_IMG[lv]; if (ri) { if (ri.complete && ri.width) q.drawImage(ri, 112, 760, 84, 52, 0, 0, 84, 52); else ready = false; } }
   else { q.drawImage(shipImg, 200, 760, 84, 52, 0, 0, 84, 52); const b = SHIP.atlas.ball;
     drawRack(q, 42, 47, 1.4, lv, AMMO_CAP[lv], false, (bx, by, sc) => q.drawImage(propsImg, b.x, b.y, b.w, b.h, Math.round(bx - b.ax * sc), Math.round(by - b.ay * sc), Math.round(b.w * sc), Math.round(b.h * sc))); }
@@ -5683,7 +5722,7 @@ function bpShipPage(K, g, s, W, R, k) {
       for (let y = 0; y < 7; y++) for (let x = 0; x < 14; x++) { const e = x === 0 || y === 0 || x === 13 || y === 6; px(bx + i * 16 + x, y0 + 1 + y, e ? INK : on ? (y < 3 ? '#b6f7a0' : '#4fc24f') : add ? (dith(x, y, .5) ? '#ffe07a' : '#e8bd55') : '#e2cc98'); } }
     const t1 = V[lv - 1]; ptx(t1, bx + 54, y0 + 1, INK);
     if (!maxed) { icon(IC.arrow, bx + 54 + t1.length * 6 + 2, y0 + 1, '#2f7a33', null); ptx(V[lv], bx + 54 + t1.length * 6 + 10, y0 + 1, '#2f7a33'); } }
-  T(k === 'ammo' ? 'je Kugellager' : k === 'deck' ? 'Anteil der Treffer, die ein Loch reißen' : 'Schaden pro Treffer am Schiff', R, 160.5, { fs: 7, c: '#5b3f22' });
+  T(k === 'ammo' ? 'je Kugellager' : k === 'deck' ? 'Anteil der Treffer, die ein Loch reißen' : k === 'lower' ? 'Leben des Schiffs' : 'Schaden pro Treffer am Schiff', R, 160.5, { fs: 7, c: '#5b3f22' });
   const BX = 346;
   if (maxed) bpStamp(K, BX, 'Voll', 'ausgebaut'); else bpBuyBtn(K, s, BX, SH_COST[k][lv + 1], 'Ausbauen', () => shBuy(k));
 }
@@ -5978,16 +6017,16 @@ function upgTick() {                                                 // jedes Bi
   else { bad = bad || deck || inRoom || !c || Math.hypot(hero.x - c.wx, hero.y - c.wy) > 200;
     if (!bad && u.mode === 'build') bad = !c.hid; if (!bad && u.mode === 'repair') bad = !c.broken || c.hid; if (!bad && u.mode === 'upg') bad = c.broken || c.hid; }
   if (bad) { upgClose(); return; }
-  const key = u.mode + '|' + (u.ct || '') + '|' + CT.map(k => bpT[k] || '').join('') + '|' + bank + '|' + pets.length + '|' + bpLv + bpX + SH_K.map(k => shLv[k]).join('') + (u.cat || 0) + (u.pg || 0) + '|' + hero.lives + '|' + (c ? (c.lv || 1) + (c.pk || []).join() + c.broken + c.hid + (c.x || '') : '') + '|' + u.sel + '|' + innerWidth + 'x' + innerHeight;
+  const key = u.mode + '|' + (u.ct || '') + '|' + CT.map(k => bpT[k] || '').join('') + SH_K.map(k => shLv[k]).join('') + '|' + bank + '|' + pets.length + '|' + bpLv + bpX + SH_K.map(k => shLv[k]).join('') + (u.cat || 0) + (u.pg || 0) + '|' + hero.lives + '|' + (c ? (c.lv || 1) + (c.pk || []).join() + c.broken + c.hid + (c.x || '') : '') + '|' + u.sel + '|' + innerWidth + 'x' + innerHeight;
   if (key !== upgKey) { upgKey = key; if (u.mode === 'bp') bpRender(); else if (u.mode === 'shop') shopRender(); else canRender(); }
   upgTagDraw();
 }
 function upgKeydown(e) {                                             // Tastatur, solange ein Overlay offen ist
   if (e.code === 'Escape') { upgClose(); return; }
   if (upg.mode === 'bp') { const c = upg.cat || 0;
-    if (/^(ArrowUp|KeyW|ArrowDown|KeyS)$/.test(e.code)) { upg.cat = (c + (e.code === 'ArrowUp' || e.code === 'KeyW' ? 6 : 1)) % 7; upg.pg = 0; snd('click'); return; }
+    if (/^(ArrowUp|KeyW|ArrowDown|KeyS)$/.test(e.code)) { const n = BP_CATS().length - 1; upg.cat = (c + (e.code === 'ArrowUp' || e.code === 'KeyW' ? n - 1 : 1)) % n; upg.pg = 0; snd('click'); return; }
     if (c === 0 && /^(ArrowLeft|KeyA|ArrowRight|KeyD)$/.test(e.code)) { upg.pg = upg.pg ? 0 : 1; snd('click'); return; }
-    if ((e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE') && !e.repeat) { if (c > 3) shBuy(SH_K[c - 4]); else if (c > 0) bptBuy(CT[c]); else if (upg.pg) bpxBuy(); else bpBuy(); } return; }
+    if ((e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE') && !e.repeat) { const key = BP_CATS()[c][3]; if (SH_K.includes(key)) shBuy(key); else if (CT.includes(key)) bptBuy(key); else if (upg.pg) bpxBuy(); else bpBuy(); } return; }
   if (upg.mode === 'shop') {
     if (/^(ArrowLeft|KeyA|ArrowRight|KeyD)$/.test(e.code)) { upg.sel = (upg.sel + (e.code === 'ArrowLeft' || e.code === 'KeyA' ? 4 : 1)) % 5; snd('click'); return; }
     const i = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 4 }[e.code]; if (i !== undefined) { upg.sel = i; snd('click'); return; }
@@ -6007,7 +6046,7 @@ function tryUpgrade(t) {
 }
 addEventListener('resize', () => { upgKey = ''; });
 
-window.__bp = { setRoom(v) { inRoom = v; roomT = v ? 1 : 0; }, fireCannon, get trialsDone() { return trialsDone; }, RUN, get checkpoint() { return checkpoint; }, get bossDone() { return bossDone; }, get bossId() { return bossId; }, cpLoad, restartGame, hurtHero, pets, navStep, petMover, pirLOS, pirPath, dwalk, dstand, navCell, hatchNear, buffs, get abilCd() { return abilCd; }, get fixing() { return fixing; }, useAbil, get shopItems() { return SHOP_ITEMS; }, get bank() { return bank; }, get upg() { return upg; }, get bpLv() { return bpLv; }, upgOpen, upgClose, canBuy, bpBuy, tryUpgrade, get inRoom() { return inRoom; }, get roomT() { return roomT; }, MENU_SCENE, SND, get ovw() { return ovw; }, setOvw, joyV, setBank(v) { bank = v; }, perform, openMenu, bToast, snapshotFn: () => snapshot(), cam, W_: () => W, H_: () => H, SCALE_: () => SCALE, camGoal, SHIP_CX_2: () => SHIP_CX, addLeak, heals, pstand, POLY0, SOLIDS, HATCHES, DECK_Y0, DECK_Y1, PROPS, leaks, eballs, enemyShoot, damageShip, startParry, parryCovers, EPROPS, EPOLY, PX_PER_M, HULL_E, PLANK_AT, LPROPS, get shipHP() { return shipHP; }, set shipHP(v) { shipHP = v; }, get gameOver() { return gameOver; }, get carryPlank() { return carryPlank; }, set carryPlank(v) { carryPlank = v; }, get shipNum() { return shipNum; }, set shipNum(v) { shipNum = v; }, hurtHero, get target() { return target; }, goDeck, ship, jumpPlan, findTarget, doAct, actInfo, hitPirates, eToLocal, lToE, estand, setCoins(v) { coins = v; }, get coins() { return coins; }, get bank() { return bank; }, EP_CHEST, EP_PIR, SHIP_CX_(){ return SHIP_CX; }, POLY0, navBuild, pirPath, pirLOS, foeDistM, goDeck, snapCam, pirates, hero, hurtHero, launchPirate, parryHold(v) { if (v) startParry(); }, pirTargets, linkInfo, brokerCount, toOcean, toLocal, net, remotes, perform, netReq, mpHost, mpJoin, ROSTER, menu, get helmBy() { return helmBy; }, setCarry(v) { carrying = v; }, wake, enemies, spawnEnemy, fireAction, get manning() { return manning; }, hero, ship, startAttack, press, release, enterSteer, leaveSteer, doAct, PROPS, LPROPS, balls, get deck() { return deck; }, get carrying() { return carrying; }, get target() { return target; }, get steering() { return steering; }, get helmNear() { return helmNear; } };
+window.__bp = { lowerCanvas, deckCanvas, shBuy, get SHIP_MAX() { return SHIP_MAX; }, get shipRegen() { return shipRegen; }, setRoom(v) { inRoom = v; roomT = v ? 1 : 0; }, fireCannon, get trialsDone() { return trialsDone; }, RUN, get checkpoint() { return checkpoint; }, get bossDone() { return bossDone; }, get bossId() { return bossId; }, cpLoad, restartGame, hurtHero, pets, navStep, petMover, pirLOS, pirPath, dwalk, dstand, navCell, hatchNear, buffs, get abilCd() { return abilCd; }, get fixing() { return fixing; }, useAbil, get shopItems() { return SHOP_ITEMS; }, get bank() { return bank; }, get upg() { return upg; }, get bpLv() { return bpLv; }, upgOpen, upgClose, canBuy, bpBuy, tryUpgrade, get inRoom() { return inRoom; }, get roomT() { return roomT; }, MENU_SCENE, SND, get ovw() { return ovw; }, setOvw, joyV, setBank(v) { bank = v; }, perform, openMenu, bToast, snapshotFn: () => snapshot(), cam, W_: () => W, H_: () => H, SCALE_: () => SCALE, camGoal, SHIP_CX_2: () => SHIP_CX, addLeak, heals, pstand, POLY0, SOLIDS, HATCHES, DECK_Y0, DECK_Y1, PROPS, leaks, eballs, enemyShoot, damageShip, startParry, parryCovers, EPROPS, EPOLY, PX_PER_M, HULL_E, PLANK_AT, LPROPS, get shipHP() { return shipHP; }, set shipHP(v) { shipHP = v; }, get gameOver() { return gameOver; }, get carryPlank() { return carryPlank; }, set carryPlank(v) { carryPlank = v; }, get shipNum() { return shipNum; }, set shipNum(v) { shipNum = v; }, hurtHero, get target() { return target; }, goDeck, ship, jumpPlan, findTarget, doAct, actInfo, hitPirates, eToLocal, lToE, estand, setCoins(v) { coins = v; }, get coins() { return coins; }, get bank() { return bank; }, EP_CHEST, EP_PIR, SHIP_CX_(){ return SHIP_CX; }, POLY0, navBuild, pirPath, pirLOS, foeDistM, goDeck, snapCam, pirates, hero, hurtHero, launchPirate, parryHold(v) { if (v) startParry(); }, pirTargets, linkInfo, brokerCount, toOcean, toLocal, net, remotes, perform, netReq, mpHost, mpJoin, ROSTER, menu, get helmBy() { return helmBy; }, setCarry(v) { carrying = v; }, wake, enemies, spawnEnemy, fireAction, get manning() { return manning; }, hero, ship, startAttack, press, release, enterSteer, leaveSteer, doAct, PROPS, LPROPS, balls, get deck() { return deck; }, get carrying() { return carrying; }, get target() { return target; }, get steering() { return steering; }, get helmNear() { return helmNear; } };
 })();
 </script>
 <script>
